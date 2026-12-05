@@ -20,7 +20,8 @@ def login(email, password):
             "user[password]": password,
             "locale": "zh_TW",
             "key": "t9cTpsbSCYcJgsrrC",
-            "app_version": "3.1"
+            "app_version": "3.2",
+            "app_version_full": "3.2.0"
     }
 
 
@@ -235,7 +236,7 @@ async def fetch_recruit_history(email: str, password: str) -> dict:
     if not user_token or not user_id:
         raise RuntimeError("登入成功但缺少 user_token 或 user_id")
 
-    ws_url = f"wss://api.komisureiya.com/socket/websocket?userToken={user_token}&locale=zh_TW&vsn=2.0.0"
+    ws_url = f"wss://api.komisureiya.com/socket/websocket?userToken={user_token}&locale=zh_TW&app_version_full=3.2.0&vsn=2.0.0"
     parsed = await connect(ws_url, user_id)
     if not parsed or not isinstance(parsed, list) or not isinstance(parsed[-1], dict):
         raise RuntimeError("WebSocket 回傳資料格式不正確")
@@ -391,7 +392,7 @@ async def main():
     else:
         print("❌ login_response 不是 dict，實際是:", type(login_response))
 
-    ws_url = f"wss://api.komisureiya.com/socket/websocket?userToken={user_token}&locale=zh_TW&vsn=2.0.0"
+    ws_url = f"wss://api.komisureiya.com/socket/websocket?userToken={user_token}&locale=zh_TW&app_version_full=3.2.0&vsn=2.0.0"
     data = await connect(ws_url, user_id)
     # print("✅ 連線成功，收到資料:", data)
     

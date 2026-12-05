@@ -23,7 +23,8 @@ import changelog
 
 API_BASE = "https://api.komisureiya.com/api"
 WS_BASE = "wss://api.komisureiya.com/socket/websocket"
-APP_VERSION = os.environ.get("RF_APP_VERSION", "3.1")
+APP_VERSION = os.environ.get("RF_APP_VERSION", "3.2")
+APP_VERSION_FULL = os.environ.get("RF_APP_VERSION_FULL", "3.2.0")
 APP_KEY = os.environ.get("RF_APP_KEY", "t9cTpsbSCYcJgsrrC")
 
 
@@ -40,6 +41,7 @@ def login(email: str, password: str, timeout: int) -> tuple[str, str]:
             "locale": "zh_TW",
             "key": APP_KEY,
             "app_version": APP_VERSION,
+            "app_version_full": APP_VERSION_FULL,
         },
         headers={
             "Content-Type": "application/x-www-form-urlencoded",
@@ -72,7 +74,7 @@ async def request_snapshot(
     city_sites_mode: str = "visitable",
     city_sites_delay: float = 0.35,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any] | None]:
-    ws_url = f"{WS_BASE}?userToken={quote(token, safe='')}&locale=zh_TW&vsn=2.0.0"
+    ws_url = f"{WS_BASE}?userToken={quote(token, safe='')}&locale=zh_TW&app_version_full={APP_VERSION_FULL}&vsn=2.0.0"
     topic = f"player:{user_id}"
     async with websockets.connect(
         ws_url,

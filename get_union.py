@@ -14,7 +14,8 @@ def login(email, password):
             "user[password]": password,
             "locale": "zh_TW",
             "key": "t9cTpsbSCYcJgsrrC",
-            "app_version": "3.1"
+            "app_version": "3.2",
+            "app_version_full": "3.2.0"
     }
 
 
@@ -149,7 +150,7 @@ def main():
     else:
         print("❌ login_response 不是 dict，實際是:", type(login_response))
 
-    ws_url = f"wss://api.komisureiya.com/socket/websocket?userToken={user_token}&locale=zh_TW&vsn=2.0.0"
+    ws_url = f"wss://api.komisureiya.com/socket/websocket?userToken={user_token}&locale=zh_TW&app_version_full=3.2.0&vsn=2.0.0"
     asyncio.run(connect(ws_url, user_id))
 
 if __name__ == "__main__":

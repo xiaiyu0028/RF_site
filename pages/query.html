@@ -267,7 +267,8 @@
             apiBase: 'https://api.komisureiya.com/api',
             wsBase: 'wss://api.komisureiya.com/socket/websocket',
             timeout: 30000,
-            appVersion: '3.1',
+            appVersion: '3.2',
+            appVersionFull: '3.2.0',
             key: 't9cTpsbSCYcJgsrrC'
         };
 
@@ -430,6 +431,7 @@
             formData.append('locale', 'zh_TW');
             formData.append('key', API_CONFIG.key);
             formData.append('app_version', API_CONFIG.appVersion);
+            formData.append('app_version_full', API_CONFIG.appVersionFull);
             
             try {
                 const response = await fetch(loginUrl, {
@@ -466,7 +468,7 @@
         async function connectWebSocket(userToken, userId) {
             return new Promise((resolve) => {
                 try {
-                    const wsUrl = `${API_CONFIG.wsBase}?userToken=${userToken}&locale=zh_TW&vsn=2.0.0`;
+                    const wsUrl = `${API_CONFIG.wsBase}?userToken=${userToken}&locale=zh_TW&app_version_full=3.2.0&vsn=2.0.0`;
                     const ws = new WebSocket(wsUrl);
                     
                     const timeout = setTimeout(() => {
