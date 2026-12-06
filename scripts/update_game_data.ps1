@@ -18,10 +18,6 @@ $python = if (Test-Path $venvPython) {
     (Get-Command python -ErrorAction Stop).Source
 }
 
-if ([string]::IsNullOrWhiteSpace($env:RF_EMAIL) -or [string]::IsNullOrWhiteSpace($env:RF_PASSWORD)) {
-    throw "找不到 RF_EMAIL 或 RF_PASSWORD。請先在目前使用者環境設定帳號資訊。"
-}
-
 $arguments = @(
     (Join-Path $PSScriptRoot "update_game_data.py"),
     "--timeout",
@@ -30,9 +26,7 @@ $arguments = @(
 if ($DryRun) {
     $arguments += "--dry-run"
 }
-if ($CitySites -ne "off") {
-    $arguments += @("--city-sites", $CitySites, "--city-sites-delay", $CitySitesDelay)
-}
+$arguments += @("--city-sites", $CitySites, "--city-sites-delay", $CitySitesDelay)
 
 & $python @arguments
 exit $LASTEXITCODE

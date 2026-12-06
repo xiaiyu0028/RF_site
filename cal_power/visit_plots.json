@@ -31,7 +31,7 @@
         "name": "海蘭珠",
         "has_visit_plot": true,
         "visitable_city_id": 64,
-        "visitable_city": "東京道大胃王會場",
+        "visitable_city": "開羅宣言紀念館",
         "relation_level_cap": 2
     },
     "瓦旦": {
@@ -255,7 +255,7 @@
         "name": "熱依瑪",
         "has_visit_plot": true,
         "visitable_city_id": 286,
-        "visitable_city": "野百合教會",
+        "visitable_city": "長沙",
         "relation_level_cap": 2
     },
     "要武": {
@@ -491,6 +491,13 @@
     },
     "巫山神女": {
         "name": "巫山神女",
+        "has_visit_plot": false,
+        "visitable_city_id": null,
+        "visitable_city": null,
+        "relation_level_cap": 1
+    },
+    "李老師": {
+        "name": "李老師",
         "has_visit_plot": false,
         "visitable_city_id": null,
         "visitable_city": null,

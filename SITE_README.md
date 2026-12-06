@@ -86,7 +86,25 @@ http-server -p 8000
 
 ### 在本機更新國策與城鎮資料
 
-遊戲登入只在本機執行，GitHub Actions 不會讀取遊戲帳號或抓取遊戲資料。`scripts/update_game_data.ps1` 會沿用目前使用者的 `RF_EMAIL`、`RF_PASSWORD` 環境變數，並優先使用專案的 `.venv` Python。
+遊戲登入只在本機執行。可將專案根目錄的 `.env.example` 複製為 `.env`，填入 `RF_EMAIL`、`RF_PASSWORD` 與補抓帳號設定。更新程式會自動讀取這個檔案，同名環境變數優先。`.env` 已列入 Git 忽略清單。
+
+`.env` 使用 UTF-8，每行一組 `KEY=VALUE`。空行與以 `#` 開頭的整行註解會被略過，值可以用單引號或雙引號包住。引號內的空白會保留，內容依字面讀取。
+
+### 隱藏城鎮補抓
+
+主帳號先抓國策、城鎮與城內地點。主帳號缺少指定城鎮的 `city_sites` 時，更新程式會用已解鎖且就位的補抓帳號查詢，將工作站、劇情點與城王榜一起寫入快照。程式會透過查詢 API 補資料，角色停留在原城鎮。
+
+`RF_CITY_SITE_ACCOUNTS` 是 JSON 物件，鍵為帳號設定的前綴，值為城鎮 ID 清單。例如主帳號負責米蘭（595），另一個帳號負責中壢（589）時，將以下設定放在 `.env`：
+
+```dotenv
+RF_CITY_SITE_ACCOUNTS='{"RF_ZHONGLI":[589]}'
+RF_ZHONGLI_EMAIL=
+RF_ZHONGLI_PASSWORD=
+```
+
+將該補抓帳號的登入名稱及密碼分別設在 `RF_ZHONGLI_EMAIL`、`RF_ZHONGLI_PASSWORD`。新增帳號時，在 JSON 加一組前綴和城鎮 ID，並設定對應的 `_EMAIL`、`_PASSWORD`。同一帳號可對應多座城鎮，同一城鎮也可以依 JSON 順序使用多個帳號補抓。已抓到的城鎮會跳過後續帳號；仍查不到的城鎮會保留在快照的 `failed` 清單。
+
+用 `-DryRun` 可驗證補抓結果。`-CitySites off` 會跳過所有城內地點查詢。
 
 先驗證登入與資料格式（不寫入檔案）：
 
@@ -111,7 +129,7 @@ git push
 .\scripts\register_data_update_task.ps1
 ```
 
-此排程以目前 Windows 使用者「登入時」執行，因此電腦需開機且使用者已登入。排程器的新行程不會繼承單次 PowerShell 視窗的 `$env:` 值；`RF_EMAIL` 和 `RF_PASSWORD` 必須是該使用者可持久讀取的環境變數，或改用手動執行更新腳本。
+此排程以目前 Windows 使用者「登入時」執行，因此電腦需開機且使用者已登入。排程會讀取同一份專案根目錄的 `.env`，也可使用該 Windows 使用者持久設定的環境變數。
 
 ## API 參考
 

@@ -1,7 +1,7 @@
 """Fetch the public nation and city snapshots used by the static site.
 
-Credentials are supplied only through environment variables.  The script never
-prints credentials, user IDs, or session tokens so it is safe to run in CI.
+Credentials are supplied through the environment or an ignored local .env file.
+The script never prints credentials, user IDs, or session tokens.
 """
 
 from __future__ import annotations
@@ -10,7 +10,10 @@ import argparse
 import asyncio
 import json
 import os
+import re
 import tempfile
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -23,13 +26,37 @@ import changelog
 
 API_BASE = "https://api.komisureiya.com/api"
 WS_BASE = "wss://api.komisureiya.com/socket/websocket"
-APP_VERSION = os.environ.get("RF_APP_VERSION", "3.2")
-APP_VERSION_FULL = os.environ.get("RF_APP_VERSION_FULL", "3.2.0")
-APP_KEY = os.environ.get("RF_APP_KEY", "t9cTpsbSCYcJgsrrC")
+APP_VERSION = "3.2"
+APP_VERSION_FULL = "3.2.0"
+APP_KEY = "t9cTpsbSCYcJgsrrC"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+GameRequest = Callable[[str, dict[str, Any], str], Awaitable[dict[str, Any]]]
 
 
 class UpdateError(RuntimeError):
     """Raised when the remote response cannot safely replace local data."""
+
+
+def load_local_env(path: Path) -> None:
+    try:
+        lines = path.read_text(encoding="utf-8-sig").splitlines()
+    except FileNotFoundError:
+        return
+
+    for line_number, line in enumerate(lines, start=1):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        key, separator, value = line.partition("=")
+        key, value = key.strip(), value.strip()
+        if not separator or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key):
+            raise UpdateError(f".env 第 {line_number} 行必須使用 KEY=VALUE 格式。")
+        if value.startswith(("'", '"')):
+            if len(value) < 2 or value[-1] != value[0]:
+                raise UpdateError(f".env 第 {line_number} 行缺少結尾引號。")
+            value = value[1:-1]
+        if key.startswith("RF_"):
+            os.environ.setdefault(key, value)
 
 
 def login(email: str, password: str, timeout: int) -> tuple[str, str]:
@@ -39,9 +66,9 @@ def login(email: str, password: str, timeout: int) -> tuple[str, str]:
             "user[email]": email,
             "user[password]": password,
             "locale": "zh_TW",
-            "key": APP_KEY,
-            "app_version": APP_VERSION,
-            "app_version_full": APP_VERSION_FULL,
+            "key": os.environ.get("RF_APP_KEY", APP_KEY),
+            "app_version": os.environ.get("RF_APP_VERSION", APP_VERSION),
+            "app_version_full": os.environ.get("RF_APP_VERSION_FULL", APP_VERSION_FULL),
         },
         headers={
             "Content-Type": "application/x-www-form-urlencoded",
@@ -67,14 +94,10 @@ def login(email: str, password: str, timeout: int) -> tuple[str, str]:
     return str(token), str(user_id)
 
 
-async def request_snapshot(
-    token: str,
-    user_id: str,
-    timeout: int,
-    city_sites_mode: str = "visitable",
-    city_sites_delay: float = 0.35,
-) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any] | None]:
-    ws_url = f"{WS_BASE}?userToken={quote(token, safe='')}&locale=zh_TW&app_version_full={APP_VERSION_FULL}&vsn=2.0.0"
+@asynccontextmanager
+async def game_channel(token: str, user_id: str, timeout: int) -> AsyncIterator[GameRequest]:
+    app_version_full = os.environ.get("RF_APP_VERSION_FULL", APP_VERSION_FULL)
+    ws_url = f"{WS_BASE}?userToken={quote(token, safe='')}&locale=zh_TW&app_version_full={app_version_full}&vsn=2.0.0"
     topic = f"player:{user_id}"
     async with websockets.connect(
         ws_url,
@@ -103,6 +126,17 @@ async def request_snapshot(
             await websocket.send(json.dumps(["6", ref, topic, event, payload]))
             return await wait_for_reply(ref)
 
+        yield request
+
+
+async def request_snapshot(
+    token: str,
+    user_id: str,
+    timeout: int,
+    city_sites_mode: str = "visitable",
+    city_sites_delay: float = 0.35,
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any] | None]:
+    async with game_channel(token, user_id, timeout) as request:
         nations = await request("nations", {"body": ""}, "14")
         cities = await request("cities", {"body": ""}, "15")
 
@@ -119,7 +153,7 @@ async def request_snapshot(
 
 
 async def request_city_sites(
-    request: Any,
+    request: GameRequest,
     city_items: list[dict[str, Any]],
     mode: str,
     delay: float,
@@ -144,19 +178,80 @@ async def request_city_sites(
         ref += 1
         try:
             response = await request("city_sites", {"city_id": city_id}, str(ref))
+            if not isinstance(response.get("sites"), list):
+                raise UpdateError("城內地點回應缺少地點清單。")
         except (UpdateError, asyncio.TimeoutError, json.JSONDecodeError):
             failed.append(city_id)
-            continue
-        sites[str(city_id)] = response
+        else:
+            sites[str(city_id)] = response
         if index % 25 == 0:
             print(f"  城內地點進度：{index} / {len(targets)}")
         if delay > 0:
             await asyncio.sleep(delay)
 
-    if failed:
-        print(f"  有 {len(failed)} 座城市的地點查詢失敗，已略過。")
-
     return {"mode": mode, "requested": len(targets), "failed": failed, "sites": sites}
+
+
+def parse_city_site_accounts(raw: str) -> dict[str, list[int]]:
+    try:
+        accounts = json.loads(raw or "{}")
+    except json.JSONDecodeError:
+        raise UpdateError("RF_CITY_SITE_ACCOUNTS 必須是 JSON 物件。") from None
+    if not isinstance(accounts, dict):
+        raise UpdateError("RF_CITY_SITE_ACCOUNTS 必須是 JSON 物件。")
+    for prefix, city_ids in accounts.items():
+        if not re.fullmatch(r"RF_[A-Z0-9_]+", prefix):
+            raise UpdateError("補抓帳號的環境變數前綴必須以 RF_ 開頭，並使用大寫英數或底線。")
+        if not isinstance(city_ids, list) or not city_ids or not all(
+            type(city_id) is int and city_id > 0 for city_id in city_ids
+        ):
+            raise UpdateError("每個補抓帳號都必須指定至少一個正整數城鎮 ID。")
+    return accounts
+
+
+async def request_account_city_sites(
+    token: str, user_id: str, timeout: int, cities: list[dict[str, Any]], delay: float
+) -> dict[str, Any]:
+    async with game_channel(token, user_id, timeout) as request:
+        return await request_city_sites(request, cities, "all", delay)
+
+
+async def supplement_city_sites(
+    snapshot: dict[str, Any],
+    cities: list[dict[str, Any]],
+    accounts: dict[str, list[int]],
+    timeout: int,
+    delay: float,
+) -> None:
+    sites = snapshot["sites"]
+    failed = set(snapshot["failed"])
+    city_by_id = {city["id"]: city for city in cities}
+    for prefix, city_ids in accounts.items():
+        targets = [
+            city_by_id[city_id]
+            for city_id in dict.fromkeys(city_ids)
+            if city_id in city_by_id and str(city_id) not in sites
+        ]
+        if not targets:
+            continue
+        failed.update(city["id"] for city in targets)
+        email = os.environ.get(f"{prefix}_EMAIL")
+        password = os.environ.get(f"{prefix}_PASSWORD")
+        if not email or not password:
+            print(f"  略過補抓帳號 {prefix}，缺少 {prefix}_EMAIL 或 {prefix}_PASSWORD。")
+            continue
+        try:
+            token, user_id = login(email, password, timeout)
+            result = await request_account_city_sites(token, user_id, timeout, targets, delay)
+        except (UpdateError, requests.RequestException, websockets.WebSocketException, OSError, ValueError) as error:
+            print(f"  補抓帳號 {prefix} 連線或登入失敗（{type(error).__name__}）。")
+            continue
+        sites.update(result["sites"])
+        failed.difference_update(city["id"] for city in targets if str(city["id"]) in result["sites"])
+        print(f"  補抓帳號 {prefix}：取得 {len(result['sites'])} / {len(targets)} 座城鎮的地點。")
+
+    snapshot["failed"] = sorted(failed)
+    snapshot["requested"] = len(sites) + len(failed)
 
 
 def validate_snapshots(nations: dict[str, Any], cities: dict[str, Any]) -> None:
@@ -204,7 +299,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="更新 RF 國策與城鎮公開資料")
     parser.add_argument("--dry-run", action="store_true", help="只抓取與驗證資料，不寫入檔案")
     parser.add_argument("--timeout", type=int, default=25, help="HTTP 與 WebSocket 單次逾時秒數")
-    parser.add_argument("--output-root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--output-root", type=Path, default=PROJECT_ROOT)
     parser.add_argument(
         "--city-sites",
         choices=("off", "visitable", "all"),
@@ -222,10 +317,12 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
+    load_local_env(PROJECT_ROOT / ".env")
+    accounts = parse_city_site_accounts(os.environ.get("RF_CITY_SITE_ACCOUNTS", "")) if args.city_sites != "off" else {}
     email = os.environ.get("RF_EMAIL") or os.environ.get("RF_ACCOUNT_EMAIL")
     password = os.environ.get("RF_PASSWORD") or os.environ.get("RF_ACCOUNT_PASSWORD")
     if not email or not password:
-        raise UpdateError("缺少 RF_EMAIL 或 RF_PASSWORD 環境變數。")
+        raise UpdateError("請在環境變數或專案根目錄的 .env 設定 RF_EMAIL 和 RF_PASSWORD。")
 
     token, user_id = login(email, password, args.timeout)
     nations, cities, city_sites = asyncio.run(
@@ -239,7 +336,14 @@ def main() -> int:
     )
     validate_snapshots(nations, cities)
     if city_sites is not None:
+        if accounts:
+            asyncio.run(supplement_city_sites(
+                city_sites, cities["cities"], accounts, args.timeout, args.city_sites_delay
+            ))
         validate_city_sites(city_sites)
+        if city_sites["failed"]:
+            failed_ids = ", ".join(str(city_id) for city_id in city_sites["failed"])
+            print(f"  城內地點查詢失敗的城鎮 ID：{failed_ids}。")
 
     site_summary = f"、{len(city_sites['sites'])} 座城市的地點" if city_sites is not None else ""
 
@@ -286,6 +390,9 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except (UpdateError, requests.RequestException, websockets.WebSocketException, json.JSONDecodeError) as error:
+    except UpdateError as error:
         print(f"資料更新失敗：{error}")
+        raise SystemExit(1)
+    except (requests.RequestException, websockets.WebSocketException, OSError, ValueError) as error:
+        print(f"資料更新失敗（{type(error).__name__}）。")
         raise SystemExit(1)

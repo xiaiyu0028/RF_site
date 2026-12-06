@@ -236,8 +236,8 @@
         "offense": 32440,
         "head_image": "/images/actor/head/avatarCMT59.png",
         "active_skill": {
-            "activate_skill_point": 3,
-            "description": "造成敵方全體幹部160%ATK傷害。自身DEF+45%持續2回合。自身ATK-450％持續2回合。",
+            "activate_skill_point": 2,
+            "description": "造成敵方全體幹部160%ATK傷害。自身DEF+45%，ATK-150％，持續2回合。",
             "image": "/images/active_skill/SKCMT59_1.png",
             "level": "I",
             "name": "把你們一個個都送上天"
@@ -288,9 +288,9 @@
         "actor_prototype": {
             "active_skills": [
                 {
-                    "activate_skill_point": 3,
+                    "activate_skill_point": 2,
                     "background": "/images/actor_category/active_skill_background/G.png",
-                    "description": "造成敵方全體幹部160%ATK傷害。自身DEF+45%持續2回合。自身ATK-450％持續2回合。",
+                    "description": "造成敵方全體幹部160%ATK傷害。自身DEF+45%，ATK-150％，持續2回合。",
                     "id": 334,
                     "image": "/images/active_skill/SKCMT59_1.png",
                     "level": "I",
@@ -987,7 +987,7 @@
             "vanguard": false,
             "visitable_city": {
                 "hidden": false,
-                "name": "東京道大胃王會場"
+                "name": "開羅宣言紀念館"
             },
             "visitable_city_id": 64
         },
@@ -1122,18 +1122,18 @@
         "actor_category_icon": "/images/actor_category/icon/cadre1.png",
         "half_image": "/images/actor/half/bustTW04.png",
         "no_weapon_name": "刀劍",
-        "id": 1792567,
+        "id": 1008387,
         "nation": "臺灣",
         "flag": "/images/home/flag/bigflag08TW.png",
         "relation_exps": 0,
         "nation_id": 2,
         "scarcity_order": 2,
-        "level_cap": 135,
+        "level_cap": 110,
         "scarcity_image": "/images/scarcity/image/b_SR.png",
-        "level": 120,
+        "level": 77,
         "scarcity": "SR",
-        "blood": 478200,
-        "offense": 37900,
+        "blood": 314800,
+        "offense": 25000,
         "head_image": "/images/actor/head/avatarTW04.png",
         "active_skill": {
             "activate_skill_point": 2,
@@ -1143,15 +1143,13 @@
             "name": "緋櫻斬"
         },
         "can_evolute": true,
-        "skill": 10337000,
+        "skill": 5482000,
         "actor_category_order": 40,
         "actor_category_decor": "/images/actor_category/decor/cadrecardG.png",
-        "usable_weapon_ids": [
-            147937
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
-        "skill_percentage": 71,
+        "skill_percentage": 90,
         "outfits": [
             {
                 "id": 27,
@@ -1160,13 +1158,13 @@
             }
         ],
         "team": {
-            "alphabet_image": "",
-            "alphabet_in_team": "",
-            "id": null,
-            "position_in_team": "",
-            "power": 26,
-            "team_number": null,
-            "team_roman_number": null
+            "alphabet_image": "/images/team/A.png",
+            "alphabet_in_team": "A",
+            "id": 84058,
+            "position_in_team": 1,
+            "power": 15,
+            "team_number": 1,
+            "team_roman_number": "I"
         },
         "nation_icon": "/images/nation/color_icon/minicoa08TW.png",
         "actor_prototype": {
@@ -1284,7 +1282,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre1.png",
         "half_image": "/images/actor/half/bustMC04.png",
         "no_weapon_name": "槍械",
-        "id": 1922978,
+        "id": 1118719,
         "nation": "滿洲",
         "flag": "/images/home/flag/bigflag07MC.png",
         "relation_exps": 0,
@@ -1292,10 +1290,10 @@
         "scarcity_order": 2,
         "level_cap": 60,
         "scarcity_image": "/images/scarcity/image/b_SR.png",
-        "level": 60,
+        "level": 1,
         "scarcity": "SR",
-        "blood": 92600,
-        "offense": 19900,
+        "blood": 10000,
+        "offense": 2200,
         "head_image": "/images/actor/head/avatarMC04.png",
         "active_skill": {
             "activate_skill_point": 2,
@@ -1305,12 +1303,10 @@
             "name": "全域殲滅"
         },
         "can_evolute": true,
-        "skill": 11000,
+        "skill": 0,
         "actor_category_order": 40,
         "actor_category_decor": "/images/actor_category/decor/cadrecardG.png",
-        "usable_weapon_ids": [
-            148839
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -1326,7 +1322,7 @@
             "alphabet_in_team": "",
             "id": null,
             "position_in_team": "",
-            "power": 15,
+            "power": 4,
             "team_number": null,
             "team_roman_number": null
         },
@@ -1679,7 +1675,7 @@
         "head_image": "/images/actor/head/avatarRB05.png",
         "active_skill": {
             "activate_skill_point": 2,
-            "description": "造成敵我雙方全體幹部135%ATK傷害，並在1回合內敵方全體幹部ATK-500%。",
+            "description": "造成敵我雙方全體幹部135%ATK傷害，並在1回合內敵方全體幹部ATK-150%。",
             "image": "/images/active_skill/SKRB05_1.png",
             "level": "I",
             "name": "非洲草原巨蜥"
@@ -1734,7 +1730,7 @@
                 {
                     "activate_skill_point": 2,
                     "background": "/images/actor_category/active_skill_background/G.png",
-                    "description": "造成敵我雙方全體幹部135%ATK傷害，並在1回合內敵方全體幹部ATK-500%。",
+                    "description": "造成敵我雙方全體幹部135%ATK傷害，並在1回合內敵方全體幹部ATK-150%。",
                     "id": 134,
                     "image": "/images/active_skill/SKRB05_1.png",
                     "level": "I",
@@ -1900,7 +1896,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre2.png",
         "half_image": "/images/actor/half/bustFRNM03.png",
         "no_weapon_name": "暗器",
-        "id": 1910241,
+        "id": 1008404,
         "nation": "自由勢力",
         "flag": "/images/home/flag/bigflag00FR.png",
         "relation_exps": 0,
@@ -1924,9 +1920,7 @@
         "skill": 0,
         "actor_category_order": 30,
         "actor_category_decor": "/images/actor_category/decor/cadrecardS.png",
-        "usable_weapon_ids": [
-            148914
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -2062,7 +2056,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre2.png",
         "half_image": "/images/actor/half/bustHK03.png",
         "no_weapon_name": "弓弩",
-        "id": 1814769,
+        "id": 1118629,
         "nation": "香港",
         "flag": "/images/home/flag/bigflag02HK.png",
         "relation_exps": 0,
@@ -2086,7 +2080,9 @@
         "skill": 0,
         "actor_category_order": 30,
         "actor_category_decor": "/images/actor_category/decor/cadrecardS.png",
-        "usable_weapon_ids": [],
+        "usable_weapon_ids": [
+            291907
+        ],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -2444,7 +2440,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre3.png",
         "half_image": "/images/actor/half/bustHK02.png",
         "no_weapon_name": "槍械",
-        "id": 1910244,
+        "id": 1118616,
         "nation": "香港",
         "flag": "/images/home/flag/bigflag02HK.png",
         "relation_exps": 0,
@@ -2468,9 +2464,7 @@
         "skill": 0,
         "actor_category_order": 20,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPt.png",
-        "usable_weapon_ids": [
-            148839
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -2620,7 +2614,7 @@
         "offense": 73555,
         "head_image": "/images/actor/head/avatarTW05.png",
         "active_skill": {
-            "activate_skill_point": 3,
+            "activate_skill_point": 2,
             "description": "造成敵方前線幹部515%ATK傷害，並在1回合內使其DEF-100%。自身ATK-100%，持續2回合。",
             "image": "/images/active_skill/SKTW05_1.png",
             "level": "I",
@@ -2669,7 +2663,7 @@
         "actor_prototype": {
             "active_skills": [
                 {
-                    "activate_skill_point": 3,
+                    "activate_skill_point": 2,
                     "background": "/images/actor_category/active_skill_background/Pt.png",
                     "description": "造成敵方前線幹部515%ATK傷害，並在1回合內使其DEF-100%。自身ATK-100%，持續2回合。",
                     "id": 169,
@@ -2855,7 +2849,7 @@
         "head_image": "/images/actor/head/avatarCMXJP.png",
         "active_skill": {
             "activate_skill_point": 2,
-            "description": "造成敵方全體幹部45%ATK傷害。回復自身80%ATK的HP。自身ATK降低185％持續2回合。1回合內自身DEF+50%。",
+            "description": "造成敵方全體幹部45%ATK傷害。回復自身80%ATK的HP。自身ATK-150％，持續2回合。1回合內自身DEF+50%。",
             "image": "/images/active_skill/SKCMXJP_1.png",
             "level": "I",
             "name": "換肩"
@@ -2908,7 +2902,7 @@
                 {
                     "activate_skill_point": 2,
                     "background": "/images/actor_category/active_skill_background/Pp.png",
-                    "description": "造成敵方全體幹部45%ATK傷害。回復自身80%ATK的HP。自身ATK降低185％持續2回合。1回合內自身DEF+50%。",
+                    "description": "造成敵方全體幹部45%ATK傷害。回復自身80%ATK的HP。自身ATK-150％，持續2回合。1回合內自身DEF+50%。",
                     "id": 268,
                     "image": "/images/active_skill/SKCMXJP_1.png",
                     "level": "I",
@@ -3515,7 +3509,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre3.png",
         "half_image": "/images/actor/half/bustFRSE02.png",
         "no_weapon_name": "槍械",
-        "id": 2210553,
+        "id": 2317559,
         "nation": "自由勢力",
         "flag": "/images/home/flag/bigflag00FR.png",
         "relation_exps": 0,
@@ -3523,10 +3517,10 @@
         "scarcity_order": 1,
         "level_cap": 80,
         "scarcity_image": "/images/scarcity/image/b_SSR.png",
-        "level": 8,
+        "level": 1,
         "scarcity": "SSR",
-        "blood": 19450,
-        "offense": 4920,
+        "blood": 11500,
+        "offense": 2600,
         "head_image": "/images/actor/head/avatarFRSE02.png",
         "active_skill": {
             "activate_skill_point": 1,
@@ -3536,26 +3530,13 @@
             "name": "蒂博尼哥羅"
         },
         "can_evolute": false,
-        "skill": 77000,
+        "skill": 0,
         "actor_category_order": 20,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPt.png",
-        "usable_weapon_ids": [
-            231912
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
-        "weapon": {
-            "id": 231912,
-            "level": 1,
-            "skill": 0,
-            "weapon_prototype": {
-                "description": "金國的海東青<br/>蘊涵極致的狙擊之力<br/>戰力放大：5倍",
-                "image": "/images/weapon/w08C.png",
-                "name": "高等槍械符文",
-                "power": "大"
-            },
-            "weapon_prototype_id": 24
-        },
-        "skill_percentage": 95,
+        "weapon": null,
+        "skill_percentage": 0,
         "outfits": [
             {
                 "id": 50,
@@ -3564,13 +3545,13 @@
             }
         ],
         "team": {
-            "alphabet_image": "/images/team/D.png",
-            "alphabet_in_team": "D",
-            "id": 215455,
-            "position_in_team": 4,
-            "power": 9,
-            "team_number": 2,
-            "team_roman_number": "II"
+            "alphabet_image": "",
+            "alphabet_in_team": "",
+            "id": null,
+            "position_in_team": "",
+            "power": 4,
+            "team_number": null,
+            "team_roman_number": null
         },
         "nation_icon": null,
         "actor_prototype": {
@@ -4612,7 +4593,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre1.png",
         "half_image": "/images/actor/half/bustTB04.png",
         "no_weapon_name": "弓弩",
-        "id": 2205550,
+        "id": 1118751,
         "nation": "藏國",
         "flag": "/images/home/flag/bigflag04TB.png",
         "relation_exps": 0,
@@ -4620,10 +4601,10 @@
         "scarcity_order": 1,
         "level_cap": 80,
         "scarcity_image": "/images/scarcity/image/b_SSR.png",
-        "level": 1,
+        "level": 49,
         "scarcity": "SSR",
-        "blood": 12000,
-        "offense": 2600,
+        "blood": 69600,
+        "offense": 15080,
         "head_image": "/images/actor/head/avatarTB04.png",
         "active_skill": {
             "activate_skill_point": 3,
@@ -4633,13 +4614,15 @@
             "name": "蓮花生"
         },
         "can_evolute": false,
-        "skill": 0,
+        "skill": 806000,
         "actor_category_order": 40,
         "actor_category_decor": "/images/actor_category/decor/cadrecardG.png",
-        "usable_weapon_ids": [],
+        "usable_weapon_ids": [
+            291907
+        ],
         "relation_level": 1,
         "weapon": null,
-        "skill_percentage": 0,
+        "skill_percentage": 32,
         "outfits": [
             {
                 "id": 25,
@@ -4648,13 +4631,13 @@
             }
         ],
         "team": {
-            "alphabet_image": "",
-            "alphabet_in_team": "",
-            "id": null,
-            "position_in_team": "",
-            "power": 4,
-            "team_number": null,
-            "team_roman_number": null
+            "alphabet_image": "/images/team/D.png",
+            "alphabet_in_team": "D",
+            "id": 84058,
+            "position_in_team": 4,
+            "power": 12,
+            "team_number": 1,
+            "team_roman_number": "I"
         },
         "nation_icon": "/images/nation/color_icon/minicoa04TB.png",
         "actor_prototype": {
@@ -4843,7 +4826,7 @@
         "head_image": "/images/actor/head/avatarHK05.png",
         "active_skill": {
             "activate_skill_point": 2,
-            "description": "造成敵方前線幹部845%ATK傷害。1回合內自身DEF+70%，我方全體幹部ATK-200%。",
+            "description": "造成敵方前線幹部845%ATK傷害。1回合內自身DEF+70%，我方全體幹部ATK-150%。",
             "image": "/images/active_skill/SKHK05_1.png",
             "level": "I",
             "name": "皇天擊殺"
@@ -4880,7 +4863,7 @@
                 {
                     "activate_skill_point": 2,
                     "background": "/images/actor_category/active_skill_background/G.png",
-                    "description": "造成敵方前線幹部845%ATK傷害。1回合內自身DEF+70%，我方全體幹部ATK-200%。",
+                    "description": "造成敵方前線幹部845%ATK傷害。1回合內自身DEF+70%，我方全體幹部ATK-150%。",
                     "id": 235,
                     "image": "/images/active_skill/SKHK05_1.png",
                     "level": "I",
@@ -5484,7 +5467,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre4.png",
         "half_image": "/images/actor/half/bustRB01.png",
         "no_weapon_name": "言靈",
-        "id": 1922973,
+        "id": 1118717,
         "nation": "反賊聯盟",
         "flag": "/images/home/flag/bigflag09RB01.png",
         "relation_exps": 0,
@@ -5508,9 +5491,7 @@
         "skill": 0,
         "actor_category_order": 10,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPp.png",
-        "usable_weapon_ids": [
-            133924
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -5522,13 +5503,13 @@
             }
         ],
         "team": {
-            "alphabet_image": "/images/team/A.png",
-            "alphabet_in_team": "A",
-            "id": 184382,
-            "position_in_team": 1,
+            "alphabet_image": "",
+            "alphabet_in_team": "",
+            "id": null,
+            "position_in_team": "",
             "power": 4,
-            "team_number": 2,
-            "team_roman_number": "II"
+            "team_number": null,
+            "team_roman_number": null
         },
         "nation_icon": "/images/nation/color_icon/minicoa09RB01.png",
         "actor_prototype": {
@@ -5646,7 +5627,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre4.png",
         "half_image": "/images/actor/half/bustUG01.png",
         "no_weapon_name": "言靈",
-        "id": 1910248,
+        "id": 1023584,
         "nation": "維吾爾",
         "flag": "/images/home/flag/bigflag06UG.png",
         "relation_exps": 0,
@@ -5670,9 +5651,7 @@
         "skill": 0,
         "actor_category_order": 10,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPp.png",
-        "usable_weapon_ids": [
-            133924
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -5684,13 +5663,13 @@
             }
         ],
         "team": {
-            "alphabet_image": "",
-            "alphabet_in_team": "",
-            "id": null,
-            "position_in_team": "",
+            "alphabet_image": "/images/team/A.png",
+            "alphabet_in_team": "A",
+            "id": 215390,
+            "position_in_team": 1,
             "power": 4,
-            "team_number": null,
-            "team_roman_number": null
+            "team_number": 3,
+            "team_roman_number": "III"
         },
         "nation_icon": "/images/nation/color_icon/minicoa06UG.png",
         "actor_prototype": {
@@ -5808,7 +5787,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre3.png",
         "half_image": "/images/actor/half/bustMC02.png",
         "no_weapon_name": "槍械",
-        "id": 1910247,
+        "id": 1008419,
         "nation": "滿洲",
         "flag": "/images/home/flag/bigflag07MC.png",
         "relation_exps": 0,
@@ -5832,9 +5811,7 @@
         "skill": 0,
         "actor_category_order": 20,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPt.png",
-        "usable_weapon_ids": [
-            148839
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -5970,7 +5947,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre3.png",
         "half_image": "/images/actor/half/bustTW02.png",
         "no_weapon_name": "槍械",
-        "id": 1922971,
+        "id": 1023585,
         "nation": "臺灣",
         "flag": "/images/home/flag/bigflag08TW.png",
         "relation_exps": 0,
@@ -5994,9 +5971,7 @@
         "skill": 0,
         "actor_category_order": 20,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPt.png",
-        "usable_weapon_ids": [
-            148839
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -6055,7 +6030,7 @@
             "talent_2": "ATK+140% HP+10% DEF+10%",
             "vanguard": false,
             "visitable_city": {
-                "hidden": false,
+                "hidden": true,
                 "name": "中壢"
             },
             "visitable_city_id": 589
@@ -6135,7 +6110,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre3.png",
         "half_image": "/images/actor/half/bustMG02.png",
         "no_weapon_name": "弓弩",
-        "id": 1922981,
+        "id": 1008335,
         "nation": "蒙古",
         "flag": "/images/home/flag/bigflag03MG.png",
         "relation_exps": 0,
@@ -6159,7 +6134,9 @@
         "skill": 0,
         "actor_category_order": 20,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPt.png",
-        "usable_weapon_ids": [],
+        "usable_weapon_ids": [
+            291907
+        ],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -6298,7 +6275,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre3.png",
         "half_image": "/images/actor/half/bustTB02.png",
         "no_weapon_name": "刀劍",
-        "id": 1987759,
+        "id": 1118788,
         "nation": "藏國",
         "flag": "/images/home/flag/bigflag04TB.png",
         "relation_exps": 0,
@@ -6322,9 +6299,7 @@
         "skill": 0,
         "actor_category_order": 20,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPt.png",
-        "usable_weapon_ids": [
-            147937
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -6475,7 +6450,7 @@
         "head_image": "/images/actor/head/avatarCM06.png",
         "active_skill": {
             "activate_skill_point": 2,
-            "description": "造成敵方全體幹部60%ATK傷害，並在1回合內使其ATK-180%。",
+            "description": "造成敵方全體幹部60%ATK傷害，並在1回合內使其ATK-150%。",
             "image": "/images/active_skill/SKCM06_1.png",
             "level": "I",
             "name": "慶典"
@@ -6512,7 +6487,7 @@
                 {
                     "activate_skill_point": 2,
                     "background": "/images/actor_category/active_skill_background/S.png",
-                    "description": "造成敵方全體幹部60%ATK傷害，並在1回合內使其ATK-180%。",
+                    "description": "造成敵方全體幹部60%ATK傷害，並在1回合內使其ATK-150%。",
                     "id": 400,
                     "image": "/images/active_skill/SKCM06_1.png",
                     "level": "I",
@@ -6625,7 +6600,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre2.png",
         "half_image": "/images/actor/half/bustTB03.png",
         "no_weapon_name": "匕首",
-        "id": 1922979,
+        "id": 1008420,
         "nation": "藏國",
         "flag": "/images/home/flag/bigflag04TB.png",
         "relation_exps": 0,
@@ -6954,7 +6929,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre2.png",
         "half_image": "/images/actor/half/bustRB03.png",
         "no_weapon_name": "匕首",
-        "id": 2016544,
+        "id": 1023583,
         "nation": "反賊聯盟",
         "flag": "/images/home/flag/bigflag09RB01.png",
         "relation_exps": 0,
@@ -7114,7 +7089,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre2.png",
         "half_image": "/images/actor/half/bustUG03.png",
         "no_weapon_name": "匕首",
-        "id": 1922984,
+        "id": 1023586,
         "nation": "維吾爾",
         "flag": "/images/home/flag/bigflag06UG.png",
         "relation_exps": 0,
@@ -7198,7 +7173,7 @@
             "vanguard": true,
             "visitable_city": {
                 "hidden": false,
-                "name": "野百合教會"
+                "name": "長沙"
             },
             "visitable_city_id": 286
         },
@@ -7451,7 +7426,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre1.png",
         "half_image": "/images/actor/half/bustMG04.png",
         "no_weapon_name": "刀劍",
-        "id": 1922972,
+        "id": 1008390,
         "nation": "蒙古",
         "flag": "/images/home/flag/bigflag03MG.png",
         "relation_exps": 0,
@@ -7475,9 +7450,7 @@
         "skill": 0,
         "actor_category_order": 40,
         "actor_category_decor": "/images/actor_category/decor/cadrecardG.png",
-        "usable_weapon_ids": [
-            147937
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -7613,7 +7586,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre4.png",
         "half_image": "/images/actor/half/bustKZ01.png",
         "no_weapon_name": "言靈",
-        "id": 1910242,
+        "id": 1008388,
         "nation": "哈薩克",
         "flag": "/images/home/flag/bigflag05KZ.png",
         "relation_exps": 0,
@@ -7637,9 +7610,7 @@
         "skill": 0,
         "actor_category_order": 10,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPp.png",
-        "usable_weapon_ids": [
-            133924
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -7747,7 +7718,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre3.png",
         "half_image": "/images/actor/half/bustFROR02.png",
         "no_weapon_name": "刀劍",
-        "id": 1910240,
+        "id": 1008391,
         "nation": "自由勢力",
         "flag": "/images/home/flag/bigflag00FR.png",
         "relation_exps": 0,
@@ -7771,9 +7742,7 @@
         "skill": 0,
         "actor_category_order": 20,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPt.png",
-        "usable_weapon_ids": [
-            147937
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -7881,7 +7850,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre3.png",
         "half_image": "/images/actor/half/bustFRNM02.png",
         "no_weapon_name": "槍械",
-        "id": 1922980,
+        "id": 1008389,
         "nation": "自由勢力",
         "flag": "/images/home/flag/bigflag00FR.png",
         "relation_exps": 0,
@@ -7905,9 +7874,7 @@
         "skill": 0,
         "actor_category_order": 20,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPt.png",
-        "usable_weapon_ids": [
-            148839
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -8022,7 +7989,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre2.png",
         "half_image": "/images/actor/half/bustMC03.png",
         "no_weapon_name": "爆裂",
-        "id": 1910249,
+        "id": 1008403,
         "nation": "滿洲",
         "flag": "/images/home/flag/bigflag07MC.png",
         "relation_exps": 0,
@@ -8046,14 +8013,7 @@
         "skill": 0,
         "actor_category_order": 30,
         "actor_category_decor": "/images/actor_category/decor/cadrecardS.png",
-        "usable_weapon_ids": [
-            166852,
-            166853,
-            165741,
-            166795,
-            213412,
-            234183
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -8161,7 +8121,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre1.png",
         "half_image": "/images/actor/half/bustRB04.png",
         "no_weapon_name": "刀劍",
-        "id": 1814772,
+        "id": 1008418,
         "nation": "反賊聯盟",
         "flag": "/images/home/flag/bigflag09RB01.png",
         "relation_exps": 0,
@@ -8175,8 +8135,8 @@
         "offense": 1800,
         "head_image": "/images/actor/head/avatarRB04.png",
         "active_skill": {
-            "activate_skill_point": 3,
-            "description": "造成敵方前線幹部550%ATK傷害，副作用10回合內自身DEF-20%。\n",
+            "activate_skill_point": 2,
+            "description": "造成敵方前線幹部550%ATK傷害，10回合內自身DEF-20%。\n",
             "image": "/images/active_skill/SKRB04_1.png",
             "level": "I",
             "name": "星爆棄療斬"
@@ -8185,9 +8145,7 @@
         "skill": 0,
         "actor_category_order": 40,
         "actor_category_decor": "/images/actor_category/decor/cadrecardG.png",
-        "usable_weapon_ids": [
-            147937
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -8211,9 +8169,9 @@
         "actor_prototype": {
             "active_skills": [
                 {
-                    "activate_skill_point": 3,
+                    "activate_skill_point": 2,
                     "background": "/images/actor_category/active_skill_background/G.png",
-                    "description": "造成敵方前線幹部550%ATK傷害，副作用10回合內自身DEF-20%。\n",
+                    "description": "造成敵方前線幹部550%ATK傷害，10回合內自身DEF-20%。\n",
                     "id": 30,
                     "image": "/images/active_skill/SKRB04_1.png",
                     "level": "I",
@@ -8295,7 +8253,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre1.png",
         "half_image": "/images/actor/half/bustHK04.png",
         "no_weapon_name": "重擊",
-        "id": 1922976,
+        "id": 1008392,
         "nation": "香港",
         "flag": "/images/home/flag/bigflag02HK.png",
         "relation_exps": 0,
@@ -8320,8 +8278,8 @@
         "actor_category_order": 40,
         "actor_category_decor": "/images/actor_category/decor/cadrecardG.png",
         "usable_weapon_ids": [
-            130583,
-            239499
+            77304,
+            239604
         ],
         "relation_level": 1,
         "weapon": null,
@@ -8433,7 +8391,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre3.png",
         "half_image": "/images/actor/half/bustKZ02.png",
         "no_weapon_name": "重擊",
-        "id": 1910243,
+        "id": 2234025,
         "nation": "哈薩克",
         "flag": "/images/home/flag/bigflag05KZ.png",
         "relation_exps": 0,
@@ -8458,8 +8416,8 @@
         "actor_category_order": 20,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPt.png",
         "usable_weapon_ids": [
-            130583,
-            239499
+            77304,
+            239604
         ],
         "relation_level": 1,
         "weapon": null,
@@ -8596,7 +8554,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre4.png",
         "half_image": "/images/actor/half/bustMG01.png",
         "no_weapon_name": "言靈",
-        "id": 1814770,
+        "id": 1008393,
         "nation": "蒙古",
         "flag": "/images/home/flag/bigflag03MG.png",
         "relation_exps": 0,
@@ -8620,9 +8578,7 @@
         "skill": 0,
         "actor_category_order": 10,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPp.png",
-        "usable_weapon_ids": [
-            133924
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -8734,7 +8690,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre4.png",
         "half_image": "/images/actor/half/bustTB01.png",
         "no_weapon_name": "槍械",
-        "id": 1814771,
+        "id": 1008394,
         "nation": "藏國",
         "flag": "/images/home/flag/bigflag04TB.png",
         "relation_exps": 0,
@@ -8758,9 +8714,7 @@
         "skill": 0,
         "actor_category_order": 10,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPp.png",
-        "usable_weapon_ids": [
-            148839
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -8872,7 +8826,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre4.png",
         "half_image": "/images/actor/half/bustFRTK01.png",
         "no_weapon_name": "言靈",
-        "id": 1922975,
+        "id": 1118718,
         "nation": "自由勢力",
         "flag": "/images/home/flag/bigflag00FR.png",
         "relation_exps": 0,
@@ -8896,9 +8850,7 @@
         "skill": 0,
         "actor_category_order": 10,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPp.png",
-        "usable_weapon_ids": [
-            133924
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -8910,13 +8862,13 @@
             }
         ],
         "team": {
-            "alphabet_image": "/images/team/D.png",
-            "alphabet_in_team": "D",
-            "id": 184382,
-            "position_in_team": 4,
+            "alphabet_image": "",
+            "alphabet_in_team": "",
+            "id": null,
+            "position_in_team": "",
             "power": 4,
-            "team_number": 2,
-            "team_roman_number": "II"
+            "team_number": null,
+            "team_roman_number": null
         },
         "nation_icon": null,
         "actor_prototype": {
@@ -9034,7 +8986,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre4.png",
         "half_image": "/images/actor/half/bustFRNM01.png",
         "no_weapon_name": "法器",
-        "id": 1973982,
+        "id": 1118627,
         "nation": "自由勢力",
         "flag": "/images/home/flag/bigflag00FR.png",
         "relation_exps": 0,
@@ -9059,8 +9011,7 @@
         "actor_category_order": 10,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPp.png",
         "usable_weapon_ids": [
-            144202,
-            236860
+            236917
         ],
         "relation_level": 1,
         "weapon": null,
@@ -9073,13 +9024,13 @@
             }
         ],
         "team": {
-            "alphabet_image": "/images/team/C.png",
-            "alphabet_in_team": "C",
-            "id": 184382,
-            "position_in_team": 3,
+            "alphabet_image": "",
+            "alphabet_in_team": "",
+            "id": null,
+            "position_in_team": "",
             "power": 4,
-            "team_number": 2,
-            "team_roman_number": "II"
+            "team_number": null,
+            "team_roman_number": null
         },
         "nation_icon": null,
         "actor_prototype": {
@@ -9197,7 +9148,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre4.png",
         "half_image": "/images/actor/half/bustFROR01.png",
         "no_weapon_name": "言靈",
-        "id": 2120578,
+        "id": 2234023,
         "nation": "自由勢力",
         "flag": "/images/home/flag/bigflag00FR.png",
         "relation_exps": 0,
@@ -9205,10 +9156,10 @@
         "scarcity_order": 1,
         "level_cap": 135,
         "scarcity_image": "/images/scarcity/image/b_SSR.png",
-        "level": 1,
+        "level": 80,
         "scarcity": "SSR",
-        "blood": 13000,
-        "offense": 2300,
+        "blood": 107800,
+        "offense": 21260,
         "head_image": "/images/actor/head/avatarFROR01.png",
         "active_skill": {
             "activate_skill_point": 2,
@@ -9218,13 +9169,10 @@
             "name": "擇藥帖"
         },
         "can_evolute": false,
-        "skill": 0,
+        "skill": 21000,
         "actor_category_order": 10,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPp.png",
-        "usable_weapon_ids": [
-            167654,
-            197933
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -9236,13 +9184,13 @@
             }
         ],
         "team": {
-            "alphabet_image": "",
-            "alphabet_in_team": "",
-            "id": null,
-            "position_in_team": "",
-            "power": 4,
-            "team_number": null,
-            "team_roman_number": null
+            "alphabet_image": "/images/team/C.png",
+            "alphabet_in_team": "C",
+            "id": 84058,
+            "position_in_team": 3,
+            "power": 17,
+            "team_number": 1,
+            "team_roman_number": "I"
         },
         "nation_icon": null,
         "actor_prototype": {
@@ -9416,18 +9364,18 @@
         "actor_category_icon": "/images/actor_category/icon/cadre3.png",
         "half_image": "/images/actor/half/bustRB02.png",
         "no_weapon_name": "法器",
-        "id": 2205531,
+        "id": 2234026,
         "nation": "反賊聯盟",
         "flag": "/images/home/flag/bigflag09RB01.png",
         "relation_exps": 0,
         "nation_id": 10,
         "scarcity_order": 1,
-        "level_cap": 80,
+        "level_cap": 190,
         "scarcity_image": "/images/scarcity/image/b_SSR.png",
-        "level": 1,
+        "level": 80,
         "scarcity": "SSR",
-        "blood": 11500,
-        "offense": 2300,
+        "blood": 99680,
+        "offense": 21205,
         "head_image": "/images/actor/head/avatarRB02.png",
         "active_skill": {
             "activate_skill_point": 3,
@@ -9437,15 +9385,25 @@
             "name": "蜃氣"
         },
         "can_evolute": false,
-        "skill": 0,
+        "skill": 19000,
         "actor_category_order": 20,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPt.png",
         "usable_weapon_ids": [
-            197657,
-            236891
+            236917
         ],
         "relation_level": 1,
-        "weapon": null,
+        "weapon": {
+            "id": 236917,
+            "level": 50,
+            "skill": 0,
+            "weapon_prototype": {
+                "description": "魅惑人心的掃把<br/>蘊涵豐沛的魔女之力<br/>戰力放大：2.5倍",
+                "image": "/images/weapon/w02C2.png",
+                "name": "掃把頭",
+                "power": "小"
+            },
+            "weapon_prototype_id": 226
+        },
         "skill_percentage": 0,
         "outfits": [
             {
@@ -9455,13 +9413,13 @@
             }
         ],
         "team": {
-            "alphabet_image": "",
-            "alphabet_in_team": "",
-            "id": null,
-            "position_in_team": "",
-            "power": 4,
-            "team_number": null,
-            "team_roman_number": null
+            "alphabet_image": "/images/team/E.png",
+            "alphabet_in_team": "E",
+            "id": 84058,
+            "position_in_team": 5,
+            "power": 33,
+            "team_number": 1,
+            "team_roman_number": "I"
         },
         "nation_icon": "/images/nation/color_icon/minicoa09RB01.png",
         "actor_prototype": {
@@ -9638,7 +9596,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre2.png",
         "half_image": "/images/actor/half/bustTW03.png",
         "no_weapon_name": "法器",
-        "id": 2210556,
+        "id": 2234024,
         "nation": "臺灣",
         "flag": "/images/home/flag/bigflag08TW.png",
         "relation_exps": 0,
@@ -9646,10 +9604,10 @@
         "scarcity_order": 1,
         "level_cap": 80,
         "scarcity_image": "/images/scarcity/image/b_SSR.png",
-        "level": 58,
+        "level": 63,
         "scarcity": "SSR",
-        "blood": 80400,
-        "offense": 16080,
+        "blood": 86400,
+        "offense": 17280,
         "head_image": "/images/actor/head/avatarTW03.png",
         "active_skill": {
             "activate_skill_point": 2,
@@ -9659,16 +9617,15 @@
             "name": "業火"
         },
         "can_evolute": false,
-        "skill": 912000,
+        "skill": 2037000,
         "actor_category_order": 30,
         "actor_category_decor": "/images/actor_category/decor/cadrecardS.png",
         "usable_weapon_ids": [
-            144799,
-            236853
+            236917
         ],
         "relation_level": 1,
         "weapon": null,
-        "skill_percentage": 26,
+        "skill_percentage": 50,
         "outfits": [
             {
                 "id": 21,
@@ -9677,13 +9634,13 @@
             }
         ],
         "team": {
-            "alphabet_image": "/images/team/B.png",
-            "alphabet_in_team": "B",
-            "id": 215456,
-            "position_in_team": 2,
-            "power": 13,
-            "team_number": 3,
-            "team_roman_number": "III"
+            "alphabet_image": "",
+            "alphabet_in_team": "",
+            "id": null,
+            "position_in_team": "",
+            "power": 17,
+            "team_number": null,
+            "team_roman_number": null
         },
         "nation_icon": "/images/nation/color_icon/minicoa08TW.png",
         "actor_prototype": {
@@ -9860,7 +9817,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre1.png",
         "half_image": "/images/actor/half/bustUG04.png",
         "no_weapon_name": "槍械",
-        "id": 1922977,
+        "id": 1118750,
         "nation": "維吾爾",
         "flag": "/images/home/flag/bigflag06UG.png",
         "relation_exps": 0,
@@ -9884,9 +9841,7 @@
         "skill": 0,
         "actor_category_order": 40,
         "actor_category_decor": "/images/actor_category/decor/cadrecardG.png",
-        "usable_weapon_ids": [
-            148839
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -10248,7 +10203,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre4.png",
         "half_image": "/images/actor/half/bustTW01.png",
         "no_weapon_name": "言靈",
-        "id": 1922974,
+        "id": 1008405,
         "nation": "臺灣",
         "flag": "/images/home/flag/bigflag08TW.png",
         "relation_exps": 0,
@@ -10272,9 +10227,7 @@
         "skill": 0,
         "actor_category_order": 10,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPp.png",
-        "usable_weapon_ids": [
-            133924
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -10286,13 +10239,13 @@
             }
         ],
         "team": {
-            "alphabet_image": "",
-            "alphabet_in_team": "",
-            "id": null,
-            "position_in_team": "",
+            "alphabet_image": "/images/team/A.png",
+            "alphabet_in_team": "A",
+            "id": 215389,
+            "position_in_team": 1,
             "power": 4,
-            "team_number": null,
-            "team_roman_number": null
+            "team_number": 2,
+            "team_roman_number": "II"
         },
         "nation_icon": "/images/nation/color_icon/minicoa08TW.png",
         "actor_prototype": {
@@ -10410,7 +10363,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre1.png",
         "half_image": "/images/actor/half/bustKZ04.png",
         "no_weapon_name": "槍械",
-        "id": 1922983,
+        "id": 1023582,
         "nation": "哈薩克",
         "flag": "/images/home/flag/bigflag05KZ.png",
         "relation_exps": 0,
@@ -10418,10 +10371,10 @@
         "scarcity_order": 2,
         "level_cap": 60,
         "scarcity_image": "/images/scarcity/image/b_SR.png",
-        "level": 50,
+        "level": 1,
         "scarcity": "SR",
-        "blood": 78600,
-        "offense": 16900,
+        "blood": 10000,
+        "offense": 2200,
         "head_image": "/images/actor/head/avatarKZ04.png",
         "active_skill": {
             "activate_skill_point": 3,
@@ -10431,15 +10384,13 @@
             "name": "阿拉什"
         },
         "can_evolute": true,
-        "skill": 476000,
+        "skill": 0,
         "actor_category_order": 40,
         "actor_category_decor": "/images/actor_category/decor/cadrecardG.png",
-        "usable_weapon_ids": [
-            148839
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
-        "skill_percentage": 18,
+        "skill_percentage": 0,
         "outfits": [
             {
                 "id": 7,
@@ -10448,13 +10399,13 @@
             }
         ],
         "team": {
-            "alphabet_image": "/images/team/C.png",
-            "alphabet_in_team": "C",
-            "id": 184383,
-            "position_in_team": 3,
-            "power": 11,
-            "team_number": 3,
-            "team_roman_number": "III"
+            "alphabet_image": "",
+            "alphabet_in_team": "",
+            "id": null,
+            "position_in_team": "",
+            "power": 4,
+            "team_number": null,
+            "team_roman_number": null
         },
         "nation_icon": "/images/nation/color_icon/minicoa05KZ.png",
         "actor_prototype": {
@@ -10575,7 +10526,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre1.png",
         "half_image": "/images/actor/half/bustFROR04.png",
         "no_weapon_name": "槍械",
-        "id": 1814774,
+        "id": 1008417,
         "nation": "自由勢力",
         "flag": "/images/home/flag/bigflag00FR.png",
         "relation_exps": 0,
@@ -10583,10 +10534,10 @@
         "scarcity_order": 2,
         "level_cap": 60,
         "scarcity_image": "/images/scarcity/image/b_SR.png",
-        "level": 60,
+        "level": 1,
         "scarcity": "SR",
-        "blood": 92600,
-        "offense": 19900,
+        "blood": 10000,
+        "offense": 2200,
         "head_image": "/images/actor/head/avatarFROR04.png",
         "active_skill": {
             "activate_skill_point": 1,
@@ -10596,12 +10547,10 @@
             "name": "叢林游擊"
         },
         "can_evolute": true,
-        "skill": 11000,
+        "skill": 0,
         "actor_category_order": 40,
         "actor_category_decor": "/images/actor_category/decor/cadrecardG.png",
-        "usable_weapon_ids": [
-            148839
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -10617,7 +10566,7 @@
             "alphabet_in_team": "",
             "id": null,
             "position_in_team": "",
-            "power": 15,
+            "power": 4,
             "team_number": null,
             "team_roman_number": null
         },
@@ -10737,7 +10686,7 @@
         "actor_category_icon": "/images/actor_category/icon/cadre3.png",
         "half_image": "/images/actor/half/bustFRTK02.png",
         "no_weapon_name": "爆裂",
-        "id": 1910239,
+        "id": 1118628,
         "nation": "自由勢力",
         "flag": "/images/home/flag/bigflag00FR.png",
         "relation_exps": 0,
@@ -10761,14 +10710,7 @@
         "skill": 0,
         "actor_category_order": 20,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPt.png",
-        "usable_weapon_ids": [
-            166852,
-            166853,
-            165741,
-            166795,
-            213412,
-            234183
-        ],
+        "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
         "skill_percentage": 0,
@@ -12730,7 +12672,7 @@
         "head_image": "/images/actor/head/avatarCMILSY.png",
         "active_skill": {
             "activate_skill_point": 2,
-            "description": "造成敵方前線幹部1000%ATK傷害。1回合內敵我其中一方全體幹部ATK-500%（機率80%：20%）。",
+            "description": "造成敵方前線幹部1000%ATK傷害。1回合內敵我其中一方全體幹部ATK-150%（機率80%：20%）。",
             "image": "/images/active_skill/SKCMILSY_1.png",
             "level": "I",
             "name": "玉腿"
@@ -12768,7 +12710,7 @@
                 {
                     "activate_skill_point": 2,
                     "background": "/images/actor_category/active_skill_background/S.png",
-                    "description": "造成敵方前線幹部1000%ATK傷害。1回合內敵我其中一方全體幹部ATK-500%（機率80%：20%）。",
+                    "description": "造成敵方前線幹部1000%ATK傷害。1回合內敵我其中一方全體幹部ATK-150%（機率80%：20%）。",
                     "id": 1032,
                     "image": "/images/active_skill/SKCMILSY_1.png",
                     "level": "I",
@@ -13583,5 +13525,221 @@
         "nation_order": 100,
         "scarcity_icon": "/images/scarcity/icon/s_SSR.png",
         "no_weapon_image": "/images/weapon/w02X.png"
+    },
+    {
+        "actor_category_icon": "/images/actor_category/icon/cadre4.png",
+        "half_image": "/images/actor/half/bustRBTL.png",
+        "no_weapon_name": "言靈",
+        "id": 2317558,
+        "nation": "反賊聯盟",
+        "flag": "/images/home/flag/bigflag09RB01.png",
+        "relation_exps": 0,
+        "nation_id": 10,
+        "scarcity_order": 1,
+        "level_cap": 190,
+        "scarcity_image": "/images/scarcity/image/b_SSR.png",
+        "level": 95,
+        "scarcity": "SSR",
+        "blood": 105000,
+        "offense": 20700,
+        "head_image": "/images/actor/head/avatarRBTL.png",
+        "active_skill": {
+            "activate_skill_point": 1,
+            "description": "回復我方前線幹部100%ATK的HP。1回合內我方前線幹部ATK+100%。",
+            "image": "/images/active_skill/SKRBTL_1.png",
+            "level": "I",
+            "name": "你現在是真的火了"
+        },
+        "can_evolute": false,
+        "skill": 6781000,
+        "actor_category_order": 10,
+        "actor_category_decor": "/images/actor_category/decor/cadrecardPp.png",
+        "usable_weapon_ids": [],
+        "relation_level": 1,
+        "weapon": null,
+        "skill_percentage": 74,
+        "outfits": [
+            {
+                "id": 1147,
+                "image": "/images/actor/gif/tachieRBTL.gif",
+                "name": "李老師"
+            }
+        ],
+        "team": {
+            "alphabet_image": "/images/team/B.png",
+            "alphabet_in_team": "B",
+            "id": 84058,
+            "position_in_team": 2,
+            "power": 19,
+            "team_number": 1,
+            "team_roman_number": "I"
+        },
+        "nation_icon": "/images/nation/color_icon/minicoa09RB01.png",
+        "actor_prototype": {
+            "active_skills": [
+                {
+                    "activate_skill_point": 1,
+                    "background": "/images/actor_category/active_skill_background/Pp.png",
+                    "description": "回復我方前線幹部100%ATK的HP。1回合內我方前線幹部ATK+100%。",
+                    "id": 1230,
+                    "image": "/images/active_skill/SKRBTL_1.png",
+                    "level": "I",
+                    "name": "你現在是真的火了"
+                }
+            ],
+            "actor_category": {
+                "font_color": "#94d5ec",
+                "id": 4,
+                "name": "宣傳家"
+            },
+            "blood_base_value": 11000,
+            "blood_elevation_value": 1000,
+            "description": "傳聞中的窮凶惡極的貓娘，遭警方指控在境外反華勢力的支持下長期編造杜撰國內負面新聞和社會謠言，勾結臺獨分子、日本極右翼勢力、美國反華勢力抹黑國家形象，開展對華輿論戰，賣國求榮。憑此赫赫戰績獲得國內數以百萬計的擁躉，被喜愛她的網友親暱地愛稱為「漢奸貓」、「日雜貓」。",
+            "ethnic_group": "中原",
+            "family": "安徽 阜陽",
+            "has_visit_plot": false,
+            "id": 1043,
+            "name": "李老師",
+            "offense_base_value": 1900,
+            "offense_elevation_value": 200,
+            "origin": "反賊聯盟出身",
+            "relation_level_cap": 1,
+            "religion": "無信仰",
+            "religion_icon": "/images/religion/irreligion_irreligion.png",
+            "sponsor": "李老師不是你老師",
+            "sponsor_gratitude": "感謝 李老師不是你老師 於2026年協助完成本角色人物設定。",
+            "sponsor_image": "/images/sponsor/tks12.png",
+            "talent_1": "你們就偷著樂唄喵",
+            "talent_2": "宣傳家成員ATK+90% <br/>反賊成員HP+60%",
+            "vanguard": false,
+            "visitable_city": null,
+            "visitable_city_id": null
+        },
+        "passive_skills": [
+            {
+                "description": "宣傳家型成員攻擊力+5%",
+                "level": 10
+            },
+            {
+                "description": "宣傳家型成員攻擊力+10%反賊聯盟陣營成員血量+ 5%",
+                "level": 20
+            },
+            {
+                "description": "宣傳家型成員攻擊力+10%反賊聯盟陣營成員血量+ 5%",
+                "level": 30
+            },
+            {
+                "description": "宣傳家型成員攻擊力+15%反賊聯盟陣營成員血量+ 10%",
+                "level": 40
+            },
+            {
+                "description": "宣傳家型成員攻擊力+20%反賊聯盟陣營成員血量+ 10%",
+                "level": 50
+            },
+            {
+                "description": "宣傳家型成員攻擊力+20%反賊聯盟陣營成員血量+ 15%",
+                "level": 60
+            },
+            {
+                "description": "宣傳家型成員攻擊力+25%反賊聯盟陣營成員血量+ 15%",
+                "level": 70
+            },
+            {
+                "description": "宣傳家型成員攻擊力+30%反賊聯盟陣營成員血量+ 20%",
+                "level": 80
+            },
+            {
+                "description": "宣傳家型成員攻擊力+35%反賊聯盟陣營成員血量+ 20%",
+                "level": 90
+            },
+            {
+                "description": "宣傳家型成員攻擊力+40%反賊聯盟陣營成員血量+ 25%",
+                "level": 100
+            },
+            {
+                "description": "宣傳家型成員攻擊力+40%反賊聯盟陣營成員血量+ 30%",
+                "level": 110
+            },
+            {
+                "description": "宣傳家型成員攻擊力+45%反賊聯盟陣營成員血量+ 30%",
+                "level": 120
+            },
+            {
+                "description": "宣傳家型成員攻擊力+45%反賊聯盟陣營成員血量+ 30%",
+                "level": 130
+            },
+            {
+                "description": "宣傳家型成員攻擊力+50%反賊聯盟陣營成員血量+ 35%",
+                "level": 140
+            },
+            {
+                "description": "宣傳家型成員攻擊力+50%反賊聯盟陣營成員血量+ 35%",
+                "level": 150
+            },
+            {
+                "description": "宣傳家型成員攻擊力+55%反賊聯盟陣營成員血量+ 35%",
+                "level": 160
+            },
+            {
+                "description": "宣傳家型成員攻擊力+55%反賊聯盟陣營成員血量+ 40%",
+                "level": 170
+            },
+            {
+                "description": "宣傳家型成員攻擊力+60%反賊聯盟陣營成員血量+ 40%",
+                "level": 180
+            },
+            {
+                "description": "宣傳家型成員攻擊力+60%反賊聯盟陣營成員血量+ 40%",
+                "level": 190
+            },
+            {
+                "description": "宣傳家型成員攻擊力+65%反賊聯盟陣營成員血量+ 45%",
+                "level": 200
+            },
+            {
+                "description": "宣傳家型成員攻擊力+65%反賊聯盟陣營成員血量+ 45%",
+                "level": 210
+            },
+            {
+                "description": "宣傳家型成員攻擊力+70%反賊聯盟陣營成員血量+ 45%",
+                "level": 220
+            },
+            {
+                "description": "宣傳家型成員攻擊力+70%反賊聯盟陣營成員血量+ 50%",
+                "level": 230
+            },
+            {
+                "description": "宣傳家型成員攻擊力+75%反賊聯盟陣營成員血量+ 50%",
+                "level": 240
+            },
+            {
+                "description": "宣傳家型成員攻擊力+75%反賊聯盟陣營成員血量+ 50%",
+                "level": 250
+            },
+            {
+                "description": "宣傳家型成員攻擊力+80%反賊聯盟陣營成員血量+ 55%",
+                "level": 260
+            },
+            {
+                "description": "宣傳家型成員攻擊力+80%反賊聯盟陣營成員血量+ 55%",
+                "level": 270
+            },
+            {
+                "description": "宣傳家型成員攻擊力+85%反賊聯盟陣營成員血量+ 55%",
+                "level": 280
+            },
+            {
+                "description": "宣傳家型成員攻擊力+85%反賊聯盟陣營成員血量+ 60%",
+                "level": 290
+            },
+            {
+                "description": "宣傳家型成員攻擊力+90%反賊聯盟陣營成員血量+ 60%",
+                "level": 300
+            }
+        ],
+        "gif_image": "/images/actor/gif/tachieRBTL.gif",
+        "nation_order": 90,
+        "scarcity_icon": "/images/scarcity/icon/s_SSR.png",
+        "no_weapon_image": "/images/weapon/w01X.png"
     }
 ]

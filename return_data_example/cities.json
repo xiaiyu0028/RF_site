@@ -37,7 +37,7 @@
       },
       "uw_street_image": "/images/site/street/sv_muslim.png",
       "controlled": false,
-      "sword": false,
+      "sword": true,
       "down_city_id": null,
       "visitable": true,
       "nation_battle_score": null,
@@ -49,7 +49,10 @@
       "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": null,
+      "nation_battle": {
+        "close_roll_call_at": "2026-12-06T06:34:49Z",
+        "nation_icon": "/images/nation/color_icon/minicoa04TB.png"
+      },
       "focus": false,
       "map_building": "/images/cities/building/muslim.png",
       "window_view_image": "/images/site/window/wsv_muslim.png",
@@ -8507,10 +8510,10 @@
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
-      "focus": true,
+      "focus": false,
       "map_building": "/images/cities/building/oriental.png",
       "window_view_image": "/images/site/window/wsv_south_china.png",
-      "spoil_reference": -1,
+      "spoil_reference": 3,
       "position": 380,
       "sovereign": "印度支那聯盟",
       "hq_word": null,
@@ -8662,7 +8665,7 @@
         "number": "III",
         "serial": 5
       },
-      "status": "locked",
+      "status": "attackable",
       "capital": false,
       "control_name": "東甌國 臨海七軍",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovIndochineseLeague.png",
@@ -8693,7 +8696,7 @@
       "focus": false,
       "map_building": "/images/cities/building/seasian.png",
       "window_view_image": "/images/site/window/wsv_indochina.png",
-      "spoil_reference": -2,
+      "spoil_reference": 3,
       "position": 390,
       "sovereign": "印度支那聯盟",
       "hq_word": null,
@@ -8838,7 +8841,7 @@
         "number": "III",
         "serial": 6
       },
-      "status": "locked",
+      "status": "attackable",
       "capital": false,
       "control_name": "一即萬物",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovIndochineseLeague.png",
@@ -8870,7 +8873,7 @@
       "focus": false,
       "map_building": "/images/cities/building/seasian.png",
       "window_view_image": "/images/site/window/wsv_indochina.png",
-      "spoil_reference": -2,
+      "spoil_reference": 3,
       "position": 400,
       "sovereign": "印度支那聯盟",
       "hq_word": null,
@@ -9032,7 +9035,7 @@
         "number": "III",
         "serial": 7
       },
-      "status": "locked",
+      "status": "attackable",
       "capital": false,
       "control_name": "一即萬物",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
@@ -9064,7 +9067,7 @@
       "focus": false,
       "map_building": "/images/cities/building/seasian.png",
       "window_view_image": "/images/site/window/wsv_indochina.png",
-      "spoil_reference": -2,
+      "spoil_reference": 3,
       "position": 410,
       "sovereign": "人民共和國",
       "hq_word": null,
@@ -9221,7 +9224,7 @@
         "number": "III",
         "serial": 8
       },
-      "status": "locked",
+      "status": "attackable",
       "capital": false,
       "control_name": "東甌國 章安二軍",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
@@ -9254,7 +9257,7 @@
       "focus": false,
       "map_building": "/images/cities/building/seasian.png",
       "window_view_image": "/images/site/window/wsv_indochina.png",
-      "spoil_reference": -2,
+      "spoil_reference": 3,
       "position": 420,
       "sovereign": "人民共和國",
       "hq_word": null,
@@ -9409,7 +9412,7 @@
         "number": "III",
         "serial": 9
       },
-      "status": "locked",
+      "status": "attackable",
       "capital": false,
       "control_name": "一即萬物",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovIndochineseLeague.png",
@@ -9443,7 +9446,7 @@
       "focus": false,
       "map_building": "/images/cities/building/oriental.png",
       "window_view_image": "/images/site/window/wsv_south_china.png",
-      "spoil_reference": -2,
+      "spoil_reference": 3,
       "position": 430,
       "sovereign": "印度支那聯盟",
       "hq_word": null,
@@ -9586,7 +9589,7 @@
         "number": "III",
         "serial": 10
       },
-      "status": "locked",
+      "status": "attackable",
       "capital": false,
       "control_name": "東甌國 章安二軍",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovIndochineseLeague.png",
@@ -9619,7 +9622,7 @@
       "focus": false,
       "map_building": "/images/cities/building/austric.png",
       "window_view_image": "/images/site/window/wsv_indochina.png",
-      "spoil_reference": -2,
+      "spoil_reference": 3,
       "position": 440,
       "sovereign": "印度支那聯盟",
       "hq_word": null,
@@ -9768,7 +9771,7 @@
         "number": "III",
         "serial": 11
       },
-      "status": "locked",
+      "status": "attackable",
       "capital": false,
       "control_name": "西藏人民議會-無",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovIndochineseLeague.png",
@@ -9805,7 +9808,7 @@
       "focus": false,
       "map_building": "/images/cities/building/austric.png",
       "window_view_image": "/images/site/window/wsv_indochina.png",
-      "spoil_reference": -2,
+      "spoil_reference": 3,
       "position": 450,
       "sovereign": "印度支那聯盟",
       "hq_word": null,
@@ -9963,7 +9966,7 @@
         "number": "III",
         "serial": 12
       },
-      "status": "locked",
+      "status": "attackable",
       "capital": false,
       "control_name": "一即萬物",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovIndochineseLeague.png",
@@ -9995,7 +9998,7 @@
       "focus": false,
       "map_building": "/images/cities/building/seasian.png",
       "window_view_image": "/images/site/window/wsv_indochina.png",
-      "spoil_reference": -2,
+      "spoil_reference": 3,
       "position": 460,
       "sovereign": "印度支那聯盟",
       "hq_word": null,
@@ -10142,7 +10145,7 @@
         "number": "III",
         "serial": 13
       },
-      "status": "locked",
+      "status": "attackable",
       "capital": true,
       "control_name": "東甌國 東甌一軍",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovIndochineseLeague.png",
@@ -10184,7 +10187,7 @@
       "focus": false,
       "map_building": "/images/cities/building/seasian.png",
       "window_view_image": "/images/site/window/wsv_indochina.png",
-      "spoil_reference": -2,
+      "spoil_reference": 2,
       "position": 470,
       "sovereign": "印度支那聯盟",
       "hq_word": "本屆領導",
@@ -10339,7 +10342,7 @@
         "number": "III",
         "serial": 14
       },
-      "status": "locked",
+      "status": "attackable",
       "capital": false,
       "control_name": "東甌國 臨海七軍",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNusantarianLeague.png",
@@ -10375,7 +10378,7 @@
       "focus": false,
       "map_building": "/images/cities/building/seasian.png",
       "window_view_image": "/images/site/window/wsv_nusantaria.png",
-      "spoil_reference": -2,
+      "spoil_reference": 3,
       "position": 480,
       "sovereign": "努山達拉聯盟",
       "hq_word": null,
@@ -10533,7 +10536,7 @@
         "number": "III",
         "serial": 15
       },
-      "status": "locked",
+      "status": "attackable",
       "capital": false,
       "control_name": "東甌國 章安二軍",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNusantarianLeague.png",
@@ -10568,7 +10571,7 @@
       "focus": false,
       "map_building": "/images/cities/building/western.png",
       "window_view_image": "/images/site/window/wsv_nusantaria.png",
-      "spoil_reference": -2,
+      "spoil_reference": 3,
       "position": 490,
       "sovereign": "努山達拉聯盟",
       "hq_word": null,
@@ -10737,7 +10740,7 @@
         "number": "III",
         "serial": 16
       },
-      "status": "locked",
+      "status": "attackable",
       "capital": false,
       "control_name": "東甌國 臨海七軍",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNusantarianLeague.png",
@@ -10776,7 +10779,7 @@
       "focus": false,
       "map_building": "/images/cities/building/seasian.png",
       "window_view_image": "/images/site/window/wsv_nusantaria.png",
-      "spoil_reference": -2,
+      "spoil_reference": 3,
       "position": 500,
       "sovereign": "努山達拉聯盟",
       "hq_word": null,
@@ -10818,8 +10821,8 @@
       "map_building_frame": "/images/cities/building/frame_hindu.png",
       "id": 541,
       "control_nation": {
-        "id": 10,
-        "name": "反賊聯盟"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -10833,7 +10836,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "東甌國 臨海七軍",
+      "control_name": "無盡意",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovBharathiLeague.png",
       "energy_charge": 50,
       "uw_king_id": 822015,
@@ -10861,14 +10864,14 @@
       "center_reference": true,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag09RB52.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
-      "focus": false,
+      "focus": true,
       "map_building": "/images/cities/building/hindu.png",
       "window_view_image": "/images/site/window/wsv_hindu.png",
-      "spoil_reference": -2,
+      "spoil_reference": -1,
       "position": 510,
       "sovereign": "婆羅多聯盟",
       "hq_word": null,
@@ -10903,12 +10906,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner09RB52.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 6270,
-        "name": "東甌國 臨海七軍",
-        "nation_id": 10
+        "id": 5403,
+        "name": "無盡意",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": 540,
@@ -11876,7 +11879,7 @@
       },
       "uw_street_image": "/images/site/street/sv_tibet.png",
       "controlled": false,
-      "sword": false,
+      "sword": true,
       "down_city_id": null,
       "visitable": true,
       "nation_battle_score": null,
@@ -11888,7 +11891,10 @@
       "control_triangle_flag": "/images/cities/triangle/smallflag04TB.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": null,
+      "nation_battle": {
+        "close_roll_call_at": "2026-12-06T06:33:07Z",
+        "nation_icon": "/images/nation/color_icon/minicoa06UG.png"
+      },
       "focus": false,
       "map_building": "/images/cities/building/tibetan.png",
       "window_view_image": "/images/site/window/wsv_tibet.png",
@@ -12135,8 +12141,8 @@
       "map_building_frame": "/images/cities/building/frame_himalayan.png",
       "id": 557,
       "control_nation": {
-        "id": 1,
-        "name": "紅軍"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -12150,7 +12156,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "🐉红十三军－西北红速递",
+      "control_name": "無盡意",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovBharathiLeague.png",
       "energy_charge": 50,
       "uw_king_id": 774512,
@@ -12173,13 +12179,10 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": {
-        "close_roll_call_at": null,
-        "nation_icon": null
-      },
+      "nation_battle": null,
       "focus": false,
       "map_building": "/images/cities/building/himalayan.png",
       "window_view_image": "/images/site/window/wsv_hindu.png",
@@ -12211,12 +12214,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner01CM.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 7009,
-        "name": "🐉红十三军－西北红速递",
-        "nation_id": 1
+        "id": 5403,
+        "name": "無盡意",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -12641,8 +12644,8 @@
       "map_building_frame": "/images/cities/building/frame_tibetan.png",
       "id": 544,
       "control_nation": {
-        "id": 4,
-        "name": "藏國"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -12656,7 +12659,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "東印度公司",
+      "control_name": "無盡意",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovBharathiLeague.png",
       "energy_charge": 50,
       "uw_king_id": 744364,
@@ -12672,7 +12675,7 @@
       },
       "uw_street_image": "/images/site/street/sv_tibet.png",
       "controlled": false,
-      "sword": false,
+      "sword": true,
       "down_city_id": null,
       "visitable": true,
       "nation_battle_score": null,
@@ -12681,10 +12684,13 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE7.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag04TB.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": null,
+      "nation_battle": {
+        "close_roll_call_at": "2026-12-06T06:35:12Z",
+        "nation_icon": "/images/nation/color_icon/minicoa04TB.png"
+      },
       "focus": false,
       "map_building": "/images/cities/building/tibetan.png",
       "window_view_image": "/images/site/window/wsv_tibet.png",
@@ -12707,12 +12713,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner04TB.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/BGM04.mp3",
       "control_union": {
-        "id": 13944,
-        "name": "東印度公司",
-        "nation_id": 4
+        "id": 5403,
+        "name": "無盡意",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -12935,7 +12941,7 @@
       },
       "uw_street_image": "/images/site/street/sv_muslim.png",
       "controlled": false,
-      "sword": false,
+      "sword": true,
       "down_city_id": null,
       "visitable": true,
       "nation_battle_score": null,
@@ -12947,7 +12953,10 @@
       "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": null,
+      "nation_battle": {
+        "close_roll_call_at": "2026-12-06T06:35:00Z",
+        "nation_icon": "/images/nation/color_icon/minicoa04TB.png"
+      },
       "focus": false,
       "map_building": "/images/cities/building/muslim.png",
       "window_view_image": "/images/site/window/wsv_muslim.png",
@@ -13329,7 +13338,7 @@
       "left_city_id": null,
       "up_city_id": null,
       "uw_king": {
-        "avatar": "/images/actor/head/smallavatarHK01A.png",
+        "avatar": "/images/actor/head/smallavatarRBTL.png",
         "emblem": "/images/nation/color_icon/minicoa04TB.png",
         "id": 702741,
         "nickname": "大姐頭的工具人"
@@ -13534,8 +13543,8 @@
       "map_building_frame": "/images/cities/building/frame_muslim.png",
       "id": 494,
       "control_nation": {
-        "id": 5,
-        "name": "維吾爾"
+        "id": 2,
+        "name": "臺灣"
       },
       "bonus": {
         "changeable": false,
@@ -13549,7 +13558,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "亂投票當市民聯盟",
+      "control_name": "愛情摩天輪",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 60,
       "uw_king_id": 745549,
@@ -13577,7 +13586,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag08TW.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -13613,12 +13622,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner06UG.png",
+      "map_control": "/images/cities/control/INFbanner08TW.png",
       "uw_music": "/audio/music/BGM05.mp3",
       "control_union": {
-        "id": 1522,
-        "name": "亂投票當市民聯盟",
-        "nation_id": 5
+        "id": 3577,
+        "name": "愛情摩天輪",
+        "nation_id": 2
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -13672,7 +13681,7 @@
       },
       "uw_street_image": "/images/site/street/sv_kazakh.png",
       "controlled": false,
-      "sword": false,
+      "sword": true,
       "down_city_id": null,
       "visitable": true,
       "nation_battle_score": null,
@@ -13684,7 +13693,10 @@
       "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": null,
+      "nation_battle": {
+        "close_roll_call_at": "2026-12-06T06:35:22Z",
+        "nation_icon": "/images/nation/color_icon/minicoa08TW.png"
+      },
       "focus": false,
       "map_building": "/images/cities/building/muslim.png",
       "window_view_image": "/images/site/window/wsv_kazakh.png",
@@ -13724,7 +13736,7 @@
       "left_city_id": null,
       "up_city_id": null,
       "uw_king": {
-        "avatar": "/images/actor/head/smallavatarHK05.png",
+        "avatar": "/images/actor/head/smallavatarRBTL.png",
         "emblem": "/images/nation/color_icon/minicoa04TB.png",
         "id": 743545,
         "nickname": "大姐頭的粉絲"
@@ -13864,7 +13876,7 @@
         "10": 0,
         "2": 1,
         "3": 1,
-        "4": 6,
+        "4": 5,
         "5": 0,
         "6": 92,
         "8": 0
@@ -13883,7 +13895,10 @@
       "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": null,
+      "nation_battle": {
+        "close_roll_call_at": null,
+        "nation_icon": null
+      },
       "focus": false,
       "map_building": "/images/cities/building/muslim.png",
       "window_view_image": "/images/site/window/wsv_kazakh.png",
@@ -13963,9 +13978,9 @@
       "uw_dominance": {
         "2": 0,
         "3": 1,
-        "4": 23,
-        "6": 70,
-        "7": 5
+        "4": 27,
+        "6": 67,
+        "7": 4
       },
       "uw_street_image": "/images/site/street/sv_kazakh.png",
       "controlled": false,
@@ -13981,7 +13996,10 @@
       "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": null,
+      "nation_battle": {
+        "close_roll_call_at": null,
+        "nation_icon": null
+      },
       "focus": false,
       "map_building": "/images/cities/building/muslim.png",
       "window_view_image": "/images/site/window/wsv_kazakh.png",
@@ -14342,8 +14360,8 @@
       "map_building_frame": "/images/cities/building/frame_kazakh_yurt.png",
       "id": 489,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -14357,7 +14375,7 @@
       },
       "status": "locked",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 751016,
@@ -14374,22 +14392,19 @@
       },
       "uw_street_image": "/images/site/street/sv_kazakh.png",
       "controlled": false,
-      "sword": true,
+      "sword": false,
       "down_city_id": null,
       "visitable": true,
-      "nation_battle_score": "0:0",
+      "nation_battle_score": null,
       "map_sovereign": "/images/cities/sovereign/SOVbannerNorthernCommonwealth.png",
       "reward_collected": false,
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": {
-        "close_roll_call_at": "2026-12-06T05:59:05Z",
-        "nation_icon": "/images/nation/color_icon/minicoa06UG.png"
-      },
+      "nation_battle": null,
       "focus": false,
       "map_building": "/images/cities/building/kazakh_yurt.png",
       "window_view_image": "/images/site/window/wsv_kazakh.png",
@@ -14425,12 +14440,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/BGM05.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -14537,7 +14552,7 @@
       "left_city_id": null,
       "up_city_id": 101,
       "uw_king": {
-        "avatar": "/images/actor/head/smallavatarFRMA01B.png",
+        "avatar": "/images/actor/head/smallavatarRBTL.png",
         "emblem": "/images/nation/color_icon/minicoa04TB.png",
         "id": 688556,
         "nickname": "大姐頭的跟班"
@@ -14651,8 +14666,8 @@
       "map_building_frame": "/images/cities/building/frame_russo_kazakh.png",
       "id": 484,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -14666,7 +14681,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 713288,
@@ -14682,7 +14697,7 @@
       },
       "uw_street_image": "/images/site/street/sv_post_soviet.png",
       "controlled": false,
-      "sword": true,
+      "sword": false,
       "down_city_id": null,
       "visitable": true,
       "nation_battle_score": null,
@@ -14691,13 +14706,10 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": {
-        "close_roll_call_at": "2026-12-06T06:01:56Z",
-        "nation_icon": "/images/nation/color_icon/minicoa06UG.png"
-      },
+      "nation_battle": null,
       "focus": false,
       "map_building": "/images/cities/building/russo_kazakh.png",
       "window_view_image": "/images/site/window/wsv_post_soviet.png",
@@ -14722,12 +14734,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/nation_slides.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -14748,8 +14760,8 @@
       "map_building_frame": "/images/cities/building/frame_muslim.png",
       "id": 483,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -14763,7 +14775,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 658383,
@@ -14781,7 +14793,7 @@
       },
       "uw_street_image": "/images/site/street/sv_kazakh.png",
       "controlled": false,
-      "sword": true,
+      "sword": false,
       "down_city_id": 503,
       "visitable": true,
       "nation_battle_score": null,
@@ -14790,13 +14802,10 @@
       "center_reference": true,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": {
-        "close_roll_call_at": "2026-12-06T06:02:08Z",
-        "nation_icon": "/images/nation/color_icon/minicoa06UG.png"
-      },
+      "nation_battle": null,
       "focus": false,
       "map_building": "/images/cities/building/muslim.png",
       "window_view_image": "/images/site/window/wsv_kazakh.png",
@@ -14823,12 +14832,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/BGM05.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": 105,
       "up_city_id": null,
@@ -14849,8 +14858,8 @@
       "map_building_frame": "/images/cities/building/frame_russo_kazakh.png",
       "id": 485,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -14864,7 +14873,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 819021,
@@ -14890,7 +14899,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -14920,12 +14929,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/nation_slides.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -14946,8 +14955,8 @@
       "map_building_frame": "/images/cities/building/frame_muslim.png",
       "id": 479,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -14961,7 +14970,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 647668,
@@ -14986,7 +14995,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -15015,17 +15024,17 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/BGM05.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
       "uw_king": {
-        "avatar": "/images/actor/head/smallavatarFROR07.png",
+        "avatar": "/images/actor/head/smallavatarRBTL.png",
         "emblem": "/images/nation/color_icon/minicoa04TB.png",
         "id": 647668,
         "nickname": "菲特．T哈洛溫"
@@ -15041,8 +15050,8 @@
       "map_building_frame": "/images/cities/building/frame_muslim.png",
       "id": 478,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -15056,7 +15065,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 821366,
@@ -15080,7 +15089,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -15104,12 +15113,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/BGM05.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -15130,8 +15139,8 @@
       "map_building_frame": "/images/cities/building/frame_mongolian.png",
       "id": 477,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -15145,7 +15154,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 693761,
@@ -15171,7 +15180,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -15191,12 +15200,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/BGM03.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -15217,8 +15226,8 @@
       "map_building_frame": "/images/cities/building/frame_russian.png",
       "id": 105,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -15232,7 +15241,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 649230,
@@ -15262,7 +15271,7 @@
       "center_reference": true,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -15293,17 +15302,17 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/nation_slides.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": 572,
       "up_city_id": null,
       "uw_king": {
-        "avatar": "/images/actor/head/smallavatarRB05A.png",
+        "avatar": "/images/actor/head/smallavatarRBTL.png",
         "emblem": "/images/nation/color_icon/minicoa04TB.png",
         "id": 649230,
         "nickname": "譚雅·馮·提古雷查夫"
@@ -15319,8 +15328,8 @@
       "map_building_frame": "/images/cities/building/frame_russo_kazakh.png",
       "id": 103,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -15334,7 +15343,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 646227,
@@ -15360,7 +15369,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -15393,12 +15402,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/nation_slides.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -15419,8 +15428,8 @@
       "map_building_frame": "/images/cities/building/frame_russian.png",
       "id": 102,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -15434,7 +15443,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 847642,
@@ -15463,7 +15472,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -15497,12 +15506,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/nation_slides.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -15523,8 +15532,8 @@
       "map_building_frame": "/images/cities/building/frame_russo_kazakh.png",
       "id": 482,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -15538,7 +15547,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 753496,
@@ -15563,7 +15572,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -15597,12 +15606,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/nation_slides.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -15623,8 +15632,8 @@
       "map_building_frame": "/images/cities/building/frame_russo_kazakh.png",
       "id": 481,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -15638,7 +15647,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 753496,
@@ -15663,7 +15672,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -15693,12 +15702,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/nation_slides.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -15719,8 +15728,8 @@
       "map_building_frame": "/images/cities/building/frame_russo_kazakh.png",
       "id": 486,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -15734,7 +15743,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 754398,
@@ -15760,7 +15769,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -15796,12 +15805,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/nation_slides.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -15822,8 +15831,8 @@
       "map_building_frame": "/images/cities/building/frame_russo_kazakh.png",
       "id": 492,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -15837,7 +15846,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 654552,
@@ -15863,7 +15872,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -15891,12 +15900,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/nation_slides.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -15917,8 +15926,8 @@
       "map_building_frame": "/images/cities/building/frame_kazakh_yurt.png",
       "id": 487,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -15932,7 +15941,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 716837,
@@ -15959,7 +15968,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE7.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -15990,12 +15999,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/BGM05.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -16201,8 +16210,8 @@
       "map_building_frame": "/images/cities/building/frame_russian.png",
       "id": 118,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -16216,7 +16225,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 654552,
@@ -16239,7 +16248,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE7.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -16271,12 +16280,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/nation_slides.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -16297,8 +16306,8 @@
       "map_building_frame": "/images/cities/building/frame_russian.png",
       "id": 104,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -16312,7 +16321,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 808066,
@@ -16339,7 +16348,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -16372,12 +16381,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/nation_slides.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -16398,8 +16407,8 @@
       "map_building_frame": "/images/cities/building/frame_russian.png",
       "id": 101,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -16413,7 +16422,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 807749,
@@ -16440,7 +16449,7 @@
       "center_reference": true,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -16472,12 +16481,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/nation_slides.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": 483,
       "up_city_id": null,
@@ -16498,8 +16507,8 @@
       "map_building_frame": "/images/cities/building/frame_russian.png",
       "id": 100,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -16513,7 +16522,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 780788,
@@ -16537,7 +16546,7 @@
       "center_reference": true,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -16566,12 +16575,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/nation_slides.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": 101,
       "up_city_id": null,
@@ -16592,8 +16601,8 @@
       "map_building_frame": "/images/cities/building/frame_mongolian.png",
       "id": 114,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 3,
+        "name": "香港"
       },
       "bonus": {
         "changeable": false,
@@ -16607,7 +16616,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "赤軍擊退唯一の道",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 778072,
@@ -16631,7 +16640,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE7.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag02HK.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -16654,12 +16663,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner02HK.png",
       "uw_music": "/audio/music/BGM03.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 2176,
+        "name": "赤軍擊退唯一の道",
+        "nation_id": 3
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -16967,8 +16976,8 @@
       "map_building_frame": "/images/cities/building/frame_russian.png",
       "id": 99,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -16982,7 +16991,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "渣咖車",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 740126,
@@ -17004,7 +17013,7 @@
       "center_reference": true,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -17034,12 +17043,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/nation_slides.mp3",
       "control_union": {
-        "id": 6027,
-        "name": "渣咖車",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": 100,
       "up_city_id": null,
@@ -17060,8 +17069,8 @@
       "map_building_frame": "/images/cities/building/frame_mongolian.png",
       "id": 98,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -17075,7 +17084,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "亂投票當市民聯盟",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 847628,
@@ -17098,7 +17107,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -17136,12 +17145,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/BGM03.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 1522,
+        "name": "亂投票當市民聯盟",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -17162,8 +17171,8 @@
       "map_building_frame": "/images/cities/building/frame_mongolian.png",
       "id": 111,
       "control_nation": {
-        "id": 5,
-        "name": "維吾爾"
+        "id": 8,
+        "name": "蒙古"
       },
       "bonus": {
         "changeable": false,
@@ -17177,7 +17186,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "東突厥斯坦國民先鋒隊",
+      "control_name": "噔噔！神奇滅殺港紅雲吞麵",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovNorthernCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 712560,
@@ -17193,7 +17202,7 @@
       },
       "uw_street_image": "/images/site/street/sv_mongolia.png",
       "controlled": false,
-      "sword": false,
+      "sword": true,
       "down_city_id": null,
       "visitable": true,
       "nation_battle_score": null,
@@ -17202,10 +17211,13 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": null,
+      "nation_battle": {
+        "close_roll_call_at": "2026-12-06T06:35:08Z",
+        "nation_icon": "/images/nation/color_icon/minicoa06UG.png"
+      },
       "focus": false,
       "map_building": "/images/cities/building/mongolian.png",
       "window_view_image": "/images/site/window/wsv_mongolia.png",
@@ -17240,12 +17252,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner06UG.png",
+      "map_control": "/images/cities/control/INFbanner03MG.png",
       "uw_music": "/audio/music/BGM03.mp3",
       "control_union": {
-        "id": 5334,
-        "name": "東突厥斯坦國民先鋒隊",
-        "nation_id": 5
+        "id": 3398,
+        "name": "噔噔！神奇滅殺港紅雲吞麵",
+        "nation_id": 8
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -18558,7 +18570,7 @@
       },
       "uw_street_image": "/images/site/street/sv_post_soviet.png",
       "controlled": false,
-      "sword": false,
+      "sword": true,
       "down_city_id": 75,
       "visitable": true,
       "nation_battle_score": null,
@@ -18570,7 +18582,10 @@
       "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": null,
+      "nation_battle": {
+        "close_roll_call_at": "2026-12-06T06:32:08Z",
+        "nation_icon": "/images/nation/color_icon/minicoa08TW.png"
+      },
       "focus": false,
       "map_building": "/images/cities/building/russian.png",
       "window_view_image": "/images/site/window/wsv_post_soviet.png",
@@ -18652,10 +18667,10 @@
       },
       "uw_street_image": "/images/site/street/sv_post_soviet.png",
       "controlled": false,
-      "sword": false,
+      "sword": true,
       "down_city_id": null,
       "visitable": true,
-      "nation_battle_score": null,
+      "nation_battle_score": "0:0",
       "map_sovereign": "/images/cities/sovereign/SOVbannerNorthernCommonwealth.png",
       "reward_collected": false,
       "center_reference": false,
@@ -18664,7 +18679,10 @@
       "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": null,
+      "nation_battle": {
+        "close_roll_call_at": "2026-12-06T06:32:01Z",
+        "nation_icon": "/images/nation/color_icon/minicoa08TW.png"
+      },
       "focus": false,
       "map_building": "/images/cities/building/russian.png",
       "window_view_image": "/images/site/window/wsv_post_soviet.png",
@@ -18742,10 +18760,10 @@
       },
       "uw_street_image": "/images/site/street/sv_japan.png",
       "controlled": false,
-      "sword": false,
+      "sword": true,
       "down_city_id": null,
       "visitable": true,
-      "nation_battle_score": null,
+      "nation_battle_score": "0:0",
       "map_sovereign": "/images/cities/sovereign/SOVbannerJapaneseMonarchy.png",
       "reward_collected": false,
       "center_reference": false,
@@ -18754,7 +18772,10 @@
       "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": null,
+      "nation_battle": {
+        "close_roll_call_at": "2026-12-06T06:31:53Z",
+        "nation_icon": "/images/nation/color_icon/minicoa08TW.png"
+      },
       "focus": false,
       "map_building": "/images/cities/building/japanese.png",
       "window_view_image": "/images/site/window/wsv_japan.png",
@@ -18801,8 +18822,8 @@
       "map_building_frame": "/images/cities/building/frame_japanese.png",
       "id": 63,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 2,
+        "name": "臺灣"
       },
       "bonus": {
         "changeable": false,
@@ -18816,7 +18837,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "🐿️㊄㊍㍿",
+      "control_name": "愛情摩天輪",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovJapaneseMonarchy.png",
       "energy_charge": 5,
       "uw_king_id": 791791,
@@ -18841,7 +18862,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag08TW.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -18869,12 +18890,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner08TW.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 5980,
-        "name": "🐿️㊄㊍㍿",
-        "nation_id": 8
+        "id": 3577,
+        "name": "愛情摩天輪",
+        "nation_id": 2
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -18895,8 +18916,8 @@
       "map_building_frame": "/images/cities/building/frame_japanese.png",
       "id": 64,
       "control_nation": {
-        "id": 5,
-        "name": "維吾爾"
+        "id": 2,
+        "name": "臺灣"
       },
       "bonus": {
         "changeable": false,
@@ -18910,7 +18931,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "東突厥斯坦國民先鋒隊",
+      "control_name": "愛情摩天輪",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
       "energy_charge": 5,
       "uw_king_id": 813539,
@@ -18937,7 +18958,7 @@
       "center_reference": true,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag08TW.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -18970,12 +18991,12 @@
       ],
       "reward": false,
       "description": "_",
-      "map_control": "/images/cities/control/INFbanner06UG.png",
+      "map_control": "/images/cities/control/INFbanner08TW.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 5334,
-        "name": "東突厥斯坦國民先鋒隊",
-        "nation_id": 5
+        "id": 3577,
+        "name": "愛情摩天輪",
+        "nation_id": 2
       },
       "left_city_id": 70,
       "up_city_id": 75,
@@ -18996,8 +19017,8 @@
       "map_building_frame": "/images/cities/building/frame_japanese.png",
       "id": 65,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 2,
+        "name": "臺灣"
       },
       "bonus": {
         "changeable": false,
@@ -19011,7 +19032,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "愛情摩天輪",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovJapaneseMonarchy.png",
       "energy_charge": 5,
       "uw_king_id": 812268,
@@ -19039,7 +19060,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag08TW.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -19075,12 +19096,12 @@
       ],
       "reward": false,
       "description": "_",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner08TW.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 3577,
+        "name": "愛情摩天輪",
+        "nation_id": 2
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -19101,8 +19122,8 @@
       "map_building_frame": "/images/cities/building/frame_japanese.png",
       "id": 66,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 2,
+        "name": "臺灣"
       },
       "bonus": {
         "changeable": false,
@@ -19116,7 +19137,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "愛情摩天輪",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovJapaneseMonarchy.png",
       "energy_charge": 5,
       "uw_king_id": 669094,
@@ -19144,7 +19165,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag08TW.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -19172,12 +19193,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner08TW.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 3577,
+        "name": "愛情摩天輪",
+        "nation_id": 2
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -19198,8 +19219,8 @@
       "map_building_frame": "/images/cities/building/frame_hokkien.png",
       "id": 67,
       "control_nation": {
-        "id": 10,
-        "name": "反賊聯盟"
+        "id": 2,
+        "name": "臺灣"
       },
       "bonus": {
         "changeable": false,
@@ -19213,7 +19234,7 @@
       },
       "status": "locked",
       "capital": false,
-      "control_name": "白軍自助資源車",
+      "control_name": "愛情摩天輪",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovJapaneseMonarchy.png",
       "energy_charge": 5,
       "uw_king_id": 735564,
@@ -19239,7 +19260,7 @@
       "center_reference": true,
       "sound_effect": "/audio/sound_effect/SE7.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag09RB14.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag08TW.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -19263,12 +19284,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner09RB14.png",
+      "map_control": "/images/cities/control/INFbanner08TW.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 6322,
-        "name": "白軍自助資源車",
-        "nation_id": 10
+        "id": 3577,
+        "name": "愛情摩天輪",
+        "nation_id": 2
       },
       "left_city_id": 281,
       "up_city_id": 64,
@@ -19289,8 +19310,8 @@
       "map_building_frame": "/images/cities/building/frame_oriental.png",
       "id": 71,
       "control_nation": {
-        "id": 10,
-        "name": "反賊聯盟"
+        "id": 2,
+        "name": "臺灣"
       },
       "bonus": {
         "changeable": false,
@@ -19304,7 +19325,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "白軍自助資源車",
+      "control_name": "愛情摩天輪",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovCoreanConfederation.png",
       "energy_charge": 5,
       "uw_king_id": 739941,
@@ -19330,7 +19351,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag09RB14.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag08TW.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -19359,12 +19380,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner09RB14.png",
+      "map_control": "/images/cities/control/INFbanner08TW.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 6322,
-        "name": "白軍自助資源車",
-        "nation_id": 10
+        "id": 3577,
+        "name": "愛情摩天輪",
+        "nation_id": 2
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -19385,8 +19406,8 @@
       "map_building_frame": "/images/cities/building/frame_oriental.png",
       "id": 70,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 2,
+        "name": "臺灣"
       },
       "bonus": {
         "changeable": false,
@@ -19400,7 +19421,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "愛情摩天輪",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovCoreanConfederation.png",
       "energy_charge": 5,
       "uw_king_id": 799111,
@@ -19426,7 +19447,7 @@
       "center_reference": true,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag08TW.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -19464,12 +19485,12 @@
       ],
       "reward": false,
       "description": "_",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner08TW.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 3577,
+        "name": "愛情摩天輪",
+        "nation_id": 2
       },
       "left_city_id": 293,
       "up_city_id": 87,
@@ -19684,13 +19705,13 @@
     },
     {
       "title": "-",
-      "movable": false,
+      "movable": true,
       "point_description": null,
       "map_building_frame": "/images/cities/building/frame_oriental.png",
       "id": 69,
       "control_nation": {
-        "id": 1,
-        "name": "紅軍"
+        "id": 7,
+        "name": "滿洲"
       },
       "bonus": {
         "changeable": false,
@@ -19704,7 +19725,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "米法的祝福",
+      "control_name": "日本帝國陸軍🪖",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovCoreanConfederation.png",
       "energy_charge": 5,
       "uw_king_id": 814451,
@@ -19729,7 +19750,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag07MC.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -19766,12 +19787,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner01CM.png",
+      "map_control": "/images/cities/control/INFbanner07MC.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 3491,
-        "name": "米法的祝福",
-        "nation_id": 1
+        "id": 6936,
+        "name": "日本帝國陸軍🪖",
+        "nation_id": 7
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -19787,13 +19808,13 @@
     },
     {
       "title": "-",
-      "movable": false,
+      "movable": true,
       "point_description": null,
       "map_building_frame": "/images/cities/building/frame_oriental.png",
       "id": 68,
       "control_nation": {
-        "id": 1,
-        "name": "紅軍"
+        "id": 7,
+        "name": "滿洲"
       },
       "bonus": {
         "changeable": false,
@@ -19807,7 +19828,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "米法的祝福",
+      "control_name": "日本帝國陸軍🪖",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovCoreanConfederation.png",
       "energy_charge": 5,
       "uw_king_id": 846323,
@@ -19831,7 +19852,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag07MC.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -19861,12 +19882,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner01CM.png",
+      "map_control": "/images/cities/control/INFbanner07MC.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 3491,
-        "name": "米法的祝福",
-        "nation_id": 1
+        "id": 6936,
+        "name": "日本帝國陸軍🪖",
+        "nation_id": 7
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -19882,13 +19903,13 @@
     },
     {
       "title": "-",
-      "movable": false,
+      "movable": true,
       "point_description": null,
       "map_building_frame": "/images/cities/building/frame_oriental.png",
       "id": 80,
       "control_nation": {
-        "id": 1,
-        "name": "紅軍"
+        "id": 7,
+        "name": "滿洲"
       },
       "bonus": {
         "changeable": false,
@@ -19902,7 +19923,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "米法的祝福",
+      "control_name": "日本帝國陸軍🪖",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
       "energy_charge": 5,
       "uw_king_id": 648308,
@@ -19925,7 +19946,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag07MC.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -19961,12 +19982,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner01CM.png",
+      "map_control": "/images/cities/control/INFbanner07MC.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 3491,
-        "name": "米法的祝福",
-        "nation_id": 1
+        "id": 6936,
+        "name": "日本帝國陸軍🪖",
+        "nation_id": 7
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -20082,13 +20103,13 @@
     },
     {
       "title": "-",
-      "movable": false,
+      "movable": true,
       "point_description": null,
       "map_building_frame": "/images/cities/building/frame_oriental.png",
       "id": 79,
       "control_nation": {
-        "id": 1,
-        "name": "紅軍"
+        "id": 7,
+        "name": "滿洲"
       },
       "bonus": {
         "changeable": false,
@@ -20102,7 +20123,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "米法的祝福",
+      "control_name": "日本帝國陸軍🪖",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
       "energy_charge": 5,
       "uw_king_id": 843810,
@@ -20126,7 +20147,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag07MC.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -20158,12 +20179,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner01CM.png",
+      "map_control": "/images/cities/control/INFbanner07MC.png",
       "uw_music": "/audio/music/BGM07.mp3",
       "control_union": {
-        "id": 3491,
-        "name": "米法的祝福",
-        "nation_id": 1
+        "id": 6936,
+        "name": "日本帝國陸軍🪖",
+        "nation_id": 7
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -20697,13 +20718,13 @@
     },
     {
       "title": "-",
-      "movable": false,
+      "movable": true,
       "point_description": null,
       "map_building_frame": "/images/cities/building/frame_manchurian_palace.png",
       "id": 87,
       "control_nation": {
-        "id": 1,
-        "name": "紅軍"
+        "id": 7,
+        "name": "滿洲"
       },
       "bonus": {
         "changeable": false,
@@ -20717,7 +20738,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "米法的祝福",
+      "control_name": "日本帝國陸軍🪖",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
       "energy_charge": 5,
       "uw_king_id": 799003,
@@ -20742,7 +20763,7 @@
       "center_reference": true,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag07MC.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -20787,12 +20808,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner01CM.png",
+      "map_control": "/images/cities/control/INFbanner07MC.png",
       "uw_music": "/audio/music/BGM07.mp3",
       "control_union": {
-        "id": 3491,
-        "name": "米法的祝福",
-        "nation_id": 1
+        "id": 6936,
+        "name": "日本帝國陸軍🪖",
+        "nation_id": 7
       },
       "left_city_id": 120,
       "up_city_id": 76,
@@ -20808,13 +20829,13 @@
     },
     {
       "title": "-",
-      "movable": false,
+      "movable": true,
       "point_description": null,
       "map_building_frame": "/images/cities/building/frame_oriental.png",
       "id": 84,
       "control_nation": {
-        "id": 1,
-        "name": "紅軍"
+        "id": 7,
+        "name": "滿洲"
       },
       "bonus": {
         "changeable": false,
@@ -20828,7 +20849,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "米法的祝福",
+      "control_name": "日本帝國陸軍🪖",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
       "energy_charge": 5,
       "uw_king_id": 648308,
@@ -20852,7 +20873,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag07MC.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -20895,12 +20916,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner01CM.png",
+      "map_control": "/images/cities/control/INFbanner07MC.png",
       "uw_music": "/audio/music/BGM07.mp3",
       "control_union": {
-        "id": 3491,
-        "name": "米法的祝福",
-        "nation_id": 1
+        "id": 6936,
+        "name": "日本帝國陸軍🪖",
+        "nation_id": 7
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -20916,13 +20937,13 @@
     },
     {
       "title": "-",
-      "movable": false,
+      "movable": true,
       "point_description": null,
       "map_building_frame": "/images/cities/building/frame_oriental.png",
       "id": 89,
       "control_nation": {
-        "id": 1,
-        "name": "紅軍"
+        "id": 7,
+        "name": "滿洲"
       },
       "bonus": {
         "changeable": false,
@@ -20936,7 +20957,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "米法的祝福",
+      "control_name": "日本帝國陸軍🪖",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
       "energy_charge": 5,
       "uw_king_id": 725994,
@@ -20961,7 +20982,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag07MC.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -21008,12 +21029,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner01CM.png",
+      "map_control": "/images/cities/control/INFbanner07MC.png",
       "uw_music": "/audio/music/BGM07.mp3",
       "control_union": {
-        "id": 3491,
-        "name": "米法的祝福",
-        "nation_id": 1
+        "id": 6936,
+        "name": "日本帝國陸軍🪖",
+        "nation_id": 7
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -21130,13 +21151,13 @@
     },
     {
       "title": "-",
-      "movable": false,
+      "movable": true,
       "point_description": null,
       "map_building_frame": "/images/cities/building/frame_mongolian.png",
       "id": 88,
       "control_nation": {
-        "id": 1,
-        "name": "紅軍"
+        "id": 7,
+        "name": "滿洲"
       },
       "bonus": {
         "changeable": false,
@@ -21150,7 +21171,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "米法的祝福",
+      "control_name": "日本帝國陸軍🪖",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
       "energy_charge": 5,
       "uw_king_id": 745423,
@@ -21175,7 +21196,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag07MC.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -21216,12 +21237,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner01CM.png",
+      "map_control": "/images/cities/control/INFbanner07MC.png",
       "uw_music": "/audio/music/BGM03.mp3",
       "control_union": {
-        "id": 3491,
-        "name": "米法的祝福",
-        "nation_id": 1
+        "id": 6936,
+        "name": "日本帝國陸軍🪖",
+        "nation_id": 7
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -21988,7 +22009,7 @@
       },
       "uw_street_image": "/images/site/street/sv_western.png",
       "controlled": false,
-      "sword": false,
+      "sword": true,
       "down_city_id": null,
       "visitable": true,
       "nation_battle_score": null,
@@ -22000,7 +22021,10 @@
       "control_triangle_flag": "/images/cities/triangle/smallflag04TB.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": null,
+      "nation_battle": {
+        "close_roll_call_at": "2026-12-06T06:32:43Z",
+        "nation_icon": "/images/nation/color_icon/minicoa09RB01.png"
+      },
       "focus": false,
       "map_building": "/images/cities/building/western.png",
       "window_view_image": "/images/site/window/wsv_western.png",
@@ -22161,8 +22185,8 @@
       "map_building_frame": "/images/cities/building/frame_muslim.png",
       "id": 509,
       "control_nation": {
-        "id": 5,
-        "name": "維吾爾"
+        "id": 10,
+        "name": "反賊聯盟"
       },
       "bonus": {
         "changeable": false,
@@ -22176,7 +22200,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "亂投票當市民聯盟",
+      "control_name": "東甌國 新河廿一軍",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovKhalifahLeague.png",
       "energy_charge": 5,
       "uw_king_id": 713288,
@@ -22200,7 +22224,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag09RB52.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -22229,12 +22253,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner06UG.png",
+      "map_control": "/images/cities/control/INFbanner09RB52.png",
       "uw_music": "/audio/music/BGM06.mp3",
       "control_union": {
-        "id": 1522,
-        "name": "亂投票當市民聯盟",
-        "nation_id": 5
+        "id": 7312,
+        "name": "東甌國 新河廿一軍",
+        "nation_id": 10
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -22255,8 +22279,8 @@
       "map_building_frame": "/images/cities/building/frame_muslim.png",
       "id": 513,
       "control_nation": {
-        "id": 5,
-        "name": "維吾爾"
+        "id": 10,
+        "name": "反賊聯盟"
       },
       "bonus": {
         "changeable": false,
@@ -22270,7 +22294,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "亂投票當市民聯盟",
+      "control_name": "東甌國 新河廿一軍",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovKhalifahLeague.png",
       "energy_charge": 5,
       "uw_king_id": 659402,
@@ -22293,7 +22317,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag09RB52.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -22318,12 +22342,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner06UG.png",
+      "map_control": "/images/cities/control/INFbanner09RB52.png",
       "uw_music": "/audio/music/BGM06.mp3",
       "control_union": {
-        "id": 1522,
-        "name": "亂投票當市民聯盟",
-        "nation_id": 5
+        "id": 7312,
+        "name": "東甌國 新河廿一軍",
+        "nation_id": 10
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -22344,8 +22368,8 @@
       "map_building_frame": "/images/cities/building/frame_muslim.png",
       "id": 504,
       "control_nation": {
-        "id": 5,
-        "name": "維吾爾"
+        "id": 10,
+        "name": "反賊聯盟"
       },
       "bonus": {
         "changeable": false,
@@ -22359,7 +22383,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "亂投票當市民聯盟",
+      "control_name": "東甌國 新河廿一軍",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovKhalifahLeague.png",
       "energy_charge": 5,
       "uw_king_id": 739408,
@@ -22384,7 +22408,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag09RB52.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -22408,12 +22432,12 @@
       ],
       "reward": false,
       "description": "_",
-      "map_control": "/images/cities/control/INFbanner06UG.png",
+      "map_control": "/images/cities/control/INFbanner09RB52.png",
       "uw_music": "/audio/music/BGM06.mp3",
       "control_union": {
-        "id": 1522,
-        "name": "亂投票當市民聯盟",
-        "nation_id": 5
+        "id": 7312,
+        "name": "東甌國 新河廿一軍",
+        "nation_id": 10
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -22434,8 +22458,8 @@
       "map_building_frame": "/images/cities/building/frame_western.png",
       "id": 576,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 4,
+        "name": "藏國"
       },
       "bonus": {
         "changeable": false,
@@ -22449,7 +22473,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "神聖藏媽暨粉圓媽聯合帝國",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovAnglosphereCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 824776,
@@ -22475,7 +22499,7 @@
       "center_reference": true,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag04TB.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -22493,12 +22517,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner04TB.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 7729,
+        "name": "神聖藏媽暨粉圓媽聯合帝國",
+        "nation_id": 4
       },
       "left_city_id": null,
       "up_city_id": 20,
@@ -22519,8 +22543,8 @@
       "map_building_frame": "/images/cities/building/frame_western.png",
       "id": 578,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 4,
+        "name": "藏國"
       },
       "bonus": {
         "changeable": false,
@@ -22534,7 +22558,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "神聖藏媽暨粉圓媽聯合帝國",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovAnglosphereCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 822441,
@@ -22559,7 +22583,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag04TB.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -22579,12 +22603,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner04TB.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 7729,
+        "name": "神聖藏媽暨粉圓媽聯合帝國",
+        "nation_id": 4
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -22605,8 +22629,8 @@
       "map_building_frame": "/images/cities/building/frame_western.png",
       "id": 577,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 4,
+        "name": "藏國"
       },
       "bonus": {
         "changeable": false,
@@ -22620,7 +22644,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "神聖藏媽暨粉圓媽聯合帝國",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovAnglosphereCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 832543,
@@ -22646,7 +22670,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag04TB.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -22674,12 +22698,12 @@
       ],
       "reward": false,
       "description": "_",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner04TB.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 7729,
+        "name": "神聖藏媽暨粉圓媽聯合帝國",
+        "nation_id": 4
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -22700,8 +22724,8 @@
       "map_building_frame": "/images/cities/building/frame_western.png",
       "id": 579,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 4,
+        "name": "藏國"
       },
       "bonus": {
         "changeable": false,
@@ -22715,7 +22739,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "神聖藏媽暨粉圓媽聯合帝國",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovAnglosphereCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 752689,
@@ -22740,7 +22764,7 @@
       "center_reference": true,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag04TB.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -22769,12 +22793,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner04TB.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 7729,
+        "name": "神聖藏媽暨粉圓媽聯合帝國",
+        "nation_id": 4
       },
       "left_city_id": 64,
       "up_city_id": null,
@@ -22795,8 +22819,8 @@
       "map_building_frame": "/images/cities/building/frame_western.png",
       "id": 580,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 4,
+        "name": "藏國"
       },
       "bonus": {
         "changeable": false,
@@ -22810,7 +22834,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "神聖藏媽暨粉圓媽聯合帝國",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovAnglosphereCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 787956,
@@ -22835,7 +22859,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag04TB.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -22861,12 +22885,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner04TB.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 7729,
+        "name": "神聖藏媽暨粉圓媽聯合帝國",
+        "nation_id": 4
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -22887,8 +22911,8 @@
       "map_building_frame": "/images/cities/building/frame_western.png",
       "id": 574,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 4,
+        "name": "藏國"
       },
       "bonus": {
         "changeable": false,
@@ -22902,7 +22926,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "神聖藏媽暨粉圓媽聯合帝國",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovAnglosphereCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 841065,
@@ -22927,7 +22951,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag04TB.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -22951,12 +22975,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner04TB.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 7729,
+        "name": "神聖藏媽暨粉圓媽聯合帝國",
+        "nation_id": 4
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -22977,8 +23001,8 @@
       "map_building_frame": "/images/cities/building/frame_western.png",
       "id": 573,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 4,
+        "name": "藏國"
       },
       "bonus": {
         "changeable": false,
@@ -22992,7 +23016,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "神聖藏媽暨粉圓媽聯合帝國",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovAnglosphereCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 787956,
@@ -23009,22 +23033,19 @@
       },
       "uw_street_image": "/images/site/street/sv_western.png",
       "controlled": false,
-      "sword": true,
+      "sword": false,
       "down_city_id": null,
       "visitable": true,
-      "nation_battle_score": "0:0",
+      "nation_battle_score": null,
       "map_sovereign": "/images/cities/sovereign/SOVbannerAnglosphereCommonwealth.png",
       "reward_collected": false,
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag04TB.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": {
-        "close_roll_call_at": "2026-12-06T05:58:48Z",
-        "nation_icon": "/images/nation/color_icon/minicoa04TB.png"
-      },
+      "nation_battle": null,
       "focus": false,
       "map_building": "/images/cities/building/western.png",
       "window_view_image": "/images/site/window/wsv_western.png",
@@ -23049,12 +23070,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner04TB.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 7729,
+        "name": "神聖藏媽暨粉圓媽聯合帝國",
+        "nation_id": 4
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -23075,8 +23096,8 @@
       "map_building_frame": "/images/cities/building/frame_western.png",
       "id": 567,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 4,
+        "name": "藏國"
       },
       "bonus": {
         "changeable": false,
@@ -23090,7 +23111,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "神聖藏媽暨粉圓媽聯合帝國",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovAnglosphereCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 814055,
@@ -23106,22 +23127,19 @@
       },
       "uw_street_image": "/images/site/street/sv_western.png",
       "controlled": false,
-      "sword": true,
+      "sword": false,
       "down_city_id": null,
       "visitable": true,
-      "nation_battle_score": "0:0",
+      "nation_battle_score": null,
       "map_sovereign": "/images/cities/sovereign/SOVbannerAnglosphereCommonwealth.png",
       "reward_collected": false,
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag04TB.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": {
-        "close_roll_call_at": "2026-12-06T05:58:44Z",
-        "nation_icon": "/images/nation/color_icon/minicoa04TB.png"
-      },
+      "nation_battle": null,
       "focus": false,
       "map_building": "/images/cities/building/western.png",
       "window_view_image": "/images/site/window/wsv_western.png",
@@ -23153,12 +23171,12 @@
       ],
       "reward": false,
       "description": "_",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner04TB.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 7729,
+        "name": "神聖藏媽暨粉圓媽聯合帝國",
+        "nation_id": 4
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -23179,8 +23197,8 @@
       "map_building_frame": "/images/cities/building/frame_western.png",
       "id": 566,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 4,
+        "name": "藏國"
       },
       "bonus": {
         "changeable": false,
@@ -23194,7 +23212,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "神聖藏媽暨粉圓媽聯合帝國",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovAnglosphereCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 745908,
@@ -23208,22 +23226,19 @@
       },
       "uw_street_image": "/images/site/street/sv_western.png",
       "controlled": false,
-      "sword": true,
+      "sword": false,
       "down_city_id": null,
       "visitable": true,
-      "nation_battle_score": "0:0",
+      "nation_battle_score": null,
       "map_sovereign": "/images/cities/sovereign/SOVbannerAnglosphereCommonwealth.png",
       "reward_collected": false,
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag04TB.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": {
-        "close_roll_call_at": "2026-12-06T05:58:39Z",
-        "nation_icon": "/images/nation/color_icon/minicoa04TB.png"
-      },
+      "nation_battle": null,
       "focus": false,
       "map_building": "/images/cities/building/western.png",
       "window_view_image": "/images/site/window/wsv_western.png",
@@ -23255,12 +23270,12 @@
       ],
       "reward": false,
       "description": "_",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner04TB.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 7729,
+        "name": "神聖藏媽暨粉圓媽聯合帝國",
+        "nation_id": 4
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -23281,8 +23296,8 @@
       "map_building_frame": "/images/cities/building/frame_western.png",
       "id": 572,
       "control_nation": {
-        "id": 8,
-        "name": "蒙古"
+        "id": 4,
+        "name": "藏國"
       },
       "bonus": {
         "changeable": false,
@@ -23296,7 +23311,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "冚家產！死絕種陳鐵彪！！",
+      "control_name": "神聖藏媽暨粉圓媽聯合帝國",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovAnglosphereCommonwealth.png",
       "energy_charge": 5,
       "uw_king_id": 772613,
@@ -23321,7 +23336,7 @@
       "center_reference": true,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag03MG.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag04TB.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -23347,12 +23362,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner03MG.png",
+      "map_control": "/images/cities/control/INFbanner04TB.png",
       "uw_music": "/audio/music/BGM15.mp3",
       "control_union": {
-        "id": 3047,
-        "name": "冚家產！死絕種陳鐵彪！！",
-        "nation_id": 8
+        "id": 7729,
+        "name": "神聖藏媽暨粉圓媽聯合帝國",
+        "nation_id": 4
       },
       "left_city_id": 64,
       "up_city_id": null,
@@ -24195,8 +24210,8 @@
       "x_position": 6166,
       "right_city_id": null,
       "uw_dominance": {
-        "1": 89,
-        "2": 10,
+        "1": 88,
+        "2": 11,
         "3": 0,
         "7": 1,
         "8": 0
@@ -24215,7 +24230,10 @@
       "control_triangle_flag": "/images/cities/triangle/smallflag02HK.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": null,
+      "nation_battle": {
+        "close_roll_call_at": null,
+        "nation_icon": null
+      },
       "focus": false,
       "map_building": "/images/cities/building/oriental.png",
       "window_view_image": "/images/site/window/wsv_north_china.png",
@@ -27355,8 +27373,8 @@
       "map_building_frame": "/images/cities/building/frame_mongolian.png",
       "id": 528,
       "control_nation": {
-        "id": 4,
-        "name": "藏國"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -27370,7 +27388,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "4 Dmag-Sgar",
+      "control_name": "東突厥斯坦國民先鋒隊",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
       "energy_charge": 5,
       "uw_king_id": 808077,
@@ -27395,7 +27413,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag04TB.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -27433,12 +27451,12 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner04TB.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/BGM03.mp3",
       "control_union": {
-        "id": 21534,
-        "name": "4 Dmag-Sgar",
-        "nation_id": 4
+        "id": 5334,
+        "name": "東突厥斯坦國民先鋒隊",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
@@ -27960,7 +27978,7 @@
       "left_city_id": null,
       "up_city_id": null,
       "uw_king": {
-        "avatar": "/images/actor/head/smallavatarRB05A.png",
+        "avatar": "/images/actor/head/smallavatarRBTL.png",
         "emblem": "/images/nation/color_icon/minicoa04TB.png",
         "id": 812803,
         "nickname": "阿蘭岱青的閨蜜"
@@ -27976,8 +27994,8 @@
       "map_building_frame": "/images/cities/building/frame_muslim.png",
       "id": 524,
       "control_nation": {
-        "id": 4,
-        "name": "藏國"
+        "id": 5,
+        "name": "維吾爾"
       },
       "bonus": {
         "changeable": false,
@@ -27991,7 +28009,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "飛翔的獅子大陸",
+      "control_name": "東突厥斯坦國民先鋒隊",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflagSovKhalifahLeague.png",
       "energy_charge": 5,
       "uw_king_id": 812803,
@@ -28016,7 +28034,7 @@
       "center_reference": false,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag04TB.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag06UG.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -28048,17 +28066,17 @@
       ],
       "reward": false,
       "description": "-",
-      "map_control": "/images/cities/control/INFbanner04TB.png",
+      "map_control": "/images/cities/control/INFbanner06UG.png",
       "uw_music": "/audio/music/BGM06.mp3",
       "control_union": {
-        "id": 5681,
-        "name": "飛翔的獅子大陸",
-        "nation_id": 4
+        "id": 5334,
+        "name": "東突厥斯坦國民先鋒隊",
+        "nation_id": 5
       },
       "left_city_id": null,
       "up_city_id": null,
       "uw_king": {
-        "avatar": "/images/actor/head/smallavatarRB05A.png",
+        "avatar": "/images/actor/head/smallavatarRBTL.png",
         "emblem": "/images/nation/color_icon/minicoa04TB.png",
         "id": 812803,
         "nickname": "阿蘭岱青的閨蜜"
@@ -28250,7 +28268,7 @@
       "left_city_id": null,
       "up_city_id": null,
       "uw_king": {
-        "avatar": "/images/actor/head/smallavatarUG03.png",
+        "avatar": "/images/actor/head/smallavatarRBTL.png",
         "emblem": "/images/nation/color_icon/minicoa04TB.png",
         "id": 720264,
         "nickname": "饅頭熱依瑪"
@@ -30881,7 +30899,7 @@
       },
       "uw_street_image": "/images/site/street/sv_south_china.png",
       "controlled": false,
-      "sword": false,
+      "sword": true,
       "down_city_id": null,
       "visitable": true,
       "nation_battle_score": null,
@@ -30893,7 +30911,10 @@
       "control_triangle_flag": "/images/cities/triangle/smallflag02HK.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": null,
+      "nation_battle": {
+        "close_roll_call_at": "2026-12-06T06:34:29Z",
+        "nation_icon": "/images/nation/color_icon/minicoa09RB01.png"
+      },
       "focus": false,
       "map_building": "/images/cities/building/oriental.png",
       "window_view_image": "/images/site/window/wsv_south_china.png",
@@ -30989,7 +31010,7 @@
       },
       "uw_street_image": "/images/site/street/sv_south_china.png",
       "controlled": false,
-      "sword": false,
+      "sword": true,
       "down_city_id": null,
       "visitable": true,
       "nation_battle_score": null,
@@ -31001,7 +31022,10 @@
       "control_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": null,
+      "nation_battle": {
+        "close_roll_call_at": "2026-12-06T06:34:11Z",
+        "nation_icon": "/images/nation/color_icon/minicoa09RB01.png"
+      },
       "focus": false,
       "map_building": "/images/cities/building/chinese_palace.png",
       "window_view_image": "/images/site/window/wsv_south_china.png",
@@ -31059,8 +31083,8 @@
       "map_building_frame": "/images/cities/building/frame_oriental.png",
       "id": 281,
       "control_nation": {
-        "id": 3,
-        "name": "香港"
+        "id": 10,
+        "name": "反賊聯盟"
       },
       "bonus": {
         "changeable": false,
@@ -31074,7 +31098,7 @@
       },
       "status": "no_entry",
       "capital": false,
-      "control_name": "人一藍 腦便殘",
+      "control_name": "東甌國 新河廿一軍",
       "sovereign_triangle_flag": "/images/cities/triangle/smallflag01CM.png",
       "energy_charge": 100,
       "uw_king_id": 827686,
@@ -31103,7 +31127,7 @@
       "center_reference": true,
       "sound_effect": "/audio/sound_effect/SE8.mp3",
       "hijackable": false,
-      "control_triangle_flag": "/images/cities/triangle/smallflag02HK.png",
+      "control_triangle_flag": "/images/cities/triangle/smallflag09RB52.png",
       "hidden": false,
       "union_base": false,
       "nation_battle": null,
@@ -31134,12 +31158,12 @@
       ],
       "reward": false,
       "description": "_",
-      "map_control": "/images/cities/control/INFbanner02HK.png",
+      "map_control": "/images/cities/control/INFbanner09RB52.png",
       "uw_music": "/audio/music/BGM09.mp3",
       "control_union": {
-        "id": 4352,
-        "name": "人一藍 腦便殘",
-        "nation_id": 3
+        "id": 7312,
+        "name": "東甌國 新河廿一軍",
+        "nation_id": 10
       },
       "left_city_id": 302,
       "up_city_id": 293,
@@ -31193,7 +31217,7 @@
       },
       "uw_street_image": "/images/site/street/sv_south_china.png",
       "controlled": false,
-      "sword": false,
+      "sword": true,
       "down_city_id": null,
       "visitable": true,
       "nation_battle_score": null,
@@ -31205,7 +31229,10 @@
       "control_triangle_flag": "/images/cities/triangle/smallflag02HK.png",
       "hidden": false,
       "union_base": false,
-      "nation_battle": null,
+      "nation_battle": {
+        "close_roll_call_at": "2026-12-06T06:34:00Z",
+        "nation_icon": "/images/nation/color_icon/minicoa09RB01.png"
+      },
       "focus": false,
       "map_building": "/images/cities/building/oriental.png",
       "window_view_image": "/images/site/window/wsv_south_china.png",
