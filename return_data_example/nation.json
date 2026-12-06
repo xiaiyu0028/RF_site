@@ -250,7 +250,7 @@
   ],
   "nations": [
     {
-      "players": 25031,
+      "players": 25054,
       "title": "大陸的征服者與主宰者",
       "id": 1,
       "flag": "/images/home/flag/bigflag01CM.png",
@@ -277,7 +277,7 @@
       "can_change_seal": false,
       "description_subtitle": "大陸的征服者與主宰者",
       "strategy_background": "/images/nation/strategy_background/str01CM.png",
-      "control_cities": 28,
+      "control_cities": 62,
       "seal": "/images/nation/seal/Scoa01CM.png",
       "alliance": "共產陣營",
       "diplomatic_strategy_ids": [
@@ -366,7 +366,7 @@
         },
         {
           "image": "/images/nation/ministry/A03.png",
-          "minister": "🇹🇼蔣寶好棒習爸慰勞你囉",
+          "minister": "🇹🇼夫人成為不了澎湖縣長",
           "minister_union_id": 4893,
           "ministry": {
             "id": 3,
@@ -439,7 +439,7 @@
       ]
     },
     {
-      "players": 51687,
+      "players": 51706,
       "title": "禦敵千年的海東古國",
       "id": 2,
       "flag": "/images/home/flag/bigflag08TW.png",
@@ -466,7 +466,7 @@
       "can_change_seal": false,
       "description_subtitle": "供清帝拓殖的海外墾地",
       "strategy_background": "/images/nation/strategy_background/str08TW.png",
-      "control_cities": 51,
+      "control_cities": 2,
       "seal": "/images/nation/seal/Scoa08TW.png",
       "alliance": "反共陣營",
       "diplomatic_strategy_ids": [
@@ -564,7 +564,7 @@
         },
         {
           "image": "/images/nation/ministry/A04.png",
-          "minister": "うるさいうるさいうるさい",
+          "minister": "鹿草鄉鹿委會",
           "minister_union_id": 281,
           "ministry": {
             "id": 13,
@@ -628,7 +628,7 @@
       ]
     },
     {
-      "players": 36632,
+      "players": 36641,
       "title": "負隅頑抗的海港城邦",
       "id": 3,
       "flag": "/images/home/flag/bigflag02HK.png",
@@ -655,7 +655,7 @@
       "can_change_seal": false,
       "description_subtitle": "被清帝割讓的海港城邦",
       "strategy_background": "/images/nation/strategy_background/str02HK.png",
-      "control_cities": 41,
+      "control_cities": 42,
       "seal": "/images/nation/seal/Scoa02HK.png",
       "alliance": "反共陣營",
       "diplomatic_strategy_ids": [
@@ -735,7 +735,8 @@
       "ministers": [
         {
           "image": "/images/nation/ministry/A02.png",
-          "minister": null,
+          "minister": "無聲士多不會複製",
+          "minister_union_id": 2585,
           "ministry": {
             "id": 11,
             "name": "保防處"
@@ -743,7 +744,8 @@
         },
         {
           "image": "/images/nation/ministry/A03.png",
-          "minister": null,
+          "minister": "維城士多",
+          "minister_union_id": 1385,
           "ministry": {
             "id": 12,
             "name": "參謀部"
@@ -751,7 +753,8 @@
         },
         {
           "image": "/images/nation/ministry/A04.png",
-          "minister": null,
+          "minister": "容易受傷的野團",
+          "minister_union_id": 8863,
           "ministry": {
             "id": 13,
             "name": "人事處"
@@ -759,7 +762,8 @@
         },
         {
           "image": "/images/nation/ministry/A05.png",
-          "minister": null,
+          "minister": "光復hk",
+          "minister_union_id": 3787,
           "ministry": {
             "id": 14,
             "name": "公關處"
@@ -776,7 +780,8 @@
         },
         {
           "image": "/images/nation/ministry/A06.png",
-          "minister": null,
+          "minister": "人間失格～雜碎碎",
+          "minister_union_id": 3710,
           "ministry": {
             "id": 15,
             "name": "政戰處"
@@ -784,7 +789,8 @@
         },
         {
           "image": "/images/nation/ministry/A07.png",
-          "minister": null,
+          "minister": "人一藍 腦便殘",
+          "minister_union_id": 4352,
           "ministry": {
             "id": 16,
             "name": "監察處"
@@ -792,7 +798,8 @@
         },
         {
           "image": "/images/nation/ministry/A08.png",
-          "minister": null,
+          "minister": "消滅紅白藍卑鄙人渣政黨",
+          "minister_union_id": 12228,
           "ministry": {
             "id": 17,
             "name": "法制處"
@@ -800,7 +807,8 @@
         },
         {
           "image": "/images/nation/ministry/A09.png",
-          "minister": null,
+          "minister": "SEAF第四國防軍",
+          "minister_union_id": 3919,
           "ministry": {
             "id": 18,
             "name": "外事處"
@@ -833,7 +841,7 @@
       "can_change_seal": false,
       "description_subtitle": "隨清帝共治的血盟鐵騎",
       "strategy_background": "/images/nation/strategy_background/str03MG.png",
-      "control_cities": 8,
+      "control_cities": 66,
       "seal": "/images/nation/seal/Scoa03MG.png",
       "alliance": "反共陣營",
       "diplomatic_strategy_ids": [
@@ -995,7 +1003,7 @@
       ]
     },
     {
-      "players": 7751,
+      "players": 7754,
       "title": "赤焰灼燒的雪域佛土",
       "id": 4,
       "flag": "/images/home/flag/bigflag04TB.png",
@@ -1019,7 +1027,7 @@
       "can_change_seal": false,
       "description_subtitle": "與清帝互尊的雪域佛土",
       "strategy_background": "/images/nation/strategy_background/str04TB.png",
-      "control_cities": 35,
+      "control_cities": 28,
       "seal": "/images/nation/seal/Scoa04TB.png",
       "alliance": "反共陣營",
       "diplomatic_strategy_ids": [
@@ -1084,7 +1092,7 @@
         "voted": false
       },
       "commander_words": [
-        "来年の今月今夜、この月を僕の涙で曇らせてみせる",
+        "在那東方山頂，升起潔白的月亮，瑪姬阿米的臉龐，漸漸浮現在我心上。",
         null,
         null
       ],
@@ -1205,7 +1213,7 @@
       "can_change_seal": false,
       "description_subtitle": "與清帝合作的自由牧人",
       "strategy_background": "/images/nation/strategy_background/str05KZ.png",
-      "control_cities": 46,
+      "control_cities": 1,
       "seal": "/images/nation/seal/Scoa05KZ.png",
       "alliance": "反共陣營",
       "diplomatic_strategy_ids": [
@@ -1355,7 +1363,7 @@
       ]
     },
     {
-      "players": 5674,
+      "players": 5681,
       "title": "流淌血淚的沙漠七城",
       "id": 5,
       "flag": "/images/home/flag/bigflag06UG.png",
@@ -1379,7 +1387,7 @@
       "can_change_seal": false,
       "description_subtitle": "被清帝把持的沙漠七城",
       "strategy_background": "/images/nation/strategy_background/str06UG.png",
-      "control_cities": 10,
+      "control_cities": 27,
       "seal": "/images/nation/seal/Scoa06UG.png",
       "alliance": "反共陣營",
       "diplomatic_strategy_ids": [
@@ -1459,7 +1467,8 @@
       "ministers": [
         {
           "image": "/images/nation/ministry/A02.png",
-          "minister": null,
+          "minister": "星月養老院",
+          "minister_union_id": 15726,
           "ministry": {
             "id": 11,
             "name": "保防處"
@@ -1467,7 +1476,8 @@
         },
         {
           "image": "/images/nation/ministry/A03.png",
-          "minister": null,
+          "minister": "東突厥斯坦國民先鋒隊",
+          "minister_union_id": 5334,
           "ministry": {
             "id": 12,
             "name": "參謀部"
@@ -1475,7 +1485,8 @@
         },
         {
           "image": "/images/nation/ministry/A04.png",
-          "minister": null,
+          "minister": "維笑棉花糖種植班",
+          "minister_union_id": 5663,
           "ministry": {
             "id": 13,
             "name": "人事處"
@@ -1483,7 +1494,8 @@
         },
         {
           "image": "/images/nation/ministry/A05.png",
-          "minister": null,
+          "minister": "斯卡羅",
+          "minister_union_id": 7435,
           "ministry": {
             "id": 14,
             "name": "公關處"
@@ -1500,7 +1512,8 @@
         },
         {
           "image": "/images/nation/ministry/A06.png",
-          "minister": null,
+          "minister": "东突厥斯坦独立战争",
+          "minister_union_id": 22491,
           "ministry": {
             "id": 15,
             "name": "政戰處"
@@ -1508,7 +1521,8 @@
         },
         {
           "image": "/images/nation/ministry/A07.png",
-          "minister": null,
+          "minister": "國民警備隊 - 暗影將逝",
+          "minister_union_id": 3440,
           "ministry": {
             "id": 16,
             "name": "監察處"
@@ -1516,7 +1530,8 @@
         },
         {
           "image": "/images/nation/ministry/A08.png",
-          "minister": null,
+          "minister": "新疆生产建设兵团",
+          "minister_union_id": 2468,
           "ministry": {
             "id": 17,
             "name": "法制處"
@@ -1524,7 +1539,8 @@
         },
         {
           "image": "/images/nation/ministry/A09.png",
-          "minister": null,
+          "minister": "烤路權黃牛用火刑架",
+          "minister_union_id": 6910,
           "ministry": {
             "id": 18,
             "name": "外事處"
@@ -1533,7 +1549,7 @@
       ]
     },
     {
-      "players": 9005,
+      "players": 9015,
       "title": "歷劫毀滅的富饒大地",
       "id": 7,
       "flag": "/images/home/flag/bigflag07MC.png",
@@ -1557,7 +1573,7 @@
       "can_change_seal": false,
       "description_subtitle": "讓清帝崛起的白山黑水",
       "strategy_background": "/images/nation/strategy_background/str07MC.png",
-      "control_cities": 23,
+      "control_cities": 10,
       "seal": "/images/nation/seal/Scoa07MC.png",
       "alliance": "反共陣營",
       "diplomatic_strategy_ids": [
@@ -1637,7 +1653,8 @@
       "ministers": [
         {
           "image": "/images/nation/ministry/A02.png",
-          "minister": null,
+          "minister": "大清帝國",
+          "minister_union_id": 304,
           "ministry": {
             "id": 11,
             "name": "保防處"
@@ -1645,7 +1662,8 @@
         },
         {
           "image": "/images/nation/ministry/A03.png",
-          "minister": null,
+          "minister": "🇹🇼對空六課《そうかく》",
+          "minister_union_id": 2234,
           "ministry": {
             "id": 12,
             "name": "參謀部"
@@ -1653,7 +1671,8 @@
         },
         {
           "image": "/images/nation/ministry/A04.png",
-          "minister": null,
+          "minister": "月下翼松🪽",
+          "minister_union_id": 2968,
           "ministry": {
             "id": 13,
             "name": "人事處"
@@ -1661,7 +1680,8 @@
         },
         {
           "image": "/images/nation/ministry/A05.png",
-          "minister": null,
+          "minister": "聖伊蛸基金會-海參崴分會",
+          "minister_union_id": 42,
           "ministry": {
             "id": 14,
             "name": "公關處"
@@ -1678,7 +1698,8 @@
         },
         {
           "image": "/images/nation/ministry/A06.png",
-          "minister": null,
+          "minister": "蔣娘我回來了",
+          "minister_union_id": 2808,
           "ministry": {
             "id": 15,
             "name": "政戰處"
@@ -1694,7 +1715,8 @@
         },
         {
           "image": "/images/nation/ministry/A08.png",
-          "minister": null,
+          "minister": "🇹🇼滿洲聯邦軍（RSS）",
+          "minister_union_id": 14968,
           "ministry": {
             "id": 17,
             "name": "法制處"
@@ -1702,7 +1724,8 @@
         },
         {
           "image": "/images/nation/ministry/A09.png",
-          "minister": null,
+          "minister": "東京府立第一高等女学校",
+          "minister_union_id": 2851,
           "ministry": {
             "id": 18,
             "name": "外事處"
@@ -1711,7 +1734,7 @@
       ]
     },
     {
-      "players": 21978,
+      "players": 22013,
       "title": "蟄伏南洋的華夏反賊",
       "id": 10,
       "flag": "/images/home/flag/bigflag09RB01.png",
@@ -1735,7 +1758,7 @@
       "can_change_seal": true,
       "description_subtitle": "將清帝推翻的華夏各邦",
       "strategy_background": "/images/nation/strategy_background/str09RB.png",
-      "control_cities": 27,
+      "control_cities": 31,
       "seal": "/images/nation/seal/Scoa09RB01.png",
       "alliance": "反共陣營",
       "diplomatic_strategy_ids": [
@@ -1750,11 +1773,11 @@
         24
       ],
       "city_color": "ffffff",
-      "controll_cities": 31,
+      "controll_cities": 10,
       "diplomatic_strategy_id": 6,
       "commander": {
         "flag": "/images/home/flag/bigflag09RB52.png",
-        "image": "/images/actor/head/avatarTW05B.png",
+        "image": "/images/actor/head/avatarRBTL.png",
         "name": "吾刃尚鋒",
         "seal": "/images/nation/seal/Scoa09RB52.png",
         "title": "盟主",
@@ -2267,9 +2290,9 @@
         }
       ],
       "general_strategy_ids": [
-        22,
+        20,
         21,
-        20
+        22
       ],
       "street_site": {
         "image": "/images/site/street/sv_south_china.png",
@@ -2280,18 +2303,18 @@
       "description": "華夏大地上語言、風俗各異的無數邦國，在近四十年抵抗後被清帝征服與屠戮。兩百餘年奴役後，諸夏各邦在南洋各地籌措革命資金，終於在辛亥年譁變獨立，迫使清帝退位。組成聯盟共治華夏的各邦，卻在抵禦日本入侵後精疲力竭，被興起的紅軍各個擊破、吞併。",
       "street_sites": [
         {
-          "id": 4,
-          "image": "/images/site/street/sv_indochina.png",
-          "name": "印度支那式",
-          "position": 1030,
-          "window_view": "/images/site/window/wsv_indochina.png"
-        },
-        {
           "id": 1,
           "image": "/images/site/street/sv_south_china.png",
           "name": "華南式",
           "position": 1010,
           "window_view": "/images/site/window/wsv_south_china.png"
+        },
+        {
+          "id": 4,
+          "image": "/images/site/street/sv_indochina.png",
+          "name": "印度支那式",
+          "position": 1030,
+          "window_view": "/images/site/window/wsv_indochina.png"
         }
       ],
       "headquarters": "東亞革命同盟會",

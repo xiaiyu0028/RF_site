@@ -1,6 +1,30 @@
 {
   "entries": [
     {
+      "date": "2026-12-06",
+      "items": [
+        {
+          "category": "site",
+          "kind": "new",
+          "title": "吉隆坡 新增地點",
+          "details": [
+            "探索「茨廠街」"
+          ],
+          "name": "吉隆坡"
+        },
+        {
+          "category": "site",
+          "kind": "new",
+          "title": "日內瓦 新增地點",
+          "details": [
+            "探索「萬國宮」",
+            "通道「米蘭」"
+          ],
+          "name": "日內瓦"
+        }
+      ]
+    },
+    {
       "date": "2026-12-02",
       "items": [
         {
