@@ -1,12 +1,13 @@
 {
-  "mode": "all",
-  "requested": 273,
+  "mode": "visitable",
+  "requested": 272,
   "failed": [
+    589,
     628
   ],
   "sites": {
     "505": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
@@ -92,14 +93,14 @@
         }
       ],
       "uw_dominance": {
-        "4": 6,
+        "4": 7,
         "5": 92,
         "6": 2
       },
       "workstation_count": 2
     },
     "2": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCMT59.png",
@@ -150,7 +151,7 @@
       "workstation_count": 2
     },
     "3": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB06.png",
@@ -165,7 +166,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 850065,
           "nickname": "ドミトリ・シダーノフ",
-          "points": 5120,
+          "points": 6144,
           "rank": 2
         },
         {
@@ -217,7 +218,7 @@
       "uw_dominance": {
         "1": 0,
         "10": 0,
-        "2": 90,
+        "2": 91,
         "3": 8,
         "4": 1,
         "8": 0
@@ -225,14 +226,14 @@
       "workstation_count": 2
     },
     "4": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC04.png",
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 850065,
           "nickname": "ドミトリ・シダーノフ",
-          "points": 23552,
+          "points": 24576,
           "rank": 1
         },
         {
@@ -244,11 +245,11 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustTW03B.png",
+          "avatar": "/images/actor/half/bustKZ02.png",
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
-          "id": 650012,
-          "nickname": "群群的小號",
-          "points": 4096,
+          "id": 811209,
+          "nickname": "笹川了平",
+          "points": 6144,
           "rank": 3
         }
       ],
@@ -322,7 +323,7 @@
       "workstation_count": 2
     },
     "307": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCMILSY.png",
@@ -426,7 +427,7 @@
       "workstation_count": 2
     },
     "308": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB03.png",
@@ -508,7 +509,7 @@
       "workstation_count": 2
     },
     "5": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCMXJP.png",
@@ -574,13 +575,13 @@
       "workstation_count": 2
     },
     "6": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW01C.png",
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 655988,
-          "nickname": "台中的市長   何欣純",
+          "nickname": "台中的市長 何欣純",
           "points": 11264,
           "rank": 1
         },
@@ -714,14 +715,14 @@
       "workstation_count": 2
     },
     "7": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE05.png",
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 708000,
           "nickname": "伊利沙伯",
-          "points": 26624,
+          "points": 27648,
           "rank": 1
         },
         {
@@ -766,22 +767,22 @@
       "workstation_count": 2
     },
     "8": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
+        {
+          "avatar": "/images/actor/half/bustTW04.png",
+          "emblem": "/images/nation/color_icon/minicoa08TW.png",
+          "id": 748573,
+          "nickname": "台北直直撞",
+          "points": 15360,
+          "rank": 1
+        },
         {
           "avatar": "/images/actor/half/bustTW05B.png",
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 815703,
           "nickname": "暗影貓",
           "points": 13312,
-          "rank": 1
-        },
-        {
-          "avatar": "/images/actor/half/bustTW04.png",
-          "emblem": "/images/nation/color_icon/minicoa08TW.png",
-          "id": 748573,
-          "nickname": "台北直直撞",
-          "points": 12288,
           "rank": 2
         },
         {
@@ -846,7 +847,7 @@
       "workstation_count": 2
     },
     "10": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05.png",
@@ -910,7 +911,7 @@
       "workstation_count": 2
     },
     "11": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFROR06.png",
@@ -973,7 +974,7 @@
       "workstation_count": 2
     },
     "12": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE05.png",
@@ -1052,14 +1053,14 @@
       "workstation_count": 2
     },
     "13": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 647125,
           "nickname": "韓國羽",
-          "points": 14336,
+          "points": 15360,
           "rank": 1
         },
         {
@@ -1147,7 +1148,7 @@
       "workstation_count": 2
     },
     "473": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB06.png",
@@ -1198,7 +1199,7 @@
       "workstation_count": 2
     },
     "1": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK05.png",
@@ -1318,7 +1319,7 @@
       "workstation_count": 2
     },
     "15": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW01C.png",
@@ -1341,7 +1342,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 692889,
           "nickname": "你斷線",
-          "points": 5120,
+          "points": 6144,
           "rank": 3
         }
       ],
@@ -1368,7 +1369,7 @@
       "workstation_count": 2
     },
     "16": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRMA01A.png",
@@ -1441,7 +1442,7 @@
       "workstation_count": 2
     },
     "17": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE05.png",
@@ -1491,7 +1492,7 @@
       "workstation_count": 2
     },
     "19": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFROR07.png",
@@ -1556,7 +1557,7 @@
       "workstation_count": 2
     },
     "474": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB02A.png",
@@ -1611,7 +1612,7 @@
       "workstation_count": 2
     },
     "21": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05A.png",
@@ -1661,7 +1662,7 @@
       "workstation_count": 2
     },
     "20": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustUG02.png",
@@ -1788,7 +1789,7 @@
       "workstation_count": 2
     },
     "44": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05B.png",
@@ -1838,7 +1839,7 @@
       "workstation_count": 2
     },
     "43": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW01C.png",
@@ -1888,7 +1889,7 @@
       "workstation_count": 2
     },
     "42": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTB04A1.png",
@@ -1937,7 +1938,7 @@
       "workstation_count": 2
     },
     "41": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW03B.png",
@@ -1952,7 +1953,7 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 724725,
           "nickname": "T1075W",
-          "points": 11264,
+          "points": 12288,
           "rank": 2
         },
         {
@@ -1981,10 +1982,10 @@
         }
       ],
       "uw_dominance": {
-        "1": 32,
+        "1": 34,
         "10": 0,
         "2": 0,
-        "3": 64,
+        "3": 62,
         "4": 3,
         "5": 0,
         "6": 0,
@@ -1993,7 +1994,7 @@
       "workstation_count": 2
     },
     "40": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -2085,7 +2086,7 @@
       "workstation_count": 2
     },
     "45": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05.png",
@@ -2138,7 +2139,7 @@
       "workstation_count": 2
     },
     "46": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE04.png",
@@ -2188,7 +2189,7 @@
       "workstation_count": 2
     },
     "48": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -2203,7 +2204,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 850100,
           "nickname": "タイラン・グリエワ",
-          "points": 13312,
+          "points": 14336,
           "rank": 2
         },
         {
@@ -2238,7 +2239,7 @@
       "workstation_count": 2
     },
     "49": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05B.png",
@@ -2288,7 +2289,7 @@
       "workstation_count": 2
     },
     "50": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05B.png",
@@ -2338,7 +2339,7 @@
       "workstation_count": 2
     },
     "51": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB02B.png",
@@ -2388,7 +2389,7 @@
       "workstation_count": 2
     },
     "52": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCMILSY.png",
@@ -2440,7 +2441,7 @@
       "workstation_count": 2
     },
     "37": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -2553,14 +2554,14 @@
       "workstation_count": 2
     },
     "38": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE02.png",
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 850100,
           "nickname": "タイラン・グリエワ",
-          "points": 12288,
+          "points": 13312,
           "rank": 1
         },
         {
@@ -2603,7 +2604,7 @@
       "workstation_count": 2
     },
     "39": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE04.png",
@@ -2618,7 +2619,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 850100,
           "nickname": "タイラン・グリエワ",
-          "points": 7168,
+          "points": 8192,
           "rank": 2
         },
         {
@@ -2652,7 +2653,7 @@
       "workstation_count": 2
     },
     "54": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCMILSY.png",
@@ -2704,7 +2705,7 @@
       "workstation_count": 2
     },
     "55": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05B.png",
@@ -2815,7 +2816,7 @@
       "workstation_count": 2
     },
     "23": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
@@ -2922,7 +2923,7 @@
       "workstation_count": 2
     },
     "22": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE05.png",
@@ -3030,7 +3031,7 @@
       "workstation_count": 2
     },
     "29": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB06.png",
@@ -3080,7 +3081,7 @@
       "workstation_count": 2
     },
     "28": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFROR03.png",
@@ -3130,7 +3131,7 @@
       "workstation_count": 2
     },
     "35": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE05.png",
@@ -3163,7 +3164,7 @@
       "workstation_count": 2
     },
     "30": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE05.png",
@@ -3213,7 +3214,7 @@
       "workstation_count": 2
     },
     "306": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE05.png",
@@ -3277,7 +3278,7 @@
       "workstation_count": 2
     },
     "305": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFROR06.png",
@@ -3363,14 +3364,14 @@
       "workstation_count": 2
     },
     "31": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB03.png",
           "emblem": "/images/seal/Rcoaw54.png",
           "id": 842071,
           "nickname": "仁",
-          "points": 9216,
+          "points": 10240,
           "rank": 1
         },
         {
@@ -3382,11 +3383,11 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustFRSE05.png",
-          "emblem": "/images/seal/Rcoaw01.png",
-          "id": 854946,
-          "nickname": "粼粼",
-          "points": 4096,
+          "avatar": "/images/actor/half/bustHK05.png",
+          "emblem": "/images/seal/Rcoaw23.png",
+          "id": 811645,
+          "nickname": "屌你老母共產黨",
+          "points": 5120,
           "rank": 3
         }
       ],
@@ -3408,14 +3409,14 @@
       ],
       "uw_dominance": {
         "1": 0,
-        "10": 63,
-        "3": 30,
+        "10": 65,
+        "3": 27,
         "4": 7
       },
       "workstation_count": 2
     },
     "32": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE05.png",
@@ -3466,7 +3467,7 @@
       "workstation_count": 2
     },
     "33": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB02A.png",
@@ -3485,11 +3486,11 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustFROR06.png",
-          "emblem": "/images/seal/Rcoaw01.png",
-          "id": 832204,
-          "nickname": "天劍非天",
-          "points": 256,
+          "avatar": "/images/actor/half/bustFRSE05.png",
+          "emblem": "/images/seal/Rcoaw24.png",
+          "id": 714912,
+          "nickname": "空想電腦",
+          "points": 512,
           "rank": 3
         }
       ],
@@ -3510,22 +3511,22 @@
         }
       ],
       "uw_dominance": {
-        "10": 61,
+        "10": 64,
         "2": 0,
-        "4": 38,
+        "4": 34,
         "5": 1
       },
       "workstation_count": 2
     },
     "36": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB07.png",
           "emblem": "/images/seal/Rcoaw01.png",
           "id": 750771,
           "nickname": "波加曼",
-          "points": 34816,
+          "points": 36864,
           "rank": 1
         },
         {
@@ -3533,7 +3534,7 @@
           "emblem": "/images/seal/Rcoaw50.png",
           "id": 842682,
           "nickname": "シン・ジュンユー",
-          "points": 29696,
+          "points": 31744,
           "rank": 2
         },
         {
@@ -3624,7 +3625,7 @@
       "workstation_count": 2
     },
     "27": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
@@ -3647,7 +3648,7 @@
           "emblem": "/images/seal/Rcoaw01.png",
           "id": 811768,
           "nickname": "銀妃",
-          "points": 9220,
+          "points": 9224,
           "rank": 3
         }
       ],
@@ -3772,7 +3773,7 @@
       "workstation_count": 2
     },
     "26": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE05.png",
@@ -3783,19 +3784,19 @@
           "rank": 1
         },
         {
+          "avatar": "/images/actor/half/bustFRNM03.png",
+          "emblem": "/images/seal/Rcoaw50.png",
+          "id": 842682,
+          "nickname": "シン・ジュンユー",
+          "points": 5120,
+          "rank": 2
+        },
+        {
           "avatar": "/images/actor/half/bustTW01C.png",
           "emblem": "/images/seal/Rcoaw01.png",
           "id": 807013,
           "nickname": "辯才天doro",
           "points": 4608,
-          "rank": 2
-        },
-        {
-          "avatar": "/images/actor/half/bustFRNM03.png",
-          "emblem": "/images/seal/Rcoaw50.png",
-          "id": 842682,
-          "nickname": "シン・ジュンユー",
-          "points": 4096,
           "rank": 3
         }
       ],
@@ -3893,6 +3894,7 @@
         }
       ],
       "uw_dominance": {
+        "1": 0,
         "10": 98,
         "2": 0,
         "3": 0,
@@ -3903,14 +3905,14 @@
       "workstation_count": 2
     },
     "25": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE05.png",
           "emblem": "/images/seal/Rcoaw24.png",
           "id": 745751,
           "nickname": "狂想閃影",
-          "points": 16384,
+          "points": 17408,
           "rank": 1
         },
         {
@@ -4003,8 +4005,8 @@
         }
       ],
       "uw_dominance": {
-        "10": 92,
-        "2": 4,
+        "10": 93,
+        "2": 3,
         "3": 4,
         "4": 0,
         "5": 0
@@ -4012,14 +4014,14 @@
       "workstation_count": 2
     },
     "24": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE05.png",
           "emblem": "/images/seal/Rcoaw24.png",
           "id": 745752,
           "nickname": "冥想神經",
-          "points": 11264,
+          "points": 12288,
           "rank": 1
         },
         {
@@ -4127,19 +4129,19 @@
       ],
       "uw_dominance": {
         "1": 12,
-        "10": 71,
+        "10": 73,
         "2": 0,
         "3": 1,
         "4": 3,
         "5": 1,
         "6": 1,
-        "7": 10,
+        "7": 9,
         "8": 1
       },
       "workstation_count": 2
     },
     "541": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK05.png",
@@ -4285,7 +4287,7 @@
       "workstation_count": 2
     },
     "545": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK01A.png",
@@ -4335,7 +4337,7 @@
       "workstation_count": 2
     },
     "538": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK05.png",
@@ -4385,7 +4387,7 @@
       "workstation_count": 2
     },
     "543": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTB04A1.png",
@@ -4426,7 +4428,7 @@
       "workstation_count": 2
     },
     "542": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTB04A1.png",
@@ -4476,7 +4478,7 @@
       "workstation_count": 2
     },
     "536": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW01C.png",
@@ -4527,7 +4529,7 @@
       "workstation_count": 2
     },
     "553": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTB04A1.png",
@@ -4578,7 +4580,7 @@
       "workstation_count": 2
     },
     "554": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -4629,7 +4631,7 @@
       "workstation_count": 2
     },
     "556": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTB02.png",
@@ -4680,7 +4682,7 @@
       "workstation_count": 2
     },
     "548": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -4732,7 +4734,7 @@
       "workstation_count": 2
     },
     "547": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05A.png",
@@ -4765,14 +4767,14 @@
       "workstation_count": 2
     },
     "552": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCM07.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 843810,
           "nickname": "夏烏戈·法格恩",
-          "points": 6144,
+          "points": 7168,
           "rank": 1
         },
         {
@@ -4788,7 +4790,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 753940,
           "nickname": "潘氏宗親會會長",
-          "points": 3072,
+          "points": 4096,
           "rank": 3
         }
       ],
@@ -4809,13 +4811,13 @@
         }
       ],
       "uw_dominance": {
-        "1": 43,
-        "4": 57
+        "1": 44,
+        "4": 56
       },
       "workstation_count": 2
     },
     "551": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
@@ -4834,7 +4836,7 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustTB04A1.png",
+          "avatar": "/images/actor/half/bustRBTL.png",
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 820828,
           "nickname": "羅馬王朝",
@@ -4878,7 +4880,7 @@
       "workstation_count": 2
     },
     "550": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05A.png",
@@ -4941,7 +4943,7 @@
       "workstation_count": 2
     },
     "557": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW01C.png",
@@ -5019,7 +5021,7 @@
       "workstation_count": 2
     },
     "537": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
@@ -5083,14 +5085,14 @@
       "workstation_count": 2
     },
     "539": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB06.png",
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 744364,
           "nickname": "月桂葉",
-          "points": 4096,
+          "points": 5120,
           "rank": 1
         },
         {
@@ -5141,14 +5143,14 @@
         }
       ],
       "uw_dominance": {
-        "10": 33,
-        "4": 67,
+        "10": 28,
+        "4": 72,
         "6": 0
       },
       "workstation_count": 2
     },
     "540": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB06.png",
@@ -5168,7 +5170,7 @@
         },
         {
           "avatar": "/images/actor/half/bustTW05A.png",
-          "emblem": "/images/nation/color_icon/minicoa04TB.png",
+          "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 794114,
           "nickname": "背著氂牛的貓",
           "points": 1024,
@@ -5215,16 +5217,16 @@
       "uw_dominance": {
         "2": 0,
         "3": 0,
-        "4": 99,
+        "4": 83,
         "5": 0,
         "6": 0,
-        "7": 0,
+        "7": 16,
         "8": 0
       },
       "workstation_count": 2
     },
     "549": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05B.png",
@@ -5268,12 +5270,13 @@
         }
       ],
       "uw_dominance": {
-        "4": 100
+        "4": 98,
+        "7": 2
       },
       "workstation_count": 2
     },
     "544": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB06.png",
@@ -5325,7 +5328,7 @@
       "workstation_count": 2
     },
     "510": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05B.png",
@@ -5374,7 +5377,7 @@
       "workstation_count": 2
     },
     "506": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustUG05.png",
@@ -5423,7 +5426,7 @@
       "workstation_count": 2
     },
     "512": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTB01.png",
@@ -5472,22 +5475,22 @@
       "workstation_count": 2
     },
     "499": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
+        {
+          "avatar": "/images/actor/half/bustUG01.png",
+          "emblem": "/images/nation/color_icon/minicoa06UG.png",
+          "id": 783099,
+          "nickname": "CHANEL",
+          "points": 23552,
+          "rank": 1
+        },
         {
           "avatar": "/images/actor/half/bustTB04A1.png",
           "emblem": "/images/nation/color_icon/minicoa06UG.png",
           "id": 746750,
           "nickname": "ERA The Mass",
           "points": 20480,
-          "rank": 1
-        },
-        {
-          "avatar": "/images/actor/half/bustUG01.png",
-          "emblem": "/images/nation/color_icon/minicoa06UG.png",
-          "id": 783099,
-          "nickname": "CHANEL",
-          "points": 18432,
           "rank": 2
         },
         {
@@ -5579,7 +5582,7 @@
       "workstation_count": 2
     },
     "498": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRMA.png",
@@ -5628,7 +5631,7 @@
       "workstation_count": 2
     },
     "501": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE05.png",
@@ -5707,7 +5710,7 @@
       "workstation_count": 2
     },
     "497": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
@@ -5722,7 +5725,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 847642,
           "nickname": "リ・ミンヅァ",
-          "points": 17920,
+          "points": 18944,
           "rank": 2
         },
         {
@@ -5796,13 +5799,13 @@
         "1": 0,
         "4": 45,
         "5": 1,
-        "6": 53,
+        "6": 54,
         "7": 1
       },
       "workstation_count": 2
     },
     "500": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW03B.png",
@@ -5883,7 +5886,7 @@
       "workstation_count": 2
     },
     "503": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustKZ02.png",
@@ -5934,7 +5937,7 @@
       "workstation_count": 2
     },
     "494": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRMA01A.png",
@@ -5989,14 +5992,14 @@
       "workstation_count": 2
     },
     "496": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 743545,
           "nickname": "大姐頭的粉絲",
-          "points": 29696,
+          "points": 30720,
           "rank": 1
         },
         {
@@ -6012,7 +6015,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 673015,
           "nickname": "シュウ・ハオラン",
-          "points": 13312,
+          "points": 15360,
           "rank": 3
         }
       ],
@@ -6064,14 +6067,14 @@
         "1": 1,
         "2": 0,
         "3": 0,
-        "4": 46,
-        "6": 52,
+        "4": 45,
+        "6": 53,
         "7": 1
       },
       "workstation_count": 2
     },
     "533": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05B.png",
@@ -6121,7 +6124,7 @@
       "workstation_count": 2
     },
     "495": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRMA02.png",
@@ -6136,7 +6139,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 848051,
           "nickname": "トン・トルファン",
-          "points": 9216,
+          "points": 10240,
           "rank": 2
         },
         {
@@ -6213,20 +6216,20 @@
         "3": 1,
         "4": 5,
         "5": 0,
-        "6": 92,
+        "6": 93,
         "8": 0
       },
       "workstation_count": 2
     },
     "493": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustKZ02.png",
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 673015,
           "nickname": "シュウ・ハオラン",
-          "points": 7168,
+          "points": 8192,
           "rank": 1
         },
         {
@@ -6238,11 +6241,11 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustFRTK04.png",
+          "avatar": "/images/actor/half/bustMC03.png",
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
-          "id": 712478,
-          "nickname": "夏安",
-          "points": 4096,
+          "id": 847642,
+          "nickname": "リ・ミンヅァ",
+          "points": 5120,
           "rank": 3
         }
       ],
@@ -6265,14 +6268,14 @@
       "uw_dominance": {
         "2": 0,
         "3": 1,
-        "4": 27,
-        "6": 67,
+        "4": 25,
+        "6": 70,
         "7": 4
       },
       "workstation_count": 2
     },
     "502": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustKZ02.png",
@@ -6377,7 +6380,7 @@
       "workstation_count": 2
     },
     "490": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB02.png",
@@ -6429,7 +6432,7 @@
       "workstation_count": 2
     },
     "488": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB02A.png",
@@ -6480,7 +6483,7 @@
       "workstation_count": 2
     },
     "489": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCMXZX.png",
@@ -6491,18 +6494,18 @@
           "rank": 1
         },
         {
-          "avatar": "/images/actor/half/bustRB06.png",
-          "emblem": "/images/nation/color_icon/minicoa04TB.png",
-          "id": 720283,
-          "nickname": "Levi's ",
-          "points": 3072,
-          "rank": 2
-        },
-        {
           "avatar": "/images/actor/half/bustRB05.png",
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 812019,
           "nickname": "瞬間移動 拉歐芬",
+          "points": 4096,
+          "rank": 2
+        },
+        {
+          "avatar": "/images/actor/half/bustRB06.png",
+          "emblem": "/images/nation/color_icon/minicoa04TB.png",
+          "id": 720283,
+          "nickname": "Levi's ",
           "points": 3072,
           "rank": 3
         }
@@ -6526,14 +6529,14 @@
       "uw_dominance": {
         "1": 0,
         "3": 0,
-        "4": 42,
-        "6": 56,
+        "4": 45,
+        "6": 53,
         "8": 2
       },
       "workstation_count": 2
     },
     "491": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
@@ -6584,14 +6587,14 @@
       "workstation_count": 2
     },
     "480": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB06.png",
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 821997,
           "nickname": "10005",
-          "points": 24576,
+          "points": 26624,
           "rank": 1
         },
         {
@@ -6642,21 +6645,21 @@
         }
       ],
       "uw_dominance": {
-        "4": 49,
+        "4": 50,
         "5": 0,
-        "6": 51
+        "6": 50
       },
       "workstation_count": 2
     },
     "484": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustUG05.png",
           "emblem": "/images/nation/color_icon/minicoa06UG.png",
           "id": 713288,
           "nickname": "草喵龜",
-          "points": 6144,
+          "points": 7168,
           "rank": 1
         },
         {
@@ -6664,7 +6667,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 740832,
           "nickname": "福建貧農",
-          "points": 5120,
+          "points": 6144,
           "rank": 2
         },
         {
@@ -6695,13 +6698,13 @@
       "uw_dominance": {
         "2": 1,
         "4": 0,
-        "5": 45,
-        "6": 54
+        "5": 46,
+        "6": 53
       },
       "workstation_count": 2
     },
     "483": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK01A.png",
@@ -6783,7 +6786,7 @@
       "workstation_count": 2
     },
     "485": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC01A.png",
@@ -6836,7 +6839,7 @@
       "workstation_count": 2
     },
     "479": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
@@ -6902,7 +6905,7 @@
       "workstation_count": 2
     },
     "478": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW04.png",
@@ -6953,7 +6956,7 @@
       "workstation_count": 2
     },
     "477": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC01A.png",
@@ -6968,7 +6971,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 719665,
           "nickname": "阿銀",
-          "points": 3072,
+          "points": 4096,
           "rank": 2
         },
         {
@@ -6997,23 +7000,23 @@
         }
       ],
       "uw_dominance": {
-        "1": 8,
+        "1": 7,
         "2": 0,
-        "3": 38,
+        "3": 45,
         "5": 3,
-        "6": 51
+        "6": 45
       },
       "workstation_count": 2
     },
     "105": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 649230,
           "nickname": "譚雅·馮·提古雷查夫",
-          "points": 53248,
+          "points": 54272,
           "rank": 1
         },
         {
@@ -7133,7 +7136,7 @@
       "workstation_count": 2
     },
     "103": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW02.png",
@@ -7186,7 +7189,7 @@
       "workstation_count": 2
     },
     "102": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC03.png",
@@ -7201,7 +7204,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 645992,
           "nickname": "卡莉怪貓",
-          "points": 33792,
+          "points": 35840,
           "rank": 2
         },
         {
@@ -7260,17 +7263,17 @@
       "uw_dominance": {
         "1": 2,
         "2": 0,
-        "3": 2,
+        "3": 1,
         "4": 54,
         "5": 4,
-        "6": 39,
+        "6": 38,
         "7": 0,
         "8": 0
       },
       "workstation_count": 2
     },
     "482": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05B.png",
@@ -7322,7 +7325,7 @@
       "workstation_count": 2
     },
     "481": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05B.png",
@@ -7345,7 +7348,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 747014,
           "nickname": "副官小八貓",
-          "points": 5120,
+          "points": 6144,
           "rank": 3
         }
       ],
@@ -7367,14 +7370,14 @@
       ],
       "uw_dominance": {
         "1": 3,
-        "3": 30,
-        "4": 0,
-        "6": 67
+        "3": 29,
+        "4": 1,
+        "6": 68
       },
       "workstation_count": 2
     },
     "486": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCMXJP.png",
@@ -7427,7 +7430,7 @@
       "workstation_count": 2
     },
     "492": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05B.png",
@@ -7480,7 +7483,7 @@
       "workstation_count": 2
     },
     "487": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC01.png",
@@ -7524,17 +7527,17 @@
         }
       ],
       "uw_dominance": {
-        "1": 16,
-        "2": 24,
+        "1": 15,
+        "2": 23,
         "4": 0,
-        "6": 55,
-        "7": 4,
+        "6": 53,
+        "7": 8,
         "8": 1
       },
       "workstation_count": 2
     },
     "517": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK05.png",
@@ -7570,7 +7573,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -7586,14 +7589,14 @@
       "workstation_count": 2
     },
     "117": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 757126,
           "nickname": "醉蝦 ",
-          "points": 8192,
+          "points": 9216,
           "rank": 1
         },
         {
@@ -7622,7 +7625,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -7630,21 +7633,21 @@
         }
       ],
       "uw_dominance": {
-        "3": 53,
-        "6": 33,
+        "3": 56,
+        "6": 31,
         "8": 13
       },
       "workstation_count": 2
     },
     "118": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05B.png",
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 654552,
           "nickname": "Lazzyz",
-          "points": 13312,
+          "points": 14336,
           "rank": 1
         },
         {
@@ -7687,14 +7690,14 @@
       "workstation_count": 2
     },
     "104": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRNM04A.png",
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 808066,
           "nickname": "TETRA_326188",
-          "points": 26624,
+          "points": 28672,
           "rank": 1
         },
         {
@@ -7710,7 +7713,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 826955,
           "nickname": "7練臀",
-          "points": 15360,
+          "points": 16384,
           "rank": 3
         }
       ],
@@ -7746,7 +7749,7 @@
       ],
       "uw_dominance": {
         "10": 0,
-        "4": 23,
+        "4": 24,
         "5": 2,
         "6": 62,
         "7": 0,
@@ -7755,14 +7758,14 @@
       "workstation_count": 2
     },
     "101": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 807749,
           "nickname": "KOI_326188",
-          "points": 19456,
+          "points": 20480,
           "rank": 1
         },
         {
@@ -7828,7 +7831,7 @@
       ],
       "uw_dominance": {
         "1": 7,
-        "4": 30,
+        "4": 31,
         "5": 2,
         "6": 58,
         "7": 2,
@@ -7837,7 +7840,7 @@
       "workstation_count": 2
     },
     "100": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05.png",
@@ -7888,7 +7891,7 @@
       "workstation_count": 2
     },
     "114": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05B.png",
@@ -7939,7 +7942,7 @@
       "workstation_count": 2
     },
     "116": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -7975,7 +7978,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -7990,7 +7993,7 @@
       "workstation_count": 2
     },
     "115": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustKZ03.png",
@@ -8026,7 +8029,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -8041,7 +8044,7 @@
       "workstation_count": 2
     },
     "113": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC01A.png",
@@ -8105,7 +8108,7 @@
       "workstation_count": 2
     },
     "99": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMG03.png",
@@ -8120,7 +8123,7 @@
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 847628,
           "nickname": "コ・テンショウ",
-          "points": 7168,
+          "points": 8192,
           "rank": 2
         },
         {
@@ -8168,14 +8171,14 @@
       "workstation_count": 2
     },
     "98": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMG04.png",
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 847628,
           "nickname": "コ・テンショウ",
-          "points": 11264,
+          "points": 12288,
           "rank": 1
         },
         {
@@ -8218,7 +8221,7 @@
       "workstation_count": 2
     },
     "111": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK01A.png",
@@ -8254,7 +8257,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -8270,7 +8273,7 @@
       "workstation_count": 2
     },
     "112": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB02A.png",
@@ -8306,7 +8309,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -8323,7 +8326,7 @@
       "workstation_count": 2
     },
     "110": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW01C.png",
@@ -8457,7 +8460,7 @@
       "workstation_count": 2
     },
     "109": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -8507,7 +8510,7 @@
       "workstation_count": 2
     },
     "108": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCM06.png",
@@ -8526,11 +8529,11 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustUG01.png",
+          "avatar": "/images/actor/half/bustMG04.png",
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
-          "id": 811537,
-          "nickname": "路人",
-          "points": 9216,
+          "id": 847628,
+          "nickname": "コ・テンショウ",
+          "points": 10240,
           "rank": 3
         }
       ],
@@ -8557,7 +8560,7 @@
       "workstation_count": 2
     },
     "107": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -8608,7 +8611,7 @@
       "workstation_count": 2
     },
     "106": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK01A.png",
@@ -8619,18 +8622,18 @@
           "rank": 1
         },
         {
-          "avatar": "/images/actor/half/bustCM06.png",
-          "emblem": "/images/nation/color_icon/minicoa01CM.png",
-          "id": 811502,
-          "nickname": "可可",
-          "points": 9216,
-          "rank": 2
-        },
-        {
           "avatar": "/images/actor/half/bustTW01C.png",
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 669013,
           "nickname": "伸縮棍",
+          "points": 10240,
+          "rank": 2
+        },
+        {
+          "avatar": "/images/actor/half/bustCM06.png",
+          "emblem": "/images/nation/color_icon/minicoa01CM.png",
+          "id": 811502,
+          "nickname": "可可",
           "points": 9216,
           "rank": 3
         }
@@ -8644,7 +8647,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -8659,7 +8662,7 @@
       "workstation_count": 2
     },
     "119": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCM07.png",
@@ -8724,7 +8727,7 @@
       "workstation_count": 2
     },
     "97": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK01A.png",
@@ -8760,7 +8763,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -8776,14 +8779,14 @@
       "workstation_count": 2
     },
     "76": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05B.png",
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 851591,
           "nickname": "中南美之盾 ",
-          "points": 10240,
+          "points": 11264,
           "rank": 1
         },
         {
@@ -8812,7 +8815,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -8822,13 +8825,13 @@
       "uw_dominance": {
         "5": 8,
         "6": 0,
-        "7": 53,
-        "8": 40
+        "7": 51,
+        "8": 42
       },
       "workstation_count": 2
     },
     "77": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRTK04.png",
@@ -8847,7 +8850,7 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustTB02.png",
+          "avatar": "/images/actor/half/bustCMXZX.png",
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 664917,
           "nickname": "明嵐",
@@ -8864,7 +8867,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -8872,14 +8875,14 @@
         }
       ],
       "uw_dominance": {
-        "1": 12,
+        "1": 15,
         "5": 5,
-        "7": 83
+        "7": 80
       },
       "workstation_count": 2
     },
     "78": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK05.png",
@@ -8944,7 +8947,7 @@
       "workstation_count": 2
     },
     "74": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC01A.png",
@@ -8980,7 +8983,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -8994,7 +8997,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -9010,10 +9013,10 @@
       "workstation_count": 2
     },
     "73": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
-          "avatar": "/images/actor/half/bustTB02.png",
+          "avatar": "/images/actor/half/bustCMXZX.png",
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 664917,
           "nickname": "明嵐",
@@ -9046,7 +9049,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -9062,10 +9065,10 @@
       "workstation_count": 2
     },
     "72": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
-          "avatar": "/images/actor/half/bustTB02.png",
+          "avatar": "/images/actor/half/bustCMXZX.png",
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 664917,
           "nickname": "明嵐",
@@ -9077,7 +9080,7 @@
           "emblem": "/images/nation/color_icon/minicoa06UG.png",
           "id": 826860,
           "nickname": "阿格特拉姆•史迪奇",
-          "points": 6144,
+          "points": 7168,
           "rank": 2
         },
         {
@@ -9106,14 +9109,14 @@
         }
       ],
       "uw_dominance": {
-        "5": 17,
-        "7": 80,
+        "5": 20,
+        "7": 77,
         "8": 3
       },
       "workstation_count": 2
     },
     "18": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFROR06.png",
@@ -9132,7 +9135,7 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustTB02.png",
+          "avatar": "/images/actor/half/bustCMXZX.png",
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 664917,
           "nickname": "明嵐",
@@ -9193,7 +9196,7 @@
       "workstation_count": 2
     },
     "63": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB02A.png",
@@ -9204,18 +9207,18 @@
           "rank": 1
         },
         {
-          "avatar": "/images/actor/half/bustCMXZX.png",
-          "emblem": "/images/nation/color_icon/minicoa07MC.png",
-          "id": 691843,
-          "nickname": "夏夏ㄉ鞏膜",
-          "points": 4096,
-          "rank": 2
-        },
-        {
           "avatar": "/images/actor/half/bustRB06.png",
           "emblem": "/images/seal/Rcoaw54.png",
           "id": 752966,
           "nickname": "Platalea",
+          "points": 6144,
+          "rank": 2
+        },
+        {
+          "avatar": "/images/actor/half/bustCMXZX.png",
+          "emblem": "/images/nation/color_icon/minicoa07MC.png",
+          "id": 691843,
+          "nickname": "夏夏ㄉ鞏膜",
           "points": 4096,
           "rank": 3
         }
@@ -9266,21 +9269,21 @@
       ],
       "uw_dominance": {
         "1": 0,
-        "10": 75,
+        "10": 77,
         "3": 0,
-        "7": 24
+        "7": 22
       },
       "workstation_count": 2
     },
     "64": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW03C.png",
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 813539,
           "nickname": "六木",
-          "points": 33792,
+          "points": 34816,
           "rank": 1
         },
         {
@@ -9418,14 +9421,14 @@
       "workstation_count": 2
     },
     "65": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB05A.png",
           "emblem": "/images/seal/Rcoaw02.png",
           "id": 812268,
           "nickname": "Concordia170",
-          "points": 31744,
+          "points": 32768,
           "rank": 1
         },
         {
@@ -9515,7 +9518,7 @@
       "workstation_count": 2
     },
     "66": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustKZ03.png",
@@ -9598,7 +9601,7 @@
       "workstation_count": 2
     },
     "67": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCMT59.png",
@@ -9679,7 +9682,7 @@
       "workstation_count": 2
     },
     "71": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW03C.png",
@@ -9774,14 +9777,14 @@
       "workstation_count": 2
     },
     "70": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRMA02.png",
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 799111,
           "nickname": "拉拉",
-          "points": 14848,
+          "points": 15360,
           "rank": 1
         },
         {
@@ -9877,19 +9880,19 @@
         "1": 19,
         "10": 21,
         "2": 12,
-        "6": 35,
-        "7": 13
+        "6": 36,
+        "7": 12
       },
       "workstation_count": 2
     },
     "91": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 657670,
-          "nickname": "あ",
+          "nickname": "にゃ～ん",
           "points": 30720,
           "rank": 1
         },
@@ -9898,15 +9901,15 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 832324,
           "nickname": "夢想髓液",
-          "points": 23552,
+          "points": 24576,
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustFRNM04B.png",
+          "avatar": "/images/actor/half/bustHK01.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
-          "id": 746124,
-          "nickname": "开局一团神队友",
-          "points": 4096,
+          "id": 748249,
+          "nickname": "虹菲",
+          "points": 5120,
           "rank": 3
         }
       ],
@@ -9969,20 +9972,20 @@
         }
       ],
       "uw_dominance": {
-        "1": 54,
+        "1": 56,
         "3": 1,
-        "7": 45
+        "7": 44
       },
       "workstation_count": 2
     },
     "92": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 657670,
-          "nickname": "あ",
+          "nickname": "にゃ～ん",
           "points": 8192,
           "rank": 1
         },
@@ -10040,7 +10043,7 @@
       "workstation_count": 2
     },
     "69": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFROR05.png",
@@ -10134,7 +10137,7 @@
       "workstation_count": 2
     },
     "68": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRTK03.png",
@@ -10185,7 +10188,7 @@
       "workstation_count": 2
     },
     "80": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -10249,7 +10252,7 @@
       "workstation_count": 2
     },
     "75": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC01A.png",
@@ -10260,11 +10263,11 @@
           "rank": 1
         },
         {
-          "avatar": "/images/actor/half/bustTB02.png",
+          "avatar": "/images/actor/half/bustCMXZX.png",
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 664917,
           "nickname": "明嵐",
-          "points": 3072,
+          "points": 5120,
           "rank": 2
         },
         {
@@ -10328,6 +10331,7 @@
         }
       ],
       "uw_dominance": {
+        "1": 0,
         "10": 0,
         "2": 0,
         "3": 0,
@@ -10337,7 +10341,7 @@
       "workstation_count": 2
     },
     "79": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCM07.png",
@@ -10402,14 +10406,14 @@
       "workstation_count": 2
     },
     "83": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
-          "avatar": "/images/actor/half/bustTB02.png",
+          "avatar": "/images/actor/half/bustCMXZX.png",
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 664917,
           "nickname": "明嵐",
-          "points": 15360,
+          "points": 16384,
           "rank": 1
         },
         {
@@ -10505,12 +10509,12 @@
         "1": 29,
         "4": 5,
         "5": 1,
-        "7": 65
+        "7": 66
       },
       "workstation_count": 2
     },
     "82": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC01.png",
@@ -10588,7 +10592,7 @@
       "workstation_count": 2
     },
     "81": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC01.png",
@@ -10680,7 +10684,7 @@
       "workstation_count": 2
     },
     "86": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFROR03.png",
@@ -10691,7 +10695,7 @@
           "rank": 1
         },
         {
-          "avatar": "/images/actor/half/bustUG01.png",
+          "avatar": "/images/actor/half/bustRBTL.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 822653,
           "nickname": "🦔",
@@ -10745,14 +10749,14 @@
       "workstation_count": 2
     },
     "85": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRNM04.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 813648,
           "nickname": "味泉米糕",
-          "points": 10240,
+          "points": 11264,
           "rank": 1
         },
         {
@@ -10803,14 +10807,14 @@
         }
       ],
       "uw_dominance": {
-        "1": 88,
-        "6": 6,
+        "1": 89,
+        "6": 5,
         "7": 6
       },
       "workstation_count": 2
     },
     "87": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05.png",
@@ -10918,7 +10922,7 @@
       "workstation_count": 2
     },
     "84": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -11011,7 +11015,7 @@
       "workstation_count": 2
     },
     "89": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCMXJP.png",
@@ -11125,15 +11129,15 @@
         }
       ],
       "uw_dominance": {
-        "1": 38,
+        "1": 39,
         "3": 0,
-        "4": 5,
+        "4": 4,
         "7": 57
       },
       "workstation_count": 2
     },
     "90": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFROR04.png",
@@ -11212,7 +11216,7 @@
       "workstation_count": 2
     },
     "88": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFROR06.png",
@@ -11292,7 +11296,7 @@
       "workstation_count": 2
     },
     "95": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW01C.png",
@@ -11371,7 +11375,7 @@
       "workstation_count": 2
     },
     "94": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCM07.png",
@@ -11426,7 +11430,7 @@
       "workstation_count": 2
     },
     "93": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK05.png",
@@ -11491,14 +11495,14 @@
       "workstation_count": 2
     },
     "96": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCM03.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 813651,
           "nickname": "夏夏的唇",
-          "points": 14336,
+          "points": 15360,
           "rank": 1
         },
         {
@@ -11506,7 +11510,7 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 748864,
           "nickname": "R1098D",
-          "points": 12288,
+          "points": 13312,
           "rank": 2
         },
         {
@@ -11542,14 +11546,14 @@
       "workstation_count": 2
     },
     "293": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCM02.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 843660,
           "nickname": "ハン・リンシン",
-          "points": 24576,
+          "points": 25600,
           "rank": 1
         },
         {
@@ -11702,14 +11706,16 @@
         "10": 0,
         "2": 1,
         "3": 0,
+        "4": 0,
         "5": 1,
+        "6": 0,
         "7": 0,
         "8": 0
       },
       "workstation_count": 2
     },
     "583": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW03C.png",
@@ -11728,11 +11734,11 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustRB02A.png",
+          "avatar": "/images/actor/half/bustRB06.png",
           "emblem": "/images/nation/color_icon/minicoa06UG.png",
-          "id": 647295,
-          "nickname": "卓杞篤",
-          "points": 6144,
+          "id": 830687,
+          "nickname": "藍色四號",
+          "points": 8192,
           "rank": 3
         }
       ],
@@ -11796,13 +11802,13 @@
       ],
       "uw_dominance": {
         "4": 0,
-        "5": 82,
-        "8": 18
+        "5": 83,
+        "8": 17
       },
       "workstation_count": 2
     },
     "581": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK01A.png",
@@ -11890,6 +11896,7 @@
       "uw_dominance": {
         "10": 0,
         "2": 1,
+        "3": 0,
         "4": 0,
         "5": 87,
         "6": 6,
@@ -11898,7 +11905,7 @@
       "workstation_count": 2
     },
     "582": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustUG05.png",
@@ -11978,7 +11985,7 @@
       "workstation_count": 2
     },
     "507": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustUG03.png",
@@ -12115,7 +12122,7 @@
       "uw_dominance": {
         "1": 3,
         "10": 0,
-        "2": 5,
+        "2": 4,
         "3": 3,
         "4": 8,
         "5": 81,
@@ -12125,7 +12132,7 @@
       "workstation_count": 2
     },
     "509": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustUG05.png",
@@ -12197,7 +12204,7 @@
       "workstation_count": 2
     },
     "513": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustUG01.png",
@@ -12289,7 +12296,7 @@
       "workstation_count": 2
     },
     "504": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05.png",
@@ -12383,7 +12390,7 @@
       "workstation_count": 2
     },
     "576": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05B.png",
@@ -12492,7 +12499,7 @@
       "workstation_count": 2
     },
     "578": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05B.png",
@@ -12572,7 +12579,7 @@
       "workstation_count": 2
     },
     "577": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK03.png",
@@ -12695,7 +12702,7 @@
       "workstation_count": 2
     },
     "579": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRMA.png",
@@ -12761,7 +12768,7 @@
       "workstation_count": 2
     },
     "580": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC01A.png",
@@ -12855,7 +12862,7 @@
       "workstation_count": 2
     },
     "574": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW01C.png",
@@ -12956,7 +12963,7 @@
       "workstation_count": 2
     },
     "573": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC01A.png",
@@ -13051,7 +13058,7 @@
       "workstation_count": 2
     },
     "567": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB02A.png",
@@ -13168,12 +13175,12 @@
         "1": 0,
         "2": 13,
         "3": 52,
-        "8": 35
+        "8": 34
       },
       "workstation_count": 2
     },
     "566": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK01A.png",
@@ -13237,7 +13244,7 @@
       "workstation_count": 2
     },
     "572": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK05.png",
@@ -13359,7 +13366,7 @@
       "workstation_count": 2
     },
     "292": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC01A.png",
@@ -13480,14 +13487,14 @@
       "workstation_count": 2
     },
     "290": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCM02.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 843660,
           "nickname": "ハン・リンシン",
-          "points": 20480,
+          "points": 23552,
           "rank": 1
         },
         {
@@ -13495,7 +13502,7 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 741723,
           "nickname": "鄒雅琪",
-          "points": 17408,
+          "points": 18432,
           "rank": 2
         },
         {
@@ -13586,14 +13593,14 @@
       "workstation_count": 2
     },
     "291": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustUG02.png",
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 849760,
           "nickname": "ᡶᡝ ᡨᠣᠯᡤᡳᠨ",
-          "points": 25600,
+          "points": 26624,
           "rank": 1
         },
         {
@@ -13693,7 +13700,7 @@
       "workstation_count": 2
     },
     "289": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB07.png",
@@ -13815,7 +13822,7 @@
       "workstation_count": 2
     },
     "288": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCMXZX.png",
@@ -13937,7 +13944,7 @@
       "workstation_count": 2
     },
     "287": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC01.png",
@@ -14045,7 +14052,7 @@
       "workstation_count": 2
     },
     "294": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05.png",
@@ -14152,7 +14159,7 @@
       "workstation_count": 2
     },
     "295": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCMXJP.png",
@@ -14247,7 +14254,7 @@
       "workstation_count": 2
     },
     "122": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05B.png",
@@ -14311,7 +14318,7 @@
       "workstation_count": 2
     },
     "121": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE01.png",
@@ -14389,7 +14396,7 @@
       "workstation_count": 2
     },
     "120": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRNM01.png",
@@ -14447,16 +14454,16 @@
         }
       ],
       "uw_dominance": {
-        "1": 39,
-        "8": 61
+        "1": 41,
+        "8": 59
       },
       "workstation_count": 2
     },
     "123": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
-          "avatar": "/images/actor/half/bustCM02.png",
+          "avatar": "/images/actor/half/bustFROR07.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 816441,
           "nickname": "紅木",
@@ -14489,7 +14496,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -14503,7 +14510,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -14517,7 +14524,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -14533,7 +14540,7 @@
       "workstation_count": 2
     },
     "124": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTB04.png",
@@ -14569,7 +14576,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -14583,7 +14590,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -14597,7 +14604,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -14615,14 +14622,14 @@
       "workstation_count": 2
     },
     "9": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 757126,
           "nickname": "醉蝦 ",
-          "points": 11264,
+          "points": 12288,
           "rank": 1
         },
         {
@@ -14651,7 +14658,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -14659,14 +14666,14 @@
         }
       ],
       "uw_dominance": {
-        "1": 14,
-        "3": 51,
-        "8": 35
+        "1": 13,
+        "3": 53,
+        "8": 34
       },
       "workstation_count": 2
     },
     "34": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCM01A.png",
@@ -14702,7 +14709,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -14716,7 +14723,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -14731,7 +14738,7 @@
       "workstation_count": 2
     },
     "14": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -14782,7 +14789,7 @@
       "workstation_count": 2
     },
     "475": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -14818,7 +14825,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -14835,7 +14842,7 @@
       "workstation_count": 2
     },
     "476": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -14871,7 +14878,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -14888,7 +14895,7 @@
       "workstation_count": 2
     },
     "298": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -14969,7 +14976,7 @@
       "workstation_count": 2
     },
     "296": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFROR07.png",
@@ -15041,17 +15048,17 @@
         }
       ],
       "uw_dominance": {
-        "1": 42,
-        "2": 12,
-        "3": 8,
-        "6": 23,
+        "1": 40,
+        "2": 11,
+        "3": 11,
+        "6": 22,
         "7": 4,
-        "8": 12
+        "8": 11
       },
       "workstation_count": 2
     },
     "297": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK05.png",
@@ -15175,7 +15182,7 @@
       "workstation_count": 2
     },
     "299": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05B.png",
@@ -15194,7 +15201,7 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustTB02.png",
+          "avatar": "/images/actor/half/bustCMXZX.png",
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 664917,
           "nickname": "明嵐",
@@ -15269,10 +15276,10 @@
       "workstation_count": 2
     },
     "564": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
-          "avatar": "/images/actor/half/bustTB02.png",
+          "avatar": "/images/actor/half/bustCMXZX.png",
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 664917,
           "nickname": "明嵐",
@@ -15321,7 +15328,7 @@
       "workstation_count": 2
     },
     "300": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
@@ -15399,7 +15406,7 @@
       "workstation_count": 2
     },
     "560": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -15414,7 +15421,7 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 832922,
           "nickname": "趙团长",
-          "points": 15360,
+          "points": 16384,
           "rank": 2
         },
         {
@@ -15443,15 +15450,15 @@
         }
       ],
       "uw_dominance": {
-        "1": 37,
-        "3": 54,
+        "1": 38,
+        "3": 52,
         "4": 0,
         "6": 10
       },
       "workstation_count": 2
     },
     "511": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -15495,16 +15502,16 @@
         }
       ],
       "uw_dominance": {
-        "1": 9,
-        "3": 39,
+        "1": 12,
+        "3": 37,
         "4": 21,
-        "5": 31,
+        "5": 30,
         "7": 0
       },
       "workstation_count": 2
     },
     "508": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -15527,7 +15534,7 @@
           "emblem": "/images/nation/color_icon/minicoa06UG.png",
           "id": 733039,
           "nickname": "東卡滋",
-          "points": 4096,
+          "points": 5120,
           "rank": 3
         }
       ],
@@ -15571,16 +15578,16 @@
       "uw_dominance": {
         "1": 0,
         "10": 1,
-        "2": 25,
-        "3": 42,
+        "2": 24,
+        "3": 40,
         "4": 7,
-        "5": 17,
-        "7": 9
+        "5": 20,
+        "7": 8
       },
       "workstation_count": 2
     },
     "521": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTB02.png",
@@ -15616,7 +15623,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -15631,7 +15638,7 @@
       "workstation_count": 2
     },
     "516": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05A.png",
@@ -15667,7 +15674,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -15684,7 +15691,7 @@
       "workstation_count": 2
     },
     "523": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB03.png",
@@ -15720,7 +15727,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -15734,7 +15741,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -15748,7 +15755,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -15762,7 +15769,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -15776,7 +15783,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -15786,7 +15793,7 @@
       "uw_dominance": {
         "1": 13,
         "2": 2,
-        "4": 43,
+        "4": 44,
         "5": 6,
         "6": 34,
         "7": 2
@@ -15794,7 +15801,7 @@
       "workstation_count": 2
     },
     "526": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05A.png",
@@ -15830,7 +15837,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -15847,7 +15854,7 @@
       "workstation_count": 2
     },
     "514": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW01C.png",
@@ -15883,7 +15890,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -15900,7 +15907,7 @@
       "workstation_count": 2
     },
     "520": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB05A.png",
@@ -15952,7 +15959,7 @@
       "workstation_count": 2
     },
     "519": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB05A.png",
@@ -16003,7 +16010,7 @@
       "workstation_count": 2
     },
     "518": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW01C.png",
@@ -16039,7 +16046,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -16055,7 +16062,7 @@
       "workstation_count": 2
     },
     "515": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFROR05.png",
@@ -16091,7 +16098,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -16105,7 +16112,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -16122,14 +16129,14 @@
       "workstation_count": 2
     },
     "528": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK01A.png",
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 808077,
           "nickname": "GUPPY_326188",
-          "points": 17408,
+          "points": 18432,
           "rank": 1
         },
         {
@@ -16166,15 +16173,15 @@
         }
       ],
       "uw_dominance": {
-        "4": 74,
+        "4": 75,
         "5": 0,
-        "6": 21,
+        "6": 20,
         "7": 4
       },
       "workstation_count": 2
     },
     "522": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW03B.png",
@@ -16210,7 +16217,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -16226,7 +16233,7 @@
       "workstation_count": 2
     },
     "531": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC01A.png",
@@ -16262,7 +16269,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -16276,7 +16283,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -16292,7 +16299,7 @@
       "workstation_count": 2
     },
     "532": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW01.png",
@@ -16343,7 +16350,7 @@
       "workstation_count": 2
     },
     "525": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustUG05.png",
@@ -16379,7 +16386,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -16393,7 +16400,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -16409,7 +16416,7 @@
       "workstation_count": 2
     },
     "529": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
@@ -16445,7 +16452,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -16460,7 +16467,7 @@
       "workstation_count": 2
     },
     "524": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
@@ -16533,14 +16540,14 @@
       ],
       "uw_dominance": {
         "10": 0,
-        "4": 75,
-        "5": 25,
+        "4": 74,
+        "5": 26,
         "6": 0
       },
       "workstation_count": 2
     },
     "527": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW01.png",
@@ -16592,14 +16599,14 @@
       "workstation_count": 2
     },
     "535": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 720264,
           "nickname": "饅頭熱依瑪",
-          "points": 17408,
+          "points": 18432,
           "rank": 1
         },
         {
@@ -16614,7 +16621,7 @@
           "avatar": "/images/actor/half/bustCM07.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 645838,
-          "nickname": "桐花",
+          "nickname": "药师少女猫猫",
           "points": 2048,
           "rank": 3
         }
@@ -16636,15 +16643,15 @@
         }
       ],
       "uw_dominance": {
-        "1": 44,
-        "4": 52,
+        "1": 43,
+        "4": 54,
         "5": 1,
         "7": 3
       },
       "workstation_count": 2
     },
     "534": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTB04B.png",
@@ -16694,7 +16701,7 @@
       "workstation_count": 2
     },
     "530": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -16747,7 +16754,7 @@
       "workstation_count": 2
     },
     "562": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -16798,7 +16805,7 @@
       "workstation_count": 2
     },
     "546": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05B.png",
@@ -16831,7 +16838,7 @@
       "workstation_count": 2
     },
     "555": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW05A.png",
@@ -16906,7 +16913,7 @@
       "workstation_count": 2
     },
     "558": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCM03.png",
@@ -16950,15 +16957,15 @@
         }
       ],
       "uw_dominance": {
-        "1": 64,
-        "10": 16,
-        "4": 12,
+        "1": 62,
+        "10": 15,
+        "4": 15,
         "8": 8
       },
       "workstation_count": 2
     },
     "559": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW03B.png",
@@ -17010,7 +17017,7 @@
       "workstation_count": 2
     },
     "563": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTB03.png",
@@ -17063,7 +17070,7 @@
       "workstation_count": 2
     },
     "561": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW03B.png",
@@ -17115,7 +17122,7 @@
       "workstation_count": 2
     },
     "565": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW03B.png",
@@ -17166,14 +17173,14 @@
       "workstation_count": 2
     },
     "568": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRTK03.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 846323,
           "nickname": "博克魯格",
-          "points": 7168,
+          "points": 8192,
           "rank": 1
         },
         {
@@ -17231,11 +17238,11 @@
         }
       ],
       "uw_dominance": {
-        "1": 45,
-        "10": 6,
+        "1": 48,
+        "10": 5,
         "2": 0,
-        "3": 28,
-        "4": 17,
+        "3": 27,
+        "4": 16,
         "5": 1,
         "6": 0,
         "7": 3,
@@ -17244,7 +17251,7 @@
       "workstation_count": 2
     },
     "569": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCM01A.png",
@@ -17309,8 +17316,8 @@
         }
       ],
       "uw_dominance": {
-        "1": 76,
-        "10": 24,
+        "1": 75,
+        "10": 25,
         "2": 0,
         "3": 0,
         "4": 0,
@@ -17321,7 +17328,7 @@
       "workstation_count": 2
     },
     "571": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustUG02.png",
@@ -17418,7 +17425,7 @@
       "workstation_count": 2
     },
     "570": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC03.png",
@@ -17470,7 +17477,7 @@
       "workstation_count": 2
     },
     "575": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB02A.png",
@@ -17561,7 +17568,7 @@
       "workstation_count": 2
     },
     "302": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
@@ -17576,7 +17583,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 707064,
           "nickname": "GOBY_326188",
-          "points": 52224,
+          "points": 53248,
           "rank": 2
         },
         {
@@ -17697,7 +17704,7 @@
       ],
       "uw_dominance": {
         "1": 7,
-        "10": 45,
+        "10": 44,
         "2": 8,
         "3": 1,
         "4": 31,
@@ -17709,7 +17716,7 @@
       "workstation_count": 2
     },
     "301": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFROR06.png",
@@ -17834,7 +17841,7 @@
       "workstation_count": 2
     },
     "303": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW03B.png",
@@ -17941,7 +17948,7 @@
       "workstation_count": 2
     },
     "304": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRBTL.png",
@@ -18049,7 +18056,7 @@
       "workstation_count": 2
     },
     "61": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE04.png",
@@ -18157,7 +18164,7 @@
       "workstation_count": 2
     },
     "60": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRMA01A.png",
@@ -18237,7 +18244,7 @@
       "workstation_count": 2
     },
     "286": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05B.png",
@@ -18406,7 +18413,7 @@
       "workstation_count": 2
     },
     "285": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB02B.png",
@@ -18516,7 +18523,7 @@
       "workstation_count": 2
     },
     "284": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustUG05.png",
@@ -18641,7 +18648,7 @@
       "workstation_count": 2
     },
     "282": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustCM01.png",
@@ -18749,7 +18756,7 @@
       "workstation_count": 2
     },
     "283": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustHK05.png",
@@ -18861,7 +18868,7 @@
       "workstation_count": 2
     },
     "281": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC01A.png",
@@ -18987,7 +18994,7 @@
       "workstation_count": 2
     },
     "280": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE05.png",
@@ -19002,7 +19009,7 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 752284,
           "nickname": "一江紅月",
-          "points": 13312,
+          "points": 18432,
           "rank": 2
         },
         {
@@ -19101,17 +19108,17 @@
         }
       ],
       "uw_dominance": {
-        "1": 29,
+        "1": 35,
         "10": 0,
-        "2": 67,
+        "2": 61,
         "3": 1,
         "6": 0,
-        "7": 3
+        "7": 2
       },
       "workstation_count": 2
     },
     "279": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB02B.png",
@@ -19243,13 +19250,13 @@
       "workstation_count": 2
     },
     "278": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRTK03.png",
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 754289,
-          "nickname": "通通回家投票！！！",
+          "nickname": "佾雲",
           "points": 22528,
           "rank": 1
         },
@@ -19353,14 +19360,14 @@
       "workstation_count": 2
     },
     "277": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustTW01C.png",
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 798215,
           "nickname": "喜左衛門",
-          "points": 16384,
+          "points": 17408,
           "rank": 1
         },
         {
@@ -19444,12 +19451,12 @@
         "2": 57,
         "3": 0,
         "4": 0,
-        "7": 16
+        "7": 15
       },
       "workstation_count": 2
     },
     "472": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB02B.png",
@@ -19501,7 +19508,7 @@
       "workstation_count": 2
     },
     "58": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE04.png",
@@ -19565,7 +19572,7 @@
       "workstation_count": 2
     },
     "59": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustFRSE04.png",
@@ -19645,7 +19652,7 @@
       "workstation_count": 2
     },
     "56": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -19772,7 +19779,7 @@
       "workstation_count": 2
     },
     "47": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -19787,7 +19794,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 849256,
           "nickname": "光臨香港",
-          "points": 6144,
+          "points": 7168,
           "rank": 2
         },
         {
@@ -19822,7 +19829,7 @@
       "workstation_count": 2
     },
     "57": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -19968,7 +19975,7 @@
       "workstation_count": 2
     },
     "53": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -20047,7 +20054,7 @@
       "workstation_count": 2
     },
     "62": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05A.png",
@@ -20126,7 +20133,7 @@
       "workstation_count": 2
     },
     "276": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustMC05B.png",
@@ -20190,38 +20197,31 @@
       },
       "workstation_count": 2
     },
-    "594": {
-      "can_collect_all": false,
-      "kings": [],
-      "sites": [],
-      "uw_dominance": {},
-      "workstation_count": 2
-    },
     "595": {
-      "can_collect_all": false,
+      "can_collect_all": true,
       "kings": [
         {
           "avatar": "/images/actor/half/bustRB06.png",
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 720283,
           "nickname": "Levi's ",
-          "points": 128,
+          "points": 512,
           "rank": 1
         },
         {
-          "avatar": "/images/actor/half/bustUG05.png",
-          "emblem": "/images/nation/color_icon/minicoa06UG.png",
-          "id": 849757,
-          "nickname": "阿賴耶識",
-          "points": 24,
+          "avatar": "/images/actor/half/bustMC01.png",
+          "emblem": "/images/nation/color_icon/minicoa04TB.png",
+          "id": 750510,
+          "nickname": "米菈",
+          "points": 384,
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustCMXJP.png",
-          "emblem": "/images/nation/color_icon/minicoa07MC.png",
-          "id": 725994,
-          "nickname": "夏夏ㄉ動眼神經",
-          "points": 2,
+          "avatar": "/images/actor/half/bustTW03B.png",
+          "emblem": "/images/nation/color_icon/minicoa02HK.png",
+          "id": 675389,
+          "nickname": "默言",
+          "points": 384,
           "rank": 3
         }
       ],
@@ -20312,184 +20312,16 @@
         }
       ],
       "uw_dominance": {
-        "10": 0,
-        "4": 83,
-        "5": 16,
-        "7": 1
+        "1": 0,
+        "10": 1,
+        "2": 0,
+        "3": 27,
+        "4": 58,
+        "5": 12,
+        "7": 0,
+        "8": 1
       },
       "workstation_count": 2
-    },
-    "589": {
-      "can_collect_all": false,
-      "kings": [
-        {
-          "avatar": "/images/actor/half/bustMC05A.png",
-          "emblem": "/images/nation/color_icon/minicoa08TW.png",
-          "id": 745459,
-          "nickname": "中壢歌后（夏夏ㄉ頭",
-          "points": 5120,
-          "rank": 1
-        },
-        {
-          "avatar": "/images/actor/half/bustTW03B.png",
-          "emblem": "/images/nation/color_icon/minicoa02HK.png",
-          "id": 675389,
-          "nickname": "默言",
-          "points": 4096,
-          "rank": 2
-        },
-        {
-          "avatar": "/images/actor/half/bustFRTK04.png",
-          "emblem": "/images/nation/color_icon/minicoa07MC.png",
-          "id": 832843,
-          "nickname": "貝西摩斯",
-          "points": 2048,
-          "rank": 3
-        }
-      ],
-      "sites": [
-        {
-          "access_city_hidden": null,
-          "access_city_id": null,
-          "access_city_name": null,
-          "condition": {
-            "condition_level": 60,
-            "condition_quantity": null,
-            "level": 1,
-            "ref_level": null,
-            "reference_name": "范姜",
-            "type": "ActorLevel"
-          },
-          "cur_level": 1,
-          "energy_charge": 10,
-          "id": 852,
-          "max_level": 2,
-          "name": "愷悅KTV",
-          "position": 1,
-          "reference_type": "Visit",
-          "state": 5
-        },
-        {
-          "access_city_hidden": null,
-          "access_city_id": null,
-          "access_city_name": null,
-          "condition": {
-            "condition_level": null,
-            "condition_quantity": null,
-            "level": 1,
-            "ref_level": 2,
-            "reference_name": "茨廠街",
-            "type": "SitePlot"
-          },
-          "cur_level": 1,
-          "energy_charge": 10,
-          "id": 1082,
-          "max_level": 3,
-          "name": "三仙巷",
-          "position": 2,
-          "reference_type": "Explore",
-          "state": 4
-        },
-        {
-          "access_city_hidden": null,
-          "access_city_id": null,
-          "access_city_name": null,
-          "condition": {
-            "condition_level": 170,
-            "condition_quantity": null,
-            "level": 1,
-            "ref_level": null,
-            "reference_name": "范姜",
-            "type": "ActorLevel"
-          },
-          "cur_level": 1,
-          "energy_charge": 10,
-          "id": 918,
-          "max_level": 1,
-          "name": "浪漫樹屋",
-          "position": 3,
-          "reference_type": "Explore",
-          "state": 4
-        },
-        {
-          "access_city_hidden": false,
-          "access_city_id": 307,
-          "access_city_name": "桃園",
-          "condition": {
-            "condition_level": 60,
-            "condition_quantity": null,
-            "level": 1,
-            "ref_level": null,
-            "reference_name": "范姜",
-            "type": "ActorLevel"
-          },
-          "cur_level": 1,
-          "energy_charge": 0,
-          "id": 885,
-          "max_level": 1,
-          "name": "桃園",
-          "position": 4,
-          "reference_type": "Access",
-          "state": 5
-        },
-        {
-          "access_city_hidden": false,
-          "access_city_id": 308,
-          "access_city_name": "新竹",
-          "condition": {
-            "condition_level": 60,
-            "condition_quantity": null,
-            "level": 1,
-            "ref_level": null,
-            "reference_name": "范姜",
-            "type": "ActorLevel"
-          },
-          "cur_level": 1,
-          "energy_charge": 5,
-          "id": 884,
-          "max_level": 1,
-          "name": "新竹",
-          "position": 5,
-          "reference_type": "Access",
-          "state": 5
-        },
-        {
-          "emblem": null,
-          "energy_charge": null,
-          "id": 818,
-          "position": 11,
-          "prop_name": "線報",
-          "reference_type": "Workstation",
-          "religious": false,
-          "same_nation": false,
-          "side_label": "工作站",
-          "state": 1,
-          "workstation": null,
-          "ws_name": "藥物"
-        },
-        {
-          "emblem": null,
-          "energy_charge": null,
-          "id": 851,
-          "position": 12,
-          "prop_name": "話術",
-          "reference_type": "Workstation",
-          "religious": false,
-          "same_nation": false,
-          "side_label": "工作站",
-          "state": 1,
-          "workstation": null,
-          "ws_name": "性產業"
-        }
-      ],
-      "uw_dominance": {
-        "10": 1,
-        "2": 43,
-        "3": 38,
-        "4": 2,
-        "7": 16
-      },
-      "workstation_count": 0
     }
   }
 }
