@@ -59,7 +59,7 @@ Python 依賴見 `requirements-data-update.txt`；`scripts/update_game_data.ps1`
 - **導覽列由 JS 產生**：`upgradeNavigation()` 會覆寫 `#navMenu` 的 innerHTML。頁面 HTML 裡的 `<ul id="navMenu">` 只是 fallback；要改選單項目請改 `js/app.js`，不要改各頁 HTML。
 - `js/app.js` 提供共用工具：`loadJSON`、`showLoading/showError/showEmpty`、`parseMarkdown`、`initTabs/initAccordion/initSearch`、`storage`、`getNationName/getRoleName/getScarcityClass`、深色模式（`data-theme` attribute + localStorage）。頁面專屬邏輯則寫在各 HTML 的 inline `<script>`。
 - `pages/guide.html` 在 client 端載入 `guides/*.md` 並用 `parseMarkdown()` 渲染，還會把 md 裡的 `src="images/` 改寫成 `src="../guides/images/`。新增教學章節要同時建立 md 檔並加進該頁的 `guideSections` 陣列。
-- `pages/query.html` 直接在瀏覽器對遊戲 API 做登入 + WebSocket 查詢（帳號查詢、庫存、抽卡紀錄），不經過後端。
+- `pages/query.html` 直接在瀏覽器對遊戲 API 做登入 + WebSocket 查詢（帳號查詢、庫存、抽卡紀錄），不經過後端。抓到角色後「國戰配隊」分頁會自動用 `js/team-optimizer-worker.js`（Web Worker）枚舉所有五人隊伍，算單隊與三隊（角色不重複）最佳，分「當下等級上限」與「滿級上限」兩種，固定保定符文；戰力公式須與計算器、`cal_power/find_top_teams.py` 保持一致。
 
 ## 注意事項
 

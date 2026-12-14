@@ -102,6 +102,7 @@
                 <div class="tabs">
                     <button class="tab-btn active" data-tab="profile-tab">🧭 玩家總覽</button>
                     <button class="tab-btn" data-tab="characters-tab">👤 角色查詢</button>
+                    <button class="tab-btn" data-tab="team-tab">⚔️ 國戰配隊</button>
                     <button class="tab-btn" data-tab="inventory-tab">📦 庫存查詢</button>
                     <button class="tab-btn" data-tab="gacha-tab">🎰 抽獎歷史</button>
                     <button class="tab-btn" data-tab="workstation-tab">🏭 工作站</button>
@@ -151,6 +152,33 @@
                             <div id="ownedSummary" class="filter-summary"></div>
                             <div id="ownedCharacters">
                                 <div class="alert alert-info">請先驗證以查看您的角色</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 國戰配隊 -->
+                <div class="tab-content" id="team-tab">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">⚔️ 國戰最佳配隊</span>
+                            <span class="badge badge-primary" id="teamOptStatus">尚未計算</span>
+                        </div>
+                        <div class="card-body">
+                            <p style="margin-top: 0; color: var(--ds-text-muted, #666);">
+                                以你擁有的角色，算出單一隊與三隊（角色不重複）總戰力最高的組合。全部假設裝備<strong>保定</strong>符文。
+                                未計入 ★ 造型加成與國策加成。
+                            </p>
+                            <div class="filter-chip-list" style="margin-bottom: 12px;">
+                                <button type="button" class="filter-chip active" data-team-mode="current">當下等級上限</button>
+                                <button type="button" class="filter-chip" data-team-mode="max">滿級上限（SSR 300／SR 160／R 90）</button>
+                            </div>
+                            <label style="display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px; cursor: pointer;">
+                                <input type="checkbox" id="teamRestrictWeapons" checked>
+                                每隊最多一名匕首／重擊／刀劍
+                            </label>
+                            <div id="teamOptResult">
+                                <div class="alert alert-info">登入並抓取角色後會自動計算</div>
                             </div>
                         </div>
                     </div>
@@ -335,6 +363,10 @@
                 ownedFilters.search = event.target.value.trim().toLowerCase();
                 renderOwnedCharacters();
             }, 200));
+            document.querySelectorAll('[data-team-mode]').forEach(button => {
+                button.addEventListener('click', () => setTeamMode(button.getAttribute('data-team-mode')));
+            });
+            document.getElementById('teamRestrictWeapons').addEventListener('change', scheduleTeamOptimization);
             document.querySelectorAll('[data-filter-clear]').forEach(button => {
                 button.addEventListener('click', function() {
                     clearFilterGroup(this.getAttribute('data-filter-clear'));
@@ -1069,6 +1101,7 @@
             ownedFilterOptions = getOwnedFilterOptions(characters);
             renderOwnedFilterChips();
             renderOwnedCharacters();
+            scheduleTeamOptimization();
         }
 
         // 載入庫存
@@ -1176,6 +1209,293 @@
                     </table>
                 </div>
             `;
+        }
+
+        // ──────────────────────────────────
+        // 國戰配隊：在 Web Worker 枚舉所有五人隊伍，找單隊與三隊最佳
+        // 計算邏輯見 js/team-optimizer-worker.js
+        // ──────────────────────────────────
+        const TEAM_RARITY_CAP = { SSR: 300, SR: 160, R: 90 };
+        const TEAM_MODE_LABEL = { current: '當下等級上限', max: '滿級上限' };
+        let parsedActorsPromise = null;
+        let teamMode = 'current';
+        let teamJobId = 0;
+        let teamWorker = null;
+        let teamWorkerReject = null;
+        const teamResults = { current: null, max: null };
+        const teamProgress = { current: 0, max: 0 };
+
+        function loadParsedActorsForTeams() {
+            if (!parsedActorsPromise) {
+                parsedActorsPromise = (async () => {
+                    let response;
+                    try {
+                        response = await fetch(`../cal_power/parsed_actors_skill.json?t=${Date.now()}`);
+                        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    } catch (e) {
+                        response = await fetch('../cal_power/parsed_actors_skill.json');
+                    }
+                    if (!response.ok) throw new Error(`角色資料載入失敗 (HTTP ${response.status})`);
+                    return response.json();
+                })().catch(error => {
+                    parsedActorsPromise = null;
+                    throw error;
+                });
+            }
+            return parsedActorsPromise;
+        }
+
+        // 玩家角色 → worker 輸入；current 用角色當下的等級上限，max 用稀有度滿級
+        function buildTeamRoster(parsed, mode) {
+            const byName = new Map();
+            ownedCharacters.forEach(char => {
+                const cap = parseInt(char.levelCap, 10) || parseInt(char.level, 10) || 1;
+                const prev = byName.get(char.name);
+                if (!prev || cap > prev.cap) byName.set(char.name, { name: char.name, cap });
+            });
+            const roster = [];
+            const unknown = [];
+            byName.forEach(({ name, cap }) => {
+                const data = parsed[name];
+                if (!data) {
+                    unknown.push(name);
+                    return;
+                }
+                const rarityCap = TEAM_RARITY_CAP[data.scarcity] || 160;
+                const level = mode === 'max' ? rarityCap : Math.min(cap, rarityCap);
+                const effectLevel = level - (level % 10);
+                roster.push({
+                    name,
+                    level,
+                    scarcity: data.scarcity,
+                    category: data.actor_category,
+                    nation: data.nation,
+                    weaponName: data.weapon_name,
+                    effect: (data.parsed_passive_skills || {})[String(effectLevel)] || {}
+                });
+            });
+            return { roster, unknown };
+        }
+
+        function stopTeamWorker() {
+            if (teamWorker) teamWorker.terminate();
+            if (teamWorkerReject) teamWorkerReject(new Error('cancelled'));
+            teamWorker = null;
+            teamWorkerReject = null;
+        }
+
+        function runTeamWorker(roster, onProgress) {
+            stopTeamWorker();
+            return new Promise((resolve, reject) => {
+                const worker = new Worker('../js/team-optimizer-worker.js?v=20261214');
+                teamWorker = worker;
+                teamWorkerReject = reject;
+                const finish = () => {
+                    worker.terminate();
+                    if (teamWorker === worker) {
+                        teamWorker = null;
+                        teamWorkerReject = null;
+                    }
+                };
+                worker.onmessage = (event) => {
+                    const msg = event.data;
+                    if (msg.type === 'progress') onProgress(msg.value);
+                    else if (msg.type === 'done') { finish(); resolve(msg.result); }
+                    else if (msg.type === 'error') { finish(); reject(new Error(msg.message)); }
+                };
+                worker.onerror = (event) => { finish(); reject(new Error(event.message || 'Worker 執行失敗')); };
+                worker.postMessage({
+                    actors: roster,
+                    weapon: '保定',
+                    restrictWeapons: document.getElementById('teamRestrictWeapons').checked,
+                    teamCount: 3,
+                    topN: 5
+                });
+            });
+        }
+
+        async function scheduleTeamOptimization() {
+            const jobId = ++teamJobId;
+            stopTeamWorker();
+            teamResults.current = null;
+            teamResults.max = null;
+            teamProgress.current = 0;
+            teamProgress.max = 0;
+            const status = document.getElementById('teamOptStatus');
+            if (!ownedCharacters.length) {
+                status.textContent = '沒有角色';
+                renderTeamResult();
+                return;
+            }
+            status.textContent = '計算中…';
+            renderTeamResult();
+
+            let parsed;
+            try {
+                parsed = await loadParsedActorsForTeams();
+            } catch (error) {
+                if (jobId !== teamJobId) return;
+                status.textContent = '失敗';
+                document.getElementById('teamOptResult').innerHTML =
+                    `<div class="alert alert-danger">${escapeHtml(error.message)}</div>`;
+                return;
+            }
+
+            // 先算目前顯示的模式，再算另一個
+            const modes = teamMode === 'current' ? ['current', 'max'] : ['max', 'current'];
+            for (const mode of modes) {
+                if (jobId !== teamJobId) return;
+                const { roster, unknown } = buildTeamRoster(parsed, mode);
+                try {
+                    const result = await runTeamWorker(roster, (value) => {
+                        teamProgress[mode] = value;
+                        if (mode === teamMode && jobId === teamJobId) renderTeamResult();
+                    });
+                    if (jobId !== teamJobId) return;
+                    teamResults[mode] = { roster, unknown, result };
+                } catch (error) {
+                    if (jobId !== teamJobId || error.message === 'cancelled') return;
+                    teamResults[mode] = { roster, unknown, error: error.message };
+                }
+                renderTeamResult();
+            }
+            if (jobId === teamJobId) status.textContent = '計算完成';
+        }
+
+        function setTeamMode(mode) {
+            teamMode = mode;
+            document.querySelectorAll('[data-team-mode]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-team-mode') === mode);
+            });
+            renderTeamResult();
+        }
+
+        function formatPower(value) {
+            return Number(value).toLocaleString('zh-TW', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        }
+
+        function renderTeamMembers(team, roster) {
+            return team.members.map((m, i) => {
+                const a = roster[m];
+                return `<span style="white-space: nowrap;"><strong>${escapeHtml(a.name)}</strong>
+                    <small style="opacity: .7;">Lv.${a.level} · ${formatPower(team.powers[i])}</small></span>`;
+            }).join('、');
+        }
+
+        function renderTeamDetail(team, roster, title) {
+            return `
+                <div class="table-container" style="margin-bottom: 16px;">
+                    <table class="table">
+                        <thead>
+                            <tr><th colspan="5">${title}　總戰力 <strong>${formatPower(team.score)}</strong>
+                                <small style="opacity: .7;">（單隊排名 #${team.rank}）</small></th></tr>
+                            <tr><th>角色</th><th>稀有度</th><th>陣營／職業</th><th>等級</th><th>戰力</th></tr>
+                        </thead>
+                        <tbody>
+                            ${team.members.map((m, i) => {
+                                const a = roster[m];
+                                return `<tr>
+                                    <td><strong>${escapeHtml(a.name)}</strong></td>
+                                    <td><span class="badge scarcity-${a.scarcity}">${a.scarcity}</span></td>
+                                    <td>${escapeHtml(a.nation)}／${escapeHtml(a.category)}</td>
+                                    <td>Lv.${a.level}</td>
+                                    <td>${formatPower(team.powers[i])}</td>
+                                </tr>`;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function renderTeamResult() {
+            const container = document.getElementById('teamOptResult');
+            if (!container) return;
+            const data = teamResults[teamMode];
+            if (!data) {
+                if (!ownedCharacters.length) {
+                    container.innerHTML = '<div class="alert alert-info">登入並抓取角色後會自動計算</div>';
+                } else {
+                    const pct = Math.round((teamProgress[teamMode] || 0) * 100);
+                    container.innerHTML = `<div class="alert alert-info">⏳ 正在計算「${TEAM_MODE_LABEL[teamMode]}」… ${pct}%</div>`;
+                }
+                return;
+            }
+            if (data.error) {
+                container.innerHTML = `<div class="alert alert-danger">計算失敗：${escapeHtml(data.error)}</div>`;
+                return;
+            }
+
+            const { roster, unknown, result } = data;
+            let html = '';
+            html += `<p style="color: var(--ds-text-muted, #666);">納入計算 ${roster.length} 名角色，共 ${result.totalTeams.toLocaleString('zh-TW')} 種合法隊伍。</p>`;
+            if (unknown.length) {
+                html += `<div class="alert alert-warning">以下角色沒有被動資料，未納入計算：${unknown.map(escapeHtml).join('、')}</div>`;
+            }
+            if (!result.top.length) {
+                container.innerHTML = html + '<div class="alert alert-info">角色不足 5 名（或受符文類型限制），無法組隊</div>';
+                return;
+            }
+
+            const groups = result.groups;
+            const gain = groups ? groups.best.total - groups.greedy.total : 0;
+            html += `
+                <div class="grid grid-4" style="margin-bottom: 20px;">
+                    <div class="stat-box"><div class="stat-value">${formatPower(result.top[0].score)}</div><div class="stat-label">單隊最佳</div></div>
+                    <div class="stat-box"><div class="stat-value">${groups ? formatPower(groups.best.total) : '—'}</div><div class="stat-label">${groups ? groups.k : 3} 隊最佳合計</div></div>
+                    <div class="stat-box"><div class="stat-value">${groups ? formatPower(groups.greedy.total) : '—'}</div><div class="stat-label">依序挑最強合計</div></div>
+                    <div class="stat-box"><div class="stat-value">${groups ? '+' + formatPower(gain) : '—'}</div><div class="stat-label">整體最佳化多出</div></div>
+                </div>
+            `;
+
+            html += `
+                <h3 style="margin: 0 0 10px;">🏆 單隊排行（前 ${result.top.length} 名）</h3>
+                <div class="table-container" style="margin-bottom: 24px;">
+                    <table class="table">
+                        <thead><tr><th>#</th><th>總戰力</th><th>隊員</th></tr></thead>
+                        <tbody>
+                            ${result.top.map(t => `<tr>
+                                <td>${t.rank}</td>
+                                <td><strong>${formatPower(t.score)}</strong></td>
+                                <td style="white-space: normal;">${renderTeamMembers(t, roster)}</td>
+                            </tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            if (!groups) {
+                html += '<div class="alert alert-info">角色數量不足以組成兩隊以上（角色不重複），只顯示單隊結果。</div>';
+                container.innerHTML = html;
+                return;
+            }
+
+            html += `<h3 style="margin: 0 0 10px;">🛡️ ${groups.k} 隊最佳配置（角色不重複）</h3>`;
+            if (!groups.exact) {
+                html += '<div class="alert alert-warning">候選隊伍過多，以下為近似最佳結果。</div>';
+            }
+            groups.best.teams.forEach((team, i) => {
+                html += renderTeamDetail(team, roster, `第 ${i + 1} 隊`);
+            });
+
+            const sameAsGreedy = groups.best.teams.every((t, i) => groups.greedy.teams[i] && groups.greedy.teams[i].rank === t.rank);
+            html += `
+                <h3 style="margin: 8px 0 10px;">📋 對照：依序挑最強（先選最強一隊，再從剩下的角色挑）</h3>
+                ${sameAsGreedy ? '<div class="alert alert-success">依序挑選的結果與整體最佳化相同。</div>' : `
+                <div class="table-container">
+                    <table class="table">
+                        <thead><tr><th>隊伍</th><th>戰力</th><th>隊員</th></tr></thead>
+                        <tbody>
+                            ${groups.greedy.teams.map((t, i) => `<tr>
+                                <td>第 ${i + 1} 隊 <small style="opacity: .7;">#${t.rank}</small></td>
+                                <td><strong>${formatPower(t.score)}</strong></td>
+                                <td style="white-space: normal;">${renderTeamMembers(t, roster)}</td>
+                            </tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>`}
+            `;
+            container.innerHTML = html;
         }
 
         function renderGachaHistory() {
