@@ -250,7 +250,7 @@
   ],
   "nations": [
     {
-      "players": 25118,
+      "players": 25257,
       "title": "大陸的征服者與主宰者",
       "id": 1,
       "flag": "/images/home/flag/bigflag01CM.png",
@@ -277,7 +277,7 @@
       "can_change_seal": false,
       "description_subtitle": "大陸的征服者與主宰者",
       "strategy_background": "/images/nation/strategy_background/str01CM.png",
-      "control_cities": 10,
+      "control_cities": 32,
       "seal": "/images/nation/seal/Scoa01CM.png",
       "alliance": "共產陣營",
       "diplomatic_strategy_ids": [
@@ -287,14 +287,14 @@
       ],
       "selectable_general_strategy_ids": [
         3,
-        6,
+        7,
         9,
         10,
         21,
         24
       ],
       "city_color": "fd1e19",
-      "controll_cities": 26,
+      "controll_cities": 35,
       "diplomatic_strategy_id": 9,
       "commander": {
         "flag": "/images/home/flag/bigflag01CM.png",
@@ -302,17 +302,18 @@
         "name": "你的市長掏粪蔣",
         "seal": "/images/nation/seal/Scoa01CM.png",
         "title": "最高領導人",
-        "union": "🇹🇼你的市民沈伯洋",
+        "union": "🇹🇼你的台北市民沈伯洋",
         "union_id": 23,
         "user_id": 738892
       },
       "commander_words_background": "/images/nation/commander_words_background/edict01CM.png",
       "seal_categories": null,
       "general_strategy_ids": [
-        1,
         5,
+        6,
         2,
-        20
+        20,
+        1
       ],
       "street_site": {
         "image": "/images/site/street/sv_north_china.png",
@@ -358,7 +359,8 @@
       "ministers": [
         {
           "image": "/images/nation/ministry/A02.png",
-          "minister": null,
+          "minister": "🇹🇼国漳守宗宪兰阳顺起来",
+          "minister_union_id": 11,
           "ministry": {
             "id": 2,
             "name": "國安委"
@@ -366,7 +368,8 @@
         },
         {
           "image": "/images/nation/ministry/A03.png",
-          "minister": null,
+          "minister": "🇹🇼台南趕謝有你",
+          "minister_union_id": 3185,
           "ministry": {
             "id": 3,
             "name": "中央軍委"
@@ -374,7 +377,8 @@
         },
         {
           "image": "/images/nation/ministry/A04.png",
-          "minister": null,
+          "minister": "🇹🇼新北洋流慧聚成四川",
+          "minister_union_id": 5575,
           "ministry": {
             "id": 4,
             "name": "組織部"
@@ -382,7 +386,8 @@
         },
         {
           "image": "/images/nation/ministry/A05.png",
-          "minister": null,
+          "minister": "🇹🇼台中驅臣市開幕啦",
+          "minister_union_id": 5404,
           "ministry": {
             "id": 5,
             "name": "中宣部"
@@ -390,7 +395,7 @@
         },
         {
           "image": "/images/nation/ministry/A01.png",
-          "minister": "🇹🇼你的市民沈伯洋",
+          "minister": "🇹🇼你的台北市民沈伯洋",
           "minister_union_id": 23,
           "ministry": {
             "id": 1,
@@ -399,7 +404,8 @@
         },
         {
           "image": "/images/nation/ministry/A06.png",
-          "minister": null,
+          "minister": "🇹🇼北有洋流嘉義棒流",
+          "minister_union_id": 5562,
           "ministry": {
             "id": 6,
             "name": "統戰部"
@@ -407,7 +413,8 @@
         },
         {
           "image": "/images/nation/ministry/A07.png",
-          "minister": null,
+          "minister": "🇹🇼夫人成為不了澎湖縣長",
+          "minister_union_id": 4893,
           "ministry": {
             "id": 7,
             "name": "中紀委"
@@ -415,7 +422,8 @@
         },
         {
           "image": "/images/nation/ministry/A08.png",
-          "minister": null,
+          "minister": "🇹🇼高雄趕恩的心",
+          "minister_union_id": 3108,
           "ministry": {
             "id": 8,
             "name": "政法委"
@@ -423,7 +431,8 @@
         },
         {
           "image": "/images/nation/ministry/A09.png",
-          "minister": null,
+          "minister": "🇹🇼讓基隆基童回廟去",
+          "minister_union_id": 914,
           "ministry": {
             "id": 9,
             "name": "外事委"
@@ -432,7 +441,7 @@
       ]
     },
     {
-      "players": 51713,
+      "players": 51830,
       "title": "禦敵千年的海東古國",
       "id": 2,
       "flag": "/images/home/flag/bigflag08TW.png",
@@ -459,7 +468,7 @@
       "can_change_seal": false,
       "description_subtitle": "供清帝拓殖的海外墾地",
       "strategy_background": "/images/nation/strategy_background/str08TW.png",
-      "control_cities": 59,
+      "control_cities": 44,
       "seal": "/images/nation/seal/Scoa08TW.png",
       "alliance": "反共陣營",
       "diplomatic_strategy_ids": [
@@ -469,32 +478,33 @@
       ],
       "selectable_general_strategy_ids": [
         3,
-        6,
+        7,
         9,
         10,
         21,
         24
       ],
       "city_color": "06859e",
-      "controll_cities": 38,
+      "controll_cities": 32,
       "diplomatic_strategy_id": 1,
       "commander": {
         "flag": "/images/home/flag/bigflag08TW.png",
-        "image": "/images/actor/head/avatarTW01C.png",
-        "name": "台中的市長 何欣純",
+        "image": "/images/actor/head/avatarFROR06.png",
+        "name": "堅決反對罷免萬安",
         "seal": "/images/nation/seal/Scoa08TW.png",
         "title": "總召",
-        "union": "台中普發五萬是假消息啦",
-        "union_id": 5932,
-        "user_id": 655988
+        "union": "成功沒有捷徑，更沒有電梯",
+        "union_id": 5800,
+        "user_id": 823770
       },
       "commander_words_background": "/images/nation/commander_words_background/edict08TW.png",
       "seal_categories": null,
       "general_strategy_ids": [
+        6,
         2,
-        5,
         20,
-        1
+        1,
+        5
       ],
       "street_site": {
         "image": "/images/site/street/sv_taiwan.png",
@@ -549,8 +559,8 @@
         },
         {
           "image": "/images/nation/ministry/A03.png",
-          "minister": "馬英九與標太郎美食研究會",
-          "minister_union_id": 918,
+          "minister": "湯問夢澤",
+          "minister_union_id": 3198,
           "ministry": {
             "id": 12,
             "name": "參謀部"
@@ -567,8 +577,8 @@
         },
         {
           "image": "/images/nation/ministry/A05.png",
-          "minister": "白銀",
-          "minister_union_id": 6247,
+          "minister": "台中普發五萬是假消息啦",
+          "minister_union_id": 5932,
           "ministry": {
             "id": 14,
             "name": "公關處"
@@ -576,8 +586,8 @@
         },
         {
           "image": "/images/nation/ministry/A01.png",
-          "minister": "台中普發五萬是假消息啦",
-          "minister_union_id": 5932,
+          "minister": "成功沒有捷徑，更沒有電梯",
+          "minister_union_id": 5800,
           "ministry": {
             "id": 10,
             "name": "祕書處"
@@ -585,8 +595,8 @@
         },
         {
           "image": "/images/nation/ministry/A06.png",
-          "minister": "軍情六處",
-          "minister_union_id": 1417,
+          "minister": "馬英九與標太郎美食研究會",
+          "minister_union_id": 918,
           "ministry": {
             "id": 15,
             "name": "政戰處"
@@ -594,8 +604,8 @@
         },
         {
           "image": "/images/nation/ministry/A07.png",
-          "minister": "馬其頓領事館",
-          "minister_union_id": 19026,
+          "minister": "靖玄九星",
+          "minister_union_id": 1209,
           "ministry": {
             "id": 16,
             "name": "監察處"
@@ -612,7 +622,8 @@
         },
         {
           "image": "/images/nation/ministry/A09.png",
-          "minister": null,
+          "minister": "馬其頓領事館",
+          "minister_union_id": 19026,
           "ministry": {
             "id": 18,
             "name": "外事處"
@@ -621,7 +632,7 @@
       ]
     },
     {
-      "players": 36642,
+      "players": 36651,
       "title": "負隅頑抗的海港城邦",
       "id": 3,
       "flag": "/images/home/flag/bigflag02HK.png",
@@ -648,7 +659,7 @@
       "can_change_seal": false,
       "description_subtitle": "被清帝割讓的海港城邦",
       "strategy_background": "/images/nation/strategy_background/str02HK.png",
-      "control_cities": 41,
+      "control_cities": 49,
       "seal": "/images/nation/seal/Scoa02HK.png",
       "alliance": "反共陣營",
       "diplomatic_strategy_ids": [
@@ -658,14 +669,14 @@
       ],
       "selectable_general_strategy_ids": [
         2,
-        6,
+        7,
         9,
         10,
         22,
         24
       ],
       "city_color": "ae43ec",
-      "controll_cities": 25,
+      "controll_cities": 26,
       "diplomatic_strategy_id": 1,
       "commander": {
         "flag": "/images/home/flag/bigflag02HK.png",
@@ -680,10 +691,11 @@
       "commander_words_background": "/images/nation/commander_words_background/edict02HK.png",
       "seal_categories": null,
       "general_strategy_ids": [
-        20,
         5,
+        6,
         1,
-        21
+        21,
+        20
       ],
       "street_site": {
         "image": "/images/site/street/sv_hongkong.png",
@@ -803,7 +815,7 @@
       ]
     },
     {
-      "players": 5816,
+      "players": 5823,
       "title": "半壁淪陷的的古老汗國",
       "id": 8,
       "flag": "/images/home/flag/bigflag03MG.png",
@@ -827,7 +839,7 @@
       "can_change_seal": false,
       "description_subtitle": "隨清帝共治的血盟鐵騎",
       "strategy_background": "/images/nation/strategy_background/str03MG.png",
-      "control_cities": 12,
+      "control_cities": 7,
       "seal": "/images/nation/seal/Scoa03MG.png",
       "alliance": "反共陣營",
       "diplomatic_strategy_ids": [
@@ -836,7 +848,7 @@
         6
       ],
       "selectable_general_strategy_ids": [
-        2,
+        3,
         7,
         9,
         10,
@@ -844,8 +856,8 @@
         24
       ],
       "city_color": "008af7",
-      "controll_cities": 38,
-      "diplomatic_strategy_id": 8,
+      "controll_cities": 28,
+      "diplomatic_strategy_id": 6,
       "commander": {
         "flag": "/images/home/flag/bigflag03MG.png",
         "image": "/images/actor/head/avatarHK01A.png",
@@ -859,10 +871,11 @@
       "commander_words_background": "/images/nation/commander_words_background/edict03MG.png",
       "seal_categories": null,
       "general_strategy_ids": [
+        2,
         5,
+        1,
         20,
-        6,
-        1
+        6
       ],
       "street_site": {
         "image": "/images/site/street/sv_mongolia.png",
@@ -908,7 +921,8 @@
       "ministers": [
         {
           "image": "/images/nation/ministry/A02.png",
-          "minister": null,
+          "minister": "究極奧義：敵滅瞬獄殺！",
+          "minister_union_id": 3047,
           "ministry": {
             "id": 11,
             "name": "保防處"
@@ -916,7 +930,8 @@
         },
         {
           "image": "/images/nation/ministry/A03.png",
-          "minister": null,
+          "minister": "噔噔！神奇滅殺港紅雲吞麵",
+          "minister_union_id": 3398,
           "ministry": {
             "id": 12,
             "name": "參謀部"
@@ -924,7 +939,8 @@
         },
         {
           "image": "/images/nation/ministry/A04.png",
-          "minister": null,
+          "minister": "蒙屬屠龍小隊",
+          "minister_union_id": 7220,
           "ministry": {
             "id": 13,
             "name": "人事處"
@@ -932,7 +948,8 @@
         },
         {
           "image": "/images/nation/ministry/A05.png",
-          "minister": null,
+          "minister": "蒙屬楚城護法",
+          "minister_union_id": 12364,
           "ministry": {
             "id": 14,
             "name": "公關處"
@@ -949,7 +966,8 @@
         },
         {
           "image": "/images/nation/ministry/A06.png",
-          "minister": null,
+          "minister": "蒙古人事成本太高啦啦",
+          "minister_union_id": 2847,
           "ministry": {
             "id": 15,
             "name": "政戰處"
@@ -957,7 +975,8 @@
         },
         {
           "image": "/images/nation/ministry/A07.png",
-          "minister": null,
+          "minister": "風林火山賢狼索托亞西征團",
+          "minister_union_id": 898,
           "ministry": {
             "id": 16,
             "name": "監察處"
@@ -965,7 +984,8 @@
         },
         {
           "image": "/images/nation/ministry/A08.png",
-          "minister": null,
+          "minister": "海盜戰車",
+          "minister_union_id": 2771,
           "ministry": {
             "id": 17,
             "name": "法制處"
@@ -973,7 +993,8 @@
         },
         {
           "image": "/images/nation/ministry/A09.png",
-          "minister": null,
+          "minister": "長生天",
+          "minister_union_id": 763,
           "ministry": {
             "id": 18,
             "name": "外事處"
@@ -982,7 +1003,7 @@
       ]
     },
     {
-      "players": 7753,
+      "players": 7788,
       "title": "赤焰灼燒的雪域佛土",
       "id": 4,
       "flag": "/images/home/flag/bigflag04TB.png",
@@ -1006,7 +1027,7 @@
       "can_change_seal": false,
       "description_subtitle": "與清帝互尊的雪域佛土",
       "strategy_background": "/images/nation/strategy_background/str04TB.png",
-      "control_cities": 43,
+      "control_cities": 59,
       "seal": "/images/nation/seal/Scoa04TB.png",
       "alliance": "反共陣營",
       "diplomatic_strategy_ids": [
@@ -1019,29 +1040,30 @@
         7,
         9,
         10,
-        21,
+        22,
         24
       ],
       "city_color": "46be7f",
-      "controll_cities": 54,
+      "controll_cities": 45,
       "diplomatic_strategy_id": 2,
       "commander": {
         "flag": "/images/home/flag/bigflag04TB.png",
-        "image": "/images/actor/head/avatarTW05.png",
-        "name": "香香魔女 梅特戴",
+        "image": "/images/actor/head/avatarRBTL.png",
+        "name": "葬送的芙莉蓮",
         "seal": "/images/nation/seal/Scoa04TB.png",
         "title": "噶倫",
-        "union": "西藏人民議會尺覺林方面軍",
+        "union": "藏國魔法協會尺覺林分部",
         "union_id": 4822,
-        "user_id": 752637
+        "user_id": 812803
       },
       "commander_words_background": "/images/nation/commander_words_background/edict04TB.png",
       "seal_categories": null,
       "general_strategy_ids": [
-        1,
+        5,
         20,
+        1,
         6,
-        5
+        21
       ],
       "street_site": {
         "image": "/images/site/street/sv_tibet.png",
@@ -1087,7 +1109,8 @@
       "ministers": [
         {
           "image": "/images/nation/ministry/A02.png",
-          "minister": null,
+          "minister": "青藏高原療養中心",
+          "minister_union_id": 6075,
           "ministry": {
             "id": 11,
             "name": "保防處"
@@ -1095,7 +1118,8 @@
         },
         {
           "image": "/images/nation/ministry/A03.png",
-          "minister": null,
+          "minister": "圖博失控貓搜索課",
+          "minister_union_id": 4444,
           "ministry": {
             "id": 12,
             "name": "參謀部"
@@ -1103,7 +1127,8 @@
         },
         {
           "image": "/images/nation/ministry/A04.png",
-          "minister": null,
+          "minister": "神聖藏媽暨粉圓媽聯合帝國",
+          "minister_union_id": 7729,
           "ministry": {
             "id": 13,
             "name": "人事處"
@@ -1111,7 +1136,8 @@
         },
         {
           "image": "/images/nation/ministry/A05.png",
-          "minister": null,
+          "minister": "西藏人民議會-無",
+          "minister_union_id": 5172,
           "ministry": {
             "id": 14,
             "name": "公關處"
@@ -1119,7 +1145,7 @@
         },
         {
           "image": "/images/nation/ministry/A01.png",
-          "minister": "西藏人民議會尺覺林方面軍",
+          "minister": "藏國魔法協會尺覺林分部",
           "minister_union_id": 4822,
           "ministry": {
             "id": 10,
@@ -1128,7 +1154,8 @@
         },
         {
           "image": "/images/nation/ministry/A06.png",
-          "minister": null,
+          "minister": "4 Dmag-Sgar",
+          "minister_union_id": 21534,
           "ministry": {
             "id": 15,
             "name": "政戰處"
@@ -1136,7 +1163,8 @@
         },
         {
           "image": "/images/nation/ministry/A07.png",
-          "minister": null,
+          "minister": "紀念圖博勇士洛嘎讓增🙏",
+          "minister_union_id": 2681,
           "ministry": {
             "id": 16,
             "name": "監察處"
@@ -1144,7 +1172,8 @@
         },
         {
           "image": "/images/nation/ministry/A08.png",
-          "minister": null,
+          "minister": "藏國法師協會  拉章",
+          "minister_union_id": 6069,
           "ministry": {
             "id": 17,
             "name": "法制處"
@@ -1152,7 +1181,8 @@
         },
         {
           "image": "/images/nation/ministry/A09.png",
-          "minister": null,
+          "minister": "東印度公司",
+          "minister_union_id": 13944,
           "ministry": {
             "id": 18,
             "name": "外事處"
@@ -1161,7 +1191,7 @@
       ]
     },
     {
-      "players": 5610,
+      "players": 5618,
       "title": "馳騁國界的自由騎手",
       "id": 6,
       "flag": "/images/home/flag/bigflag05KZ.png",
@@ -1185,7 +1215,7 @@
       "can_change_seal": false,
       "description_subtitle": "與清帝合作的自由牧人",
       "strategy_background": "/images/nation/strategy_background/str05KZ.png",
-      "control_cities": 10,
+      "control_cities": 28,
       "seal": "/images/nation/seal/Scoa05KZ.png",
       "alliance": "反共陣營",
       "diplomatic_strategy_ids": [
@@ -1194,30 +1224,33 @@
         8
       ],
       "selectable_general_strategy_ids": [
-        1,
+        2,
+        5,
+        9,
         10,
         23,
         24
       ],
       "city_color": "00e9e4",
-      "controll_cities": 13,
+      "controll_cities": 37,
       "diplomatic_strategy_id": 8,
       "commander": {
         "flag": "/images/home/flag/bigflag05KZ.png",
-        "image": "/images/actor/head/avatarUG01.png",
-        "name": "呱",
+        "image": "/images/actor/head/avatarRB01.png",
+        "name": "伊爾畢斯",
         "seal": "/images/nation/seal/Scoa05KZ.png",
         "title": "主席",
-        "union": "南北綠豆",
-        "union_id": 6673,
-        "user_id": 748430
+        "union": "賭狗俱樂部",
+        "union_id": 3442,
+        "user_id": 693945
       },
       "commander_words_background": "/images/nation/commander_words_background/edict05KZ.png",
       "seal_categories": null,
       "general_strategy_ids": [
+        1,
         22,
-        21,
-        20
+        20,
+        21
       ],
       "street_site": {
         "image": "/images/site/street/sv_kazakh.png",
@@ -1263,8 +1296,7 @@
       "ministers": [
         {
           "image": "/images/nation/ministry/A02.png",
-          "minister": "夢劇場",
-          "minister_union_id": 4987,
+          "minister": null,
           "ministry": {
             "id": 11,
             "name": "保防處"
@@ -1272,8 +1304,7 @@
         },
         {
           "image": "/images/nation/ministry/A03.png",
-          "minister": "鳥拉席露",
-          "minister_union_id": 4310,
+          "minister": null,
           "ministry": {
             "id": 12,
             "name": "參謀部"
@@ -1281,8 +1312,7 @@
         },
         {
           "image": "/images/nation/ministry/A04.png",
-          "minister": "賭狗俱樂部",
-          "minister_union_id": 3442,
+          "minister": null,
           "ministry": {
             "id": 13,
             "name": "人事處"
@@ -1290,8 +1320,7 @@
         },
         {
           "image": "/images/nation/ministry/A05.png",
-          "minister": "增G",
-          "minister_union_id": 5818,
+          "minister": null,
           "ministry": {
             "id": 14,
             "name": "公關處"
@@ -1299,8 +1328,8 @@
         },
         {
           "image": "/images/nation/ministry/A01.png",
-          "minister": "南北綠豆",
-          "minister_union_id": 6673,
+          "minister": "賭狗俱樂部",
+          "minister_union_id": 3442,
           "ministry": {
             "id": 10,
             "name": "祕書處"
@@ -1308,8 +1337,7 @@
         },
         {
           "image": "/images/nation/ministry/A06.png",
-          "minister": "放蕩著茶會",
-          "minister_union_id": 4846,
+          "minister": null,
           "ministry": {
             "id": 15,
             "name": "政戰處"
@@ -1317,8 +1345,7 @@
         },
         {
           "image": "/images/nation/ministry/A07.png",
-          "minister": "帝惃の地獄小車車",
-          "minister_union_id": 3528,
+          "minister": null,
           "ministry": {
             "id": 16,
             "name": "監察處"
@@ -1335,8 +1362,7 @@
         },
         {
           "image": "/images/nation/ministry/A09.png",
-          "minister": "接電線",
-          "minister_union_id": 3065,
+          "minister": null,
           "ministry": {
             "id": 18,
             "name": "外事處"
@@ -1345,7 +1371,7 @@
       ]
     },
     {
-      "players": 5684,
+      "players": 5689,
       "title": "流淌血淚的沙漠七城",
       "id": 5,
       "flag": "/images/home/flag/bigflag06UG.png",
@@ -1369,7 +1395,7 @@
       "can_change_seal": false,
       "description_subtitle": "被清帝把持的沙漠七城",
       "strategy_background": "/images/nation/strategy_background/str06UG.png",
-      "control_cities": 22,
+      "control_cities": 5,
       "seal": "/images/nation/seal/Scoa06UG.png",
       "alliance": "反共陣營",
       "diplomatic_strategy_ids": [
@@ -1379,14 +1405,14 @@
       ],
       "selectable_general_strategy_ids": [
         3,
-        6,
+        7,
         9,
         10,
         21,
         24
       ],
       "city_color": "74a0f6",
-      "controll_cities": 28,
+      "controll_cities": 18,
       "diplomatic_strategy_id": 7,
       "commander": {
         "flag": "/images/home/flag/bigflag06UG.png",
@@ -1402,9 +1428,10 @@
       "seal_categories": null,
       "general_strategy_ids": [
         1,
+        2,
         5,
         20,
-        2
+        6
       ],
       "street_site": {
         "image": "/images/site/street/sv_muslim.png",
@@ -1435,9 +1462,9 @@
         "voted": false
       },
       "commander_words": [
-        "Need a job? Got laid off? No tourists due to war?",
-        "Chuck them worries in the bin and apply now at Armaforge!",
-        "Apply now at our stall in Oasis plaza, Armaforge railway station!"
+        "Esat Turkestan Airshow 2026",
+        "coming soon!",
+        null
       ],
       "music": "BGM06.mp3",
       "slogan": [
@@ -1524,7 +1551,7 @@
       ]
     },
     {
-      "players": 9018,
+      "players": 9028,
       "title": "歷劫毀滅的富饒大地",
       "id": 7,
       "flag": "/images/home/flag/bigflag07MC.png",
@@ -1548,7 +1575,7 @@
       "can_change_seal": false,
       "description_subtitle": "讓清帝崛起的白山黑水",
       "strategy_background": "/images/nation/strategy_background/str07MC.png",
-      "control_cities": 45,
+      "control_cities": 18,
       "seal": "/images/nation/seal/Scoa07MC.png",
       "alliance": "反共陣營",
       "diplomatic_strategy_ids": [
@@ -1558,32 +1585,33 @@
       ],
       "selectable_general_strategy_ids": [
         3,
-        6,
+        7,
         9,
         10,
         21,
         24
       ],
       "city_color": "fcb900",
-      "controll_cities": 10,
+      "controll_cities": 11,
       "diplomatic_strategy_id": 6,
       "commander": {
         "flag": "/images/home/flag/bigflag07MC.png",
-        "image": "/images/actor/head/avatarRBTL.png",
-        "name": "にゃ～ん",
+        "image": "/images/actor/head/avatarMC05A.png",
+        "name": "木下",
         "seal": "/images/nation/seal/Scoa07MC.png",
         "title": "司令",
-        "union": "東京府立第一高等女学校",
-        "union_id": 2851,
-        "user_id": 657670
+        "union": "聖伊蛸基金會-海參崴分會",
+        "union_id": 42,
+        "user_id": 646185
       },
       "commander_words_background": "/images/nation/commander_words_background/edict07MC.png",
       "seal_categories": null,
       "general_strategy_ids": [
         1,
         5,
+        20,
         2,
-        20
+        6
       ],
       "street_site": {
         "image": "/images/site/street/sv_manchuria.png",
@@ -1629,8 +1657,8 @@
       "ministers": [
         {
           "image": "/images/nation/ministry/A02.png",
-          "minister": "聖伊蛸基金會-海參崴分會",
-          "minister_union_id": 42,
+          "minister": "東京府立第一高等女学校",
+          "minister_union_id": 2851,
           "ministry": {
             "id": 11,
             "name": "保防處"
@@ -1647,8 +1675,8 @@
         },
         {
           "image": "/images/nation/ministry/A04.png",
-          "minister": "🇹🇼對空六課《そうかく》",
-          "minister_union_id": 2234,
+          "minister": "秘密組織•マイ",
+          "minister_union_id": 2750,
           "ministry": {
             "id": 13,
             "name": "人事處"
@@ -1665,8 +1693,8 @@
         },
         {
           "image": "/images/nation/ministry/A01.png",
-          "minister": "東京府立第一高等女学校",
-          "minister_union_id": 2851,
+          "minister": "聖伊蛸基金會-海參崴分會",
+          "minister_union_id": 42,
           "ministry": {
             "id": 10,
             "name": "祕書處"
@@ -1674,8 +1702,8 @@
         },
         {
           "image": "/images/nation/ministry/A06.png",
-          "minister": "🇹🇼滿洲聯邦軍（RSS）",
-          "minister_union_id": 14968,
+          "minister": "大清帝國",
+          "minister_union_id": 304,
           "ministry": {
             "id": 15,
             "name": "政戰處"
@@ -1683,8 +1711,8 @@
         },
         {
           "image": "/images/nation/ministry/A07.png",
-          "minister": "大清帝國",
-          "minister_union_id": 304,
+          "minister": "🇹🇼滿洲聯邦軍（RSS）",
+          "minister_union_id": 14968,
           "ministry": {
             "id": 16,
             "name": "監察處"
@@ -1692,7 +1720,8 @@
         },
         {
           "image": "/images/nation/ministry/A08.png",
-          "minister": null,
+          "minister": "🇹🇼對空六課《そうかく》",
+          "minister_union_id": 2234,
           "ministry": {
             "id": 17,
             "name": "法制處"
@@ -1700,8 +1729,7 @@
         },
         {
           "image": "/images/nation/ministry/A09.png",
-          "minister": "秘密組織•マイ",
-          "minister_union_id": 2750,
+          "minister": null,
           "ministry": {
             "id": 18,
             "name": "外事處"
@@ -1710,7 +1738,7 @@
       ]
     },
     {
-      "players": 22037,
+      "players": 22076,
       "title": "蟄伏南洋的華夏反賊",
       "id": 10,
       "flag": "/images/home/flag/bigflag09RB01.png",
@@ -1744,7 +1772,7 @@
       ],
       "selectable_general_strategy_ids": [
         2,
-        5,
+        6,
         9,
         10,
         23,
@@ -2270,8 +2298,9 @@
       "general_strategy_ids": [
         1,
         20,
+        22,
         21,
-        22
+        5
       ],
       "street_site": {
         "image": "/images/site/street/sv_south_china.png",
@@ -2324,8 +2353,8 @@
       "ministers": [
         {
           "image": "/images/nation/ministry/A02.png",
-          "minister": "東甌國 臨海七軍",
-          "minister_union_id": 6270,
+          "minister": "東甌國 新河廿一軍",
+          "minister_union_id": 7312,
           "ministry": {
             "id": 11,
             "name": "保防處"
@@ -2333,8 +2362,8 @@
         },
         {
           "image": "/images/nation/ministry/A03.png",
-          "minister": "東甌國 新河廿一軍",
-          "minister_union_id": 7312,
+          "minister": "東甌國 臨海七軍",
+          "minister_union_id": 6270,
           "ministry": {
             "id": 12,
             "name": "參謀部"
