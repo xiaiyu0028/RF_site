@@ -1130,10 +1130,10 @@
         "scarcity_order": 2,
         "level_cap": 110,
         "scarcity_image": "/images/scarcity/image/b_SR.png",
-        "level": 77,
+        "level": 81,
         "scarcity": "SR",
-        "blood": 314800,
-        "offense": 25000,
+        "blood": 330000,
+        "offense": 26200,
         "head_image": "/images/actor/head/avatarTW04.png",
         "active_skill": {
             "activate_skill_point": 2,
@@ -1143,13 +1143,13 @@
             "name": "緋櫻斬"
         },
         "can_evolute": true,
-        "skill": 5482000,
+        "skill": 4196000,
         "actor_category_order": 40,
         "actor_category_decor": "/images/actor_category/decor/cadrecardG.png",
         "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
-        "skill_percentage": 90,
+        "skill_percentage": 62,
         "outfits": [
             {
                 "id": 27,
@@ -1675,7 +1675,7 @@
         "head_image": "/images/actor/head/avatarRB05.png",
         "active_skill": {
             "activate_skill_point": 2,
-            "description": "造成敵我雙方全體幹部135%ATK傷害，並在1回合內敵方全體幹部ATK-150%。",
+            "description": "造成敵方全體幹部150%ATK傷害、我方全體幹部50%ATK傷害，並在1回合內敵方全體幹部ATK-150%。",
             "image": "/images/active_skill/SKRB05_1.png",
             "level": "I",
             "name": "非洲草原巨蜥"
@@ -1730,7 +1730,7 @@
                 {
                     "activate_skill_point": 2,
                     "background": "/images/actor_category/active_skill_background/G.png",
-                    "description": "造成敵我雙方全體幹部135%ATK傷害，並在1回合內敵方全體幹部ATK-150%。",
+                    "description": "造成敵方全體幹部150%ATK傷害、我方全體幹部50%ATK傷害，並在1回合內敵方全體幹部ATK-150%。",
                     "id": 134,
                     "image": "/images/active_skill/SKRB05_1.png",
                     "level": "I",
@@ -6473,13 +6473,13 @@
             }
         ],
         "team": {
-            "alphabet_image": "/images/team/C.png",
-            "alphabet_in_team": "C",
-            "id": 209780,
-            "position_in_team": 3,
+            "alphabet_image": "",
+            "alphabet_in_team": "",
+            "id": null,
+            "position_in_team": "",
             "power": 4,
-            "team_number": 2,
-            "team_roman_number": "II"
+            "team_number": null,
+            "team_roman_number": null
         },
         "nation_icon": "/images/nation/color_icon/minicoa01CM.png",
         "actor_prototype": {
@@ -9372,10 +9372,10 @@
         "scarcity_order": 1,
         "level_cap": 190,
         "scarcity_image": "/images/scarcity/image/b_SSR.png",
-        "level": 80,
+        "level": 94,
         "scarcity": "SSR",
-        "blood": 99680,
-        "offense": 21205,
+        "blood": 115080,
+        "offense": 24285,
         "head_image": "/images/actor/head/avatarRB02.png",
         "active_skill": {
             "activate_skill_point": 3,
@@ -9385,7 +9385,7 @@
             "name": "蜃氣"
         },
         "can_evolute": false,
-        "skill": 19000,
+        "skill": 2644000,
         "actor_category_order": 20,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPt.png",
         "usable_weapon_ids": [
@@ -9404,7 +9404,7 @@
             },
             "weapon_prototype_id": 226
         },
-        "skill_percentage": 0,
+        "skill_percentage": 29,
         "outfits": [
             {
                 "id": 30,
@@ -9417,7 +9417,7 @@
             "alphabet_in_team": "E",
             "id": 84058,
             "position_in_team": 5,
-            "power": 33,
+            "power": 39,
             "team_number": 1,
             "team_roman_number": "I"
         },
@@ -13095,18 +13095,18 @@
         "actor_category_icon": "/images/actor_category/icon/cadre1.png",
         "half_image": "/images/actor/half/bustCM07.png",
         "no_weapon_name": "槍械",
-        "id": 2308649,
+        "id": 2319281,
         "nation": "紅軍",
         "flag": "/images/home/flag/bigflag01CM.png",
         "relation_exps": 0,
         "nation_id": 1,
         "scarcity_order": 1,
-        "level_cap": 135,
+        "level_cap": 300,
         "scarcity_image": "/images/scarcity/image/b_SSR.png",
-        "level": 1,
+        "level": 300,
         "scarcity": "SSR",
-        "blood": 11500,
-        "offense": 2600,
+        "blood": 341630,
+        "offense": 82800,
         "head_image": "/images/actor/head/avatarCM07.png",
         "active_skill": {
             "activate_skill_point": 1,
@@ -13116,12 +13116,30 @@
             "name": "為什麼不能打他"
         },
         "can_evolute": false,
-        "skill": 0,
+        "skill": 45000,
         "actor_category_order": 40,
         "actor_category_decor": "/images/actor_category/decor/cadrecardG.png",
-        "usable_weapon_ids": [],
+        "usable_weapon_ids": [
+            167659,
+            176856,
+            176858,
+            176859,
+            177738,
+            180104
+        ],
         "relation_level": 1,
-        "weapon": null,
+        "weapon": {
+            "id": 176859,
+            "level": 50,
+            "skill": 0,
+            "weapon_prototype": {
+                "description": "金國的海東青<br/>蘊涵極致的狙擊之力<br/>戰力放大：5倍",
+                "image": "/images/weapon/w08C.png",
+                "name": "高等槍械符文",
+                "power": "大"
+            },
+            "weapon_prototype_id": 24
+        },
         "skill_percentage": 0,
         "outfits": [
             {
@@ -13131,13 +13149,13 @@
             }
         ],
         "team": {
-            "alphabet_image": "",
-            "alphabet_in_team": "",
-            "id": null,
-            "position_in_team": "",
-            "power": 4,
-            "team_number": null,
-            "team_roman_number": null
+            "alphabet_image": "/images/team/B.png",
+            "alphabet_in_team": "B",
+            "id": 152385,
+            "position_in_team": 2,
+            "power": 496,
+            "team_number": 1,
+            "team_roman_number": "I"
         },
         "nation_icon": "/images/nation/color_icon/minicoa01CM.png",
         "actor_prototype": {
@@ -13538,10 +13556,10 @@
         "scarcity_order": 1,
         "level_cap": 190,
         "scarcity_image": "/images/scarcity/image/b_SSR.png",
-        "level": 95,
+        "level": 111,
         "scarcity": "SSR",
-        "blood": 105000,
-        "offense": 20700,
+        "blood": 121000,
+        "offense": 23900,
         "head_image": "/images/actor/head/avatarRBTL.png",
         "active_skill": {
             "activate_skill_point": 1,
@@ -13551,13 +13569,13 @@
             "name": "你現在是真的火了"
         },
         "can_evolute": false,
-        "skill": 6781000,
+        "skill": 6645000,
         "actor_category_order": 10,
         "actor_category_decor": "/images/actor_category/decor/cadrecardPp.png",
         "usable_weapon_ids": [],
         "relation_level": 1,
         "weapon": null,
-        "skill_percentage": 74,
+        "skill_percentage": 53,
         "outfits": [
             {
                 "id": 1147,
@@ -13570,7 +13588,7 @@
             "alphabet_in_team": "B",
             "id": 84058,
             "position_in_team": 2,
-            "power": 19,
+            "power": 22,
             "team_number": 1,
             "team_roman_number": "I"
         },
@@ -13610,7 +13628,7 @@
             "sponsor_gratitude": "感謝 李老師不是你老師 於2026年協助完成本角色人物設定。",
             "sponsor_image": "/images/sponsor/tks12.png",
             "talent_1": "你們就偷著樂唄喵",
-            "talent_2": "宣傳家成員ATK+90% <br/>反賊成員HP+60%",
+            "talent_2": "宣傳家成員ATK+90%<br/>反賊成員HP+60%",
             "vanguard": false,
             "visitable_city": null,
             "visitable_city_id": null
