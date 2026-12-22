@@ -14,7 +14,7 @@
           "emblem": "/images/nation/color_icon/minicoa06UG.png",
           "id": 816995,
           "nickname": "五木",
-          "points": 20480,
+          "points": 22528,
           "rank": 1
         },
         {
@@ -26,10 +26,10 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustFROR05.png",
+          "avatar": "/images/actor/half/bustTW01C.png",
           "emblem": "/images/nation/color_icon/minicoa06UG.png",
-          "id": 861101,
-          "nickname": "台南虱目魚粥",
+          "id": 748633,
+          "nickname": "大黑天doro",
           "points": 8192,
           "rank": 3
         }
@@ -93,7 +93,7 @@
         }
       ],
       "uw_dominance": {
-        "4": 7,
+        "4": 6,
         "5": 92,
         "6": 2
       },
@@ -107,7 +107,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 826431,
           "nickname": "二木",
-          "points": 11264,
+          "points": 12288,
           "rank": 1
         },
         {
@@ -158,7 +158,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 819517,
           "nickname": "霖",
-          "points": 13312,
+          "points": 17408,
           "rank": 1
         },
         {
@@ -166,7 +166,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 850065,
           "nickname": "ドミトリ・シダーノフ",
-          "points": 8192,
+          "points": 10240,
           "rank": 2
         },
         {
@@ -218,9 +218,10 @@
       "uw_dominance": {
         "1": 0,
         "10": 0,
-        "2": 92,
-        "3": 7,
+        "2": 93,
+        "3": 6,
         "4": 1,
+        "6": 0,
         "8": 0
       },
       "workstation_count": 2
@@ -233,7 +234,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 850065,
           "nickname": "ドミトリ・シダーノフ",
-          "points": 27648,
+          "points": 30720,
           "rank": 1
         },
         {
@@ -241,7 +242,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 821472,
           "nickname": "鬼鳥",
-          "points": 8192,
+          "points": 9216,
           "rank": 2
         },
         {
@@ -594,10 +595,10 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustTW03.png",
+          "avatar": "/images/actor/half/bustFROR07.png",
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
-          "id": 827484,
-          "nickname": "廖添丁",
+          "id": 661724,
+          "nickname": "吞佛童子",
           "points": 3072,
           "rank": 3
         }
@@ -705,8 +706,8 @@
       "uw_dominance": {
         "1": 2,
         "10": 1,
-        "2": 81,
-        "3": 6,
+        "2": 82,
+        "3": 5,
         "4": 1,
         "6": 3,
         "7": 1,
@@ -721,8 +722,8 @@
           "avatar": "/images/actor/half/bustFRSE05.png",
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 708000,
-          "nickname": "伊利沙伯",
-          "points": 29696,
+          "nickname": "瑪麗",
+          "points": 32768,
           "rank": 1
         },
         {
@@ -730,7 +731,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 808884,
           "nickname": "四木",
-          "points": 17408,
+          "points": 19456,
           "rank": 2
         },
         {
@@ -850,7 +851,7 @@
       "can_collect_all": true,
       "kings": [
         {
-          "avatar": "/images/actor/half/bustTW05.png",
+          "avatar": "/images/actor/half/bustTW05B.png",
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 738670,
           "nickname": "雲林建國中",
@@ -969,6 +970,7 @@
         }
       ],
       "uw_dominance": {
+        "10": 0,
         "2": 100
       },
       "workstation_count": 2
@@ -981,7 +983,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 827674,
           "nickname": "九木",
-          "points": 16384,
+          "points": 18432,
           "rank": 1
         },
         {
@@ -1060,7 +1062,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 647125,
           "nickname": "韓國羽",
-          "points": 16384,
+          "points": 18432,
           "rank": 1
         },
         {
@@ -1210,18 +1212,18 @@
           "rank": 1
         },
         {
-          "avatar": "/images/actor/half/bustHK01.png",
+          "avatar": "/images/actor/half/bustCMXZX.png",
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
-          "id": 723550,
-          "nickname": "戰地外送師",
+          "id": 648950,
+          "nickname": "草辛仁浩",
           "points": 4096,
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustFRSE05.png",
+          "avatar": "/images/actor/half/bustHK01.png",
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
-          "id": 668653,
-          "nickname": "Mikuru",
+          "id": 723550,
+          "nickname": "戰地外送師",
           "points": 4096,
           "rank": 3
         }
@@ -1326,22 +1328,22 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 798215,
           "nickname": "喜左衛門",
-          "points": 10240,
+          "points": 11264,
           "rank": 1
+        },
+        {
+          "avatar": "/images/actor/half/bustMC04.png",
+          "emblem": "/images/nation/color_icon/minicoa08TW.png",
+          "id": 850065,
+          "nickname": "ドミトリ・シダーノフ",
+          "points": 8192,
+          "rank": 2
         },
         {
           "avatar": "/images/actor/half/bustUG03.png",
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 679259,
           "nickname": "洛楠",
-          "points": 6144,
-          "rank": 2
-        },
-        {
-          "avatar": "/images/actor/half/bustMC05A.png",
-          "emblem": "/images/nation/color_icon/minicoa08TW.png",
-          "id": 692889,
-          "nickname": "你斷線",
           "points": 6144,
           "rank": 3
         }
@@ -1376,7 +1378,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 717938,
           "nickname": "温子渝",
-          "points": 6144,
+          "points": 8192,
           "rank": 1
         },
         {
@@ -1384,7 +1386,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 819244,
           "nickname": "再出發",
-          "points": 3072,
+          "points": 4096,
           "rank": 2
         },
         {
@@ -1434,9 +1436,9 @@
         }
       ],
       "uw_dominance": {
-        "1": 8,
+        "1": 7,
         "10": 0,
-        "2": 92,
+        "2": 93,
         "7": 0
       },
       "workstation_count": 2
@@ -1449,7 +1451,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 827674,
           "nickname": "九木",
-          "points": 11264,
+          "points": 13312,
           "rank": 1
         },
         {
@@ -1499,7 +1501,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 661724,
           "nickname": "吞佛童子",
-          "points": 9216,
+          "points": 10240,
           "rank": 1
         },
         {
@@ -1551,8 +1553,8 @@
       ],
       "uw_dominance": {
         "10": 0,
-        "2": 90,
-        "3": 10
+        "2": 91,
+        "3": 9
       },
       "workstation_count": 2
     },
@@ -1845,8 +1847,8 @@
           "avatar": "/images/actor/half/bustTW01C.png",
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 718393,
-          "nickname": "威廉",
-          "points": 27648,
+          "nickname": "海盜灣大使威廉",
+          "points": 30720,
           "rank": 1
         },
         {
@@ -1895,8 +1897,8 @@
           "avatar": "/images/actor/half/bustTB04A1.png",
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 742866,
-          "nickname": "愛德華",
-          "points": 24576,
+          "nickname": "查理斯",
+          "points": 25600,
           "rank": 1
         },
         {
@@ -1945,7 +1947,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 675389,
           "nickname": "默言",
-          "points": 16384,
+          "points": 17408,
           "rank": 1
         },
         {
@@ -1982,10 +1984,10 @@
         }
       ],
       "uw_dominance": {
-        "1": 32,
+        "1": 31,
         "10": 0,
         "2": 0,
-        "3": 64,
+        "3": 66,
         "4": 3,
         "5": 0,
         "6": 0,
@@ -2076,7 +2078,7 @@
         "1": 6,
         "10": 6,
         "2": 5,
-        "3": 73,
+        "3": 72,
         "4": 4,
         "5": 1,
         "6": 0,
@@ -2130,10 +2132,10 @@
         }
       ],
       "uw_dominance": {
-        "1": 2,
+        "1": 4,
         "2": 0,
-        "3": 90,
-        "4": 9,
+        "3": 87,
+        "4": 8,
         "5": 0
       },
       "workstation_count": 2
@@ -2196,7 +2198,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 757126,
           "nickname": "醉蝦 ",
-          "points": 20480,
+          "points": 21504,
           "rank": 1
         },
         {
@@ -2204,7 +2206,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 850100,
           "nickname": "タイラン・グリエワ",
-          "points": 15360,
+          "points": 17408,
           "rank": 2
         },
         {
@@ -2383,8 +2385,8 @@
         }
       ],
       "uw_dominance": {
-        "2": 43,
-        "3": 57
+        "2": 40,
+        "3": 60
       },
       "workstation_count": 2
     },
@@ -2433,7 +2435,7 @@
         }
       ],
       "uw_dominance": {
-        "1": 0,
+        "1": 1,
         "2": 0,
         "3": 73,
         "4": 26
@@ -2452,19 +2454,19 @@
           "rank": 1
         },
         {
+          "avatar": "/images/actor/half/bustFRSE02.png",
+          "emblem": "/images/nation/color_icon/minicoa02HK.png",
+          "id": 850100,
+          "nickname": "タイラン・グリエワ",
+          "points": 13312,
+          "rank": 2
+        },
+        {
           "avatar": "/images/actor/half/bustHK01.png",
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 665967,
           "nickname": "HomeKong ",
           "points": 13312,
-          "rank": 2
-        },
-        {
-          "avatar": "/images/actor/half/bustFRSE02.png",
-          "emblem": "/images/nation/color_icon/minicoa02HK.png",
-          "id": 850100,
-          "nickname": "タイラン・グリエワ",
-          "points": 12288,
           "rank": 3
         }
       ],
@@ -2561,7 +2563,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 850100,
           "nickname": "タイラン・グリエワ",
-          "points": 15360,
+          "points": 18432,
           "rank": 1
         },
         {
@@ -2607,18 +2609,18 @@
       "can_collect_all": true,
       "kings": [
         {
-          "avatar": "/images/actor/half/bustFRSE04.png",
-          "emblem": "/images/nation/color_icon/minicoa02HK.png",
-          "id": 747167,
-          "nickname": "尉遲恭",
-          "points": 10240,
-          "rank": 1
-        },
-        {
           "avatar": "/images/actor/half/bustFRSE02.png",
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 850100,
           "nickname": "タイラン・グリエワ",
+          "points": 13312,
+          "rank": 1
+        },
+        {
+          "avatar": "/images/actor/half/bustFRSE04.png",
+          "emblem": "/images/nation/color_icon/minicoa02HK.png",
+          "id": 747167,
+          "nickname": "尉遲恭",
           "points": 10240,
           "rank": 2
         },
@@ -2664,18 +2666,18 @@
           "rank": 1
         },
         {
-          "avatar": "/images/actor/half/bustHK04.png",
-          "emblem": "/images/nation/color_icon/minicoa02HK.png",
-          "id": 843970,
-          "nickname": "零",
-          "points": 1024,
-          "rank": 2
-        },
-        {
           "avatar": "/images/actor/half/bustTW05.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 745750,
           "nickname": "ur02",
+          "points": 3072,
+          "rank": 2
+        },
+        {
+          "avatar": "/images/actor/half/bustHK04.png",
+          "emblem": "/images/nation/color_icon/minicoa02HK.png",
+          "id": 843970,
+          "nickname": "零",
           "points": 1024,
           "rank": 3
         }
@@ -2697,10 +2699,10 @@
         }
       ],
       "uw_dominance": {
-        "1": 16,
-        "2": 2,
-        "3": 78,
-        "6": 4
+        "1": 36,
+        "2": 1,
+        "3": 60,
+        "6": 3
       },
       "workstation_count": 2
     },
@@ -3023,9 +3025,9 @@
         }
       ],
       "uw_dominance": {
-        "10": 84,
+        "10": 85,
         "2": 0,
-        "3": 16,
+        "3": 15,
         "8": 0
       },
       "workstation_count": 2
@@ -3297,11 +3299,11 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustFRSE04.png",
-          "emblem": "/images/seal/Rcoaw52.png",
-          "id": 794566,
-          "nickname": "郭𩣑發",
-          "points": 64,
+          "avatar": "/images/actor/half/bustTB03.png",
+          "emblem": "/images/nation/color_icon/minicoa04TB.png",
+          "id": 748513,
+          "nickname": "Gf",
+          "points": 256,
           "rank": 3
         }
       ],
@@ -3358,9 +3360,9 @@
       ],
       "uw_dominance": {
         "1": 0,
-        "10": 98,
+        "10": 93,
         "3": 1,
-        "4": 1
+        "4": 5
       },
       "workstation_count": 2
     },
@@ -3372,7 +3374,7 @@
           "emblem": "/images/seal/Rcoaw54.png",
           "id": 842071,
           "nickname": "仁",
-          "points": 11264,
+          "points": 12288,
           "rank": 1
         },
         {
@@ -3410,8 +3412,8 @@
       ],
       "uw_dominance": {
         "1": 0,
-        "10": 66,
-        "3": 25,
+        "10": 67,
+        "3": 24,
         "4": 9
       },
       "workstation_count": 2
@@ -3440,7 +3442,7 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 826100,
           "nickname": "北方老鐵 可領",
-          "points": 16,
+          "points": 128,
           "rank": 3
         }
       ],
@@ -3461,8 +3463,8 @@
         }
       ],
       "uw_dominance": {
-        "1": 0,
-        "10": 69,
+        "1": 1,
+        "10": 68,
         "4": 31
       },
       "workstation_count": 2
@@ -3487,10 +3489,10 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustFRSE02.png",
-          "emblem": "/images/nation/color_icon/minicoa04TB.png",
-          "id": 853119,
-          "nickname": "瑪瑪",
+          "avatar": "/images/actor/half/bustFROR06.png",
+          "emblem": "/images/seal/Rcoaw01.png",
+          "id": 832204,
+          "nickname": "天劍非天",
           "points": 1024,
           "rank": 3
         }
@@ -3512,9 +3514,9 @@
         }
       ],
       "uw_dominance": {
-        "10": 77,
+        "10": 79,
         "2": 0,
-        "4": 21,
+        "4": 19,
         "5": 1
       },
       "workstation_count": 2
@@ -3527,7 +3529,7 @@
           "emblem": "/images/seal/Rcoaw01.png",
           "id": 750771,
           "nickname": "波加曼",
-          "points": 46080,
+          "points": 54272,
           "rank": 1
         },
         {
@@ -3535,7 +3537,7 @@
           "emblem": "/images/seal/Rcoaw50.png",
           "id": 842682,
           "nickname": "シン・ジュンユー",
-          "points": 37888,
+          "points": 43008,
           "rank": 2
         },
         {
@@ -3789,7 +3791,7 @@
           "emblem": "/images/seal/Rcoaw50.png",
           "id": 842682,
           "nickname": "シン・ジュンユー",
-          "points": 7168,
+          "points": 9216,
           "rank": 2
         },
         {
@@ -3895,10 +3897,10 @@
         }
       ],
       "uw_dominance": {
-        "1": 0,
-        "10": 94,
-        "2": 3,
-        "3": 1,
+        "1": 1,
+        "10": 92,
+        "2": 4,
+        "3": 2,
         "4": 0,
         "5": 1,
         "8": 0
@@ -3913,7 +3915,7 @@
           "emblem": "/images/seal/Rcoaw24.png",
           "id": 745751,
           "nickname": "狂想閃影",
-          "points": 19456,
+          "points": 20480,
           "rank": 1
         },
         {
@@ -4006,9 +4008,9 @@
         }
       ],
       "uw_dominance": {
-        "10": 93,
+        "10": 94,
         "2": 3,
-        "3": 4,
+        "3": 3,
         "4": 0,
         "5": 0
       },
@@ -4022,7 +4024,7 @@
           "emblem": "/images/seal/Rcoaw24.png",
           "id": 745752,
           "nickname": "冥想神經",
-          "points": 15360,
+          "points": 17408,
           "rank": 1
         },
         {
@@ -4129,15 +4131,15 @@
         }
       ],
       "uw_dominance": {
-        "1": 10,
-        "10": 76,
+        "1": 9,
+        "10": 77,
         "2": 1,
         "3": 1,
-        "4": 3,
-        "5": 1,
+        "4": 2,
+        "5": 0,
         "6": 1,
-        "7": 8,
-        "8": 1
+        "7": 7,
+        "8": 0
       },
       "workstation_count": 2
     },
@@ -4149,7 +4151,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 822015,
           "nickname": "三木",
-          "points": 22528,
+          "points": 24576,
           "rank": 1
         },
         {
@@ -4743,7 +4745,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 753940,
           "nickname": "潘氏宗親會會長",
-          "points": 2048,
+          "points": 3072,
           "rank": 1
         }
       ],
@@ -4772,19 +4774,19 @@
       "can_collect_all": true,
       "kings": [
         {
+          "avatar": "/images/actor/half/bustTW05B.png",
+          "emblem": "/images/nation/color_icon/minicoa04TB.png",
+          "id": 830407,
+          "nickname": "東亞政治女強人",
+          "points": 8192,
+          "rank": 1
+        },
+        {
           "avatar": "/images/actor/half/bustCM07.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 843810,
           "nickname": "夏烏戈·法格恩",
           "points": 7168,
-          "rank": 1
-        },
-        {
-          "avatar": "/images/actor/half/bustTW05B.png",
-          "emblem": "/images/nation/color_icon/minicoa04TB.png",
-          "id": 830407,
-          "nickname": "東亞政治女強人",
-          "points": 6144,
           "rank": 2
         },
         {
@@ -4792,7 +4794,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 753940,
           "nickname": "潘氏宗親會會長",
-          "points": 5120,
+          "points": 6144,
           "rank": 3
         }
       ],
@@ -4813,8 +4815,8 @@
         }
       ],
       "uw_dominance": {
-        "1": 39,
-        "4": 61
+        "1": 33,
+        "4": 67
       },
       "workstation_count": 2
     },
@@ -4822,10 +4824,10 @@
       "can_collect_all": true,
       "kings": [
         {
-          "avatar": "/images/actor/half/bustRBTL.png",
+          "avatar": "/images/actor/half/bustUG02.png",
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 719512,
-          "nickname": "天空墓誌銘",
+          "nickname": "欣梅爾",
           "points": 22528,
           "rank": 1
         },
@@ -4889,7 +4891,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 752645,
           "nickname": "全糖波霸奶茶店長",
-          "points": 7168,
+          "points": 8192,
           "rank": 1
         },
         {
@@ -5026,10 +5028,10 @@
       "can_collect_all": true,
       "kings": [
         {
-          "avatar": "/images/actor/half/bustRBTL.png",
+          "avatar": "/images/actor/half/bustUG02.png",
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 719512,
-          "nickname": "天空墓誌銘",
+          "nickname": "欣梅爾",
           "points": 18432,
           "rank": 1
         },
@@ -5337,7 +5339,7 @@
           "emblem": "/images/nation/color_icon/minicoa06UG.png",
           "id": 820362,
           "nickname": "一拳不行就二拳",
-          "points": 6144,
+          "points": 7168,
           "rank": 1
         },
         {
@@ -5439,19 +5441,19 @@
           "rank": 1
         },
         {
+          "avatar": "/images/actor/half/bustUG05.png",
+          "emblem": "/images/nation/color_icon/minicoa06UG.png",
+          "id": 713288,
+          "nickname": "草喵龜",
+          "points": 3072,
+          "rank": 2
+        },
+        {
           "avatar": "/images/actor/half/bustTB04A1.png",
           "emblem": "/images/nation/color_icon/minicoa06UG.png",
           "id": 745173,
           "nickname": "Panzer",
           "points": 2048,
-          "rank": 2
-        },
-        {
-          "avatar": "/images/actor/half/bustUG05.png",
-          "emblem": "/images/nation/color_icon/minicoa06UG.png",
-          "id": 713288,
-          "nickname": "草喵龜",
-          "points": 64,
           "rank": 3
         }
       ],
@@ -5669,7 +5671,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -5683,7 +5685,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -5697,7 +5699,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -5719,7 +5721,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 702741,
           "nickname": "穿刺魔女 冉則",
-          "points": 29696,
+          "points": 30720,
           "rank": 1
         },
         {
@@ -5727,7 +5729,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 847642,
           "nickname": "リ・ミンヅァ",
-          "points": 25088,
+          "points": 30208,
           "rank": 2
         },
         {
@@ -5748,7 +5750,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -5762,7 +5764,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -5776,7 +5778,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -5790,7 +5792,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -5799,9 +5801,9 @@
       ],
       "uw_dominance": {
         "1": 0,
-        "4": 44,
+        "4": 43,
         "5": 1,
-        "6": 55,
+        "6": 56,
         "7": 1
       },
       "workstation_count": 2
@@ -5843,7 +5845,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -5857,7 +5859,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -5871,7 +5873,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -5895,7 +5897,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 673015,
           "nickname": "シュウ・ハオラン",
-          "points": 11264,
+          "points": 13312,
           "rank": 1
         },
         {
@@ -5903,7 +5905,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 848051,
           "nickname": "トン・トルファン",
-          "points": 8192,
+          "points": 10240,
           "rank": 2
         },
         {
@@ -5924,7 +5926,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -5933,8 +5935,8 @@
       ],
       "uw_dominance": {
         "2": 0,
-        "4": 11,
-        "6": 88
+        "4": 13,
+        "6": 87
       },
       "workstation_count": 2
     },
@@ -5958,11 +5960,11 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustMC05.png",
-          "emblem": "/images/nation/color_icon/minicoa08TW.png",
-          "id": 745440,
-          "nickname": "夏夏ㄉ身體",
-          "points": 1024,
+          "avatar": "/images/actor/half/bustHK05.png",
+          "emblem": "/images/nation/color_icon/minicoa01CM.png",
+          "id": 738633,
+          "nickname": "小波",
+          "points": 2048,
           "rank": 3
         }
       ],
@@ -5975,7 +5977,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -5983,12 +5985,12 @@
         }
       ],
       "uw_dominance": {
-        "1": 28,
-        "10": 5,
-        "2": 11,
-        "4": 1,
+        "1": 39,
+        "10": 4,
+        "2": 10,
+        "4": 0,
         "5": 2,
-        "6": 53,
+        "6": 45,
         "8": 0
       },
       "workstation_count": 2
@@ -6001,7 +6003,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 743545,
           "nickname": "眼見拘束 威亞貝爾",
-          "points": 31744,
+          "points": 33792,
           "rank": 1
         },
         {
@@ -6009,15 +6011,15 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 673015,
           "nickname": "シュウ・ハオラン",
-          "points": 21504,
+          "points": 27648,
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustFRMA02.png",
+          "avatar": "/images/actor/half/bustFRNM02.png",
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
-          "id": 715070,
-          "nickname": "蘇察哈爾燦",
-          "points": 16384,
+          "id": 848051,
+          "nickname": "トン・トルファン",
+          "points": 20480,
           "rank": 3
         }
       ],
@@ -6030,7 +6032,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -6044,7 +6046,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -6058,7 +6060,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -6069,8 +6071,8 @@
         "1": 1,
         "2": 0,
         "3": 0,
-        "4": 42,
-        "6": 56,
+        "4": 39,
+        "6": 59,
         "7": 1
       },
       "workstation_count": 2
@@ -6112,7 +6114,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -6133,7 +6135,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 799111,
           "nickname": "拉拉",
-          "points": 16384,
+          "points": 18432,
           "rank": 1
         },
         {
@@ -6141,7 +6143,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 848051,
           "nickname": "トン・トルファン",
-          "points": 11264,
+          "points": 13312,
           "rank": 2
         },
         {
@@ -6204,7 +6206,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -6214,7 +6216,7 @@
       "uw_dominance": {
         "1": 0,
         "10": 0,
-        "2": 2,
+        "2": 1,
         "3": 1,
         "4": 5,
         "5": 0,
@@ -6231,7 +6233,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 673015,
           "nickname": "シュウ・ハオラン",
-          "points": 10240,
+          "points": 12288,
           "rank": 1
         },
         {
@@ -6239,7 +6241,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 847642,
           "nickname": "リ・ミンヅァ",
-          "points": 7168,
+          "points": 9216,
           "rank": 2
         },
         {
@@ -6247,7 +6249,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 812803,
           "nickname": "葬送的芙莉蓮",
-          "points": 6144,
+          "points": 8192,
           "rank": 3
         }
       ],
@@ -6260,7 +6262,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -6270,9 +6272,9 @@
       "uw_dominance": {
         "2": 0,
         "3": 1,
-        "4": 21,
-        "6": 74,
-        "7": 4
+        "4": 23,
+        "6": 73,
+        "7": 3
       },
       "workstation_count": 2
     },
@@ -6418,7 +6420,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -6440,8 +6442,8 @@
           "avatar": "/images/actor/half/bustRB02A.png",
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 696344,
-          "nickname": "查理斯",
-          "points": 24576,
+          "nickname": "愛德華",
+          "points": 26624,
           "rank": 1
         },
         {
@@ -6478,9 +6480,9 @@
         }
       ],
       "uw_dominance": {
-        "1": 3,
-        "4": 18,
-        "6": 80
+        "1": 2,
+        "4": 17,
+        "6": 81
       },
       "workstation_count": 2
     },
@@ -6500,7 +6502,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 812019,
           "nickname": "瞬間移動 拉歐芬",
-          "points": 4096,
+          "points": 5120,
           "rank": 2
         },
         {
@@ -6531,8 +6533,8 @@
       "uw_dominance": {
         "1": 0,
         "3": 0,
-        "4": 45,
-        "6": 53,
+        "4": 48,
+        "6": 50,
         "8": 2
       },
       "workstation_count": 2
@@ -6545,7 +6547,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 688556,
           "nickname": "分身眼鏡 蘭特",
-          "points": 13312,
+          "points": 15360,
           "rank": 1
         },
         {
@@ -6574,7 +6576,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -6583,8 +6585,8 @@
       ],
       "uw_dominance": {
         "1": 1,
-        "4": 67,
-        "6": 32
+        "4": 69,
+        "6": 30
       },
       "workstation_count": 2
     },
@@ -6647,9 +6649,9 @@
         }
       ],
       "uw_dominance": {
-        "4": 51,
+        "4": 50,
         "5": 0,
-        "6": 49
+        "6": 50
       },
       "workstation_count": 2
     },
@@ -6661,7 +6663,7 @@
           "emblem": "/images/nation/color_icon/minicoa06UG.png",
           "id": 713288,
           "nickname": "草喵龜",
-          "points": 10240,
+          "points": 11264,
           "rank": 1
         },
         {
@@ -6669,7 +6671,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 740832,
           "nickname": "福建貧農",
-          "points": 7168,
+          "points": 8192,
           "rank": 2
         },
         {
@@ -6699,9 +6701,9 @@
       ],
       "uw_dominance": {
         "2": 1,
-        "4": 3,
+        "4": 2,
         "5": 51,
-        "6": 46
+        "6": 47
       },
       "workstation_count": 2
     },
@@ -6778,7 +6780,7 @@
         }
       ],
       "uw_dominance": {
-        "1": 12,
+        "1": 11,
         "10": 0,
         "3": 0,
         "4": 43,
@@ -6824,7 +6826,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -6836,7 +6838,7 @@
         "10": 1,
         "4": 81,
         "5": 1,
-        "6": 8
+        "6": 9
       },
       "workstation_count": 2
     },
@@ -6848,7 +6850,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 647668,
           "nickname": "菲特．T哈洛溫",
-          "points": 12288,
+          "points": 14336,
           "rank": 1
         },
         {
@@ -6900,9 +6902,9 @@
       ],
       "uw_dominance": {
         "1": 1,
-        "4": 35,
-        "5": 5,
-        "6": 60
+        "4": 38,
+        "5": 4,
+        "6": 56
       },
       "workstation_count": 2
     },
@@ -6943,7 +6945,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -6965,7 +6967,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 719665,
           "nickname": "阿銀",
-          "points": 6144,
+          "points": 8192,
           "rank": 1
         },
         {
@@ -6994,7 +6996,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -7002,11 +7004,11 @@
         }
       ],
       "uw_dominance": {
-        "1": 6,
+        "1": 5,
         "2": 0,
-        "3": 55,
+        "3": 62,
         "5": 2,
-        "6": 37
+        "6": 31
       },
       "workstation_count": 2
     },
@@ -7018,7 +7020,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 649230,
           "nickname": "譚雅·馮·提古雷查夫",
-          "points": 55296,
+          "points": 57344,
           "rank": 1
         },
         {
@@ -7131,7 +7133,7 @@
         "3": 0,
         "4": 50,
         "5": 9,
-        "6": 28,
+        "6": 27,
         "7": 5,
         "8": 1
       },
@@ -7182,11 +7184,11 @@
         }
       ],
       "uw_dominance": {
-        "1": 50,
+        "1": 49,
         "2": 0,
-        "4": 0,
+        "4": 1,
         "5": 7,
-        "6": 43,
+        "6": 42,
         "7": 0
       },
       "workstation_count": 2
@@ -7207,7 +7209,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 645992,
           "nickname": "卡莉怪貓",
-          "points": 35840,
+          "points": 36864,
           "rank": 2
         },
         {
@@ -7267,7 +7269,7 @@
         "1": 2,
         "2": 0,
         "3": 1,
-        "4": 54,
+        "4": 55,
         "5": 4,
         "6": 38,
         "7": 0,
@@ -7321,9 +7323,9 @@
       ],
       "uw_dominance": {
         "2": 0,
-        "3": 30,
-        "4": 2,
-        "6": 68
+        "3": 29,
+        "4": 5,
+        "6": 66
       },
       "workstation_count": 2
     },
@@ -7391,18 +7393,18 @@
           "rank": 1
         },
         {
-          "avatar": "/images/actor/half/bustFRMA01B.png",
-          "emblem": "/images/nation/color_icon/minicoa05KZ.png",
-          "id": 746916,
-          "nickname": "哈老二團主任",
-          "points": 4096,
-          "rank": 2
-        },
-        {
           "avatar": "/images/actor/half/bustRBTL.png",
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 646361,
           "nickname": "西川來的貴貓",
+          "points": 5120,
+          "rank": 2
+        },
+        {
+          "avatar": "/images/actor/half/bustFRMA01B.png",
+          "emblem": "/images/nation/color_icon/minicoa05KZ.png",
+          "id": 746916,
+          "nickname": "哈老二團主任",
           "points": 4096,
           "rank": 3
         }
@@ -7426,9 +7428,9 @@
       "uw_dominance": {
         "2": 0,
         "3": 0,
-        "4": 28,
-        "6": 66,
-        "8": 6
+        "4": 32,
+        "6": 63,
+        "8": 5
       },
       "workstation_count": 2
     },
@@ -7440,7 +7442,7 @@
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 654552,
           "nickname": "Lazzyz",
-          "points": 5120,
+          "points": 6144,
           "rank": 1
         },
         {
@@ -7448,7 +7450,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 658148,
           "nickname": "拉姆雲嵐",
-          "points": 4096,
+          "points": 6144,
           "rank": 2
         },
         {
@@ -7479,8 +7481,8 @@
       "uw_dominance": {
         "1": 1,
         "2": 0,
-        "3": 20,
-        "6": 46,
+        "3": 17,
+        "6": 50,
         "8": 33
       },
       "workstation_count": 2
@@ -7497,18 +7499,18 @@
           "rank": 1
         },
         {
-          "avatar": "/images/actor/half/bustHK05.png",
-          "emblem": "/images/nation/color_icon/minicoa08TW.png",
-          "id": 835453,
-          "nickname": "萬一安不了",
-          "points": 3072,
-          "rank": 2
-        },
-        {
           "avatar": "/images/actor/half/bustTW05.png",
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 799003,
           "nickname": "你好不好",
+          "points": 5120,
+          "rank": 2
+        },
+        {
+          "avatar": "/images/actor/half/bustHK05.png",
+          "emblem": "/images/nation/color_icon/minicoa08TW.png",
+          "id": 835453,
+          "nickname": "萬一安不了",
           "points": 3072,
           "rank": 3
         }
@@ -7530,11 +7532,11 @@
         }
       ],
       "uw_dominance": {
-        "1": 13,
-        "2": 20,
+        "1": 12,
+        "2": 17,
         "4": 0,
-        "6": 46,
-        "7": 20,
+        "6": 41,
+        "7": 29,
         "8": 1
       },
       "workstation_count": 2
@@ -7559,11 +7561,11 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustCMXZX.png",
-          "emblem": "/images/nation/color_icon/minicoa01CM.png",
-          "id": 660479,
-          "nickname": "Regulus",
-          "points": 256,
+          "avatar": "/images/actor/half/bustTW05.png",
+          "emblem": "/images/nation/color_icon/minicoa03MG.png",
+          "id": 745789,
+          "nickname": "ux04",
+          "points": 512,
           "rank": 3
         }
       ],
@@ -7576,7 +7578,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -7585,9 +7587,9 @@
       ],
       "uw_dominance": {
         "1": 6,
-        "10": 13,
-        "5": 75,
-        "8": 6
+        "10": 12,
+        "5": 71,
+        "8": 12
       },
       "workstation_count": 2
     },
@@ -7650,7 +7652,7 @@
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 654552,
           "nickname": "Lazzyz",
-          "points": 14336,
+          "points": 15360,
           "rank": 1
         },
         {
@@ -7687,8 +7689,8 @@
         }
       ],
       "uw_dominance": {
-        "1": 47,
-        "8": 53
+        "1": 45,
+        "8": 55
       },
       "workstation_count": 2
     },
@@ -7708,7 +7710,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 748430,
           "nickname": "呱",
-          "points": 20480,
+          "points": 21504,
           "rank": 2
         },
         {
@@ -7716,7 +7718,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 826955,
           "nickname": "7練臀",
-          "points": 16384,
+          "points": 18432,
           "rank": 3
         }
       ],
@@ -7752,9 +7754,9 @@
       ],
       "uw_dominance": {
         "10": 0,
-        "4": 23,
-        "5": 2,
-        "6": 64,
+        "4": 22,
+        "5": 1,
+        "6": 66,
         "7": 0,
         "8": 11
       },
@@ -7797,7 +7799,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -7811,7 +7813,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -7825,7 +7827,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -7879,7 +7881,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -7901,7 +7903,7 @@
           "emblem": "/images/nation/color_icon/minicoa06UG.png",
           "id": 778072,
           "nickname": "Sky",
-          "points": 16384,
+          "points": 17408,
           "rank": 1
         },
         {
@@ -7930,7 +7932,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -7938,9 +7940,9 @@
         }
       ],
       "uw_dominance": {
-        "5": 39,
+        "5": 41,
         "6": 1,
-        "8": 60
+        "8": 59
       },
       "workstation_count": 2
     },
@@ -7952,22 +7954,22 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 757126,
           "nickname": "醉蝦 ",
-          "points": 10240,
+          "points": 12288,
           "rank": 1
-        },
-        {
-          "avatar": "/images/actor/half/bustMC02.png",
-          "emblem": "/images/nation/color_icon/minicoa05KZ.png",
-          "id": 746064,
-          "nickname": "閨蜜張暖",
-          "points": 4096,
-          "rank": 2
         },
         {
           "avatar": "/images/actor/half/bustKZ03.png",
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 746859,
           "nickname": "約翰",
+          "points": 6144,
+          "rank": 2
+        },
+        {
+          "avatar": "/images/actor/half/bustMC02.png",
+          "emblem": "/images/nation/color_icon/minicoa05KZ.png",
+          "id": 746064,
+          "nickname": "閨蜜張暖",
           "points": 4096,
           "rank": 3
         }
@@ -7989,9 +7991,9 @@
         }
       ],
       "uw_dominance": {
-        "3": 59,
-        "6": 18,
-        "8": 23
+        "3": 58,
+        "6": 15,
+        "8": 27
       },
       "workstation_count": 2
     },
@@ -8003,7 +8005,7 @@
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 746859,
           "nickname": "約翰",
-          "points": 17408,
+          "points": 19456,
           "rank": 1
         },
         {
@@ -8040,9 +8042,9 @@
         }
       ],
       "uw_dominance": {
-        "2": 6,
+        "2": 5,
         "3": 0,
-        "8": 94
+        "8": 95
       },
       "workstation_count": 2
     },
@@ -8054,7 +8056,7 @@
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 742055,
           "nickname": "霍金斯",
-          "points": 31744,
+          "points": 33792,
           "rank": 1
         },
         {
@@ -8083,7 +8085,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -8097,7 +8099,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -8105,8 +8107,8 @@
         }
       ],
       "uw_dominance": {
-        "3": 21,
-        "8": 79
+        "3": 20,
+        "8": 80
       },
       "workstation_count": 2
     },
@@ -8117,8 +8119,8 @@
           "avatar": "/images/actor/half/bustRB05A.png",
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 740126,
-          "nickname": "達德利",
-          "points": 22528,
+          "nickname": "亨利",
+          "points": 24576,
           "rank": 1
         },
         {
@@ -8126,7 +8128,7 @@
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 847628,
           "nickname": "コ・テンショウ",
-          "points": 10240,
+          "points": 12288,
           "rank": 2
         },
         {
@@ -8147,7 +8149,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -8161,7 +8163,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -8182,7 +8184,7 @@
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 847628,
           "nickname": "コ・テンショウ",
-          "points": 14336,
+          "points": 16384,
           "rank": 1
         },
         {
@@ -8211,7 +8213,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -8219,8 +8221,8 @@
         }
       ],
       "uw_dominance": {
-        "3": 16,
-        "8": 84
+        "3": 15,
+        "8": 85
       },
       "workstation_count": 2
     },
@@ -8231,15 +8233,15 @@
           "avatar": "/images/actor/half/bustHK01A.png",
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 712560,
-          "nickname": "維多利亞",
-          "points": 23552,
+          "nickname": "安妮",
+          "points": 26624,
           "rank": 1
         },
         {
           "avatar": "/images/actor/half/bustTW01C.png",
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 675132,
-          "nickname": "華特",
+          "nickname": "星際航海家華特",
           "points": 1024,
           "rank": 2
         },
@@ -8261,7 +8263,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -8272,7 +8274,7 @@
         "1": 1,
         "3": 2,
         "6": 1,
-        "8": 96
+        "8": 97
       },
       "workstation_count": 2
     },
@@ -8313,7 +8315,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -8336,8 +8338,8 @@
           "avatar": "/images/actor/half/bustTW01C.png",
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 675132,
-          "nickname": "華特",
-          "points": 27648,
+          "nickname": "星際航海家華特",
+          "points": 29696,
           "rank": 1
         },
         {
@@ -8459,7 +8461,7 @@
         "2": 0,
         "4": 0,
         "6": 6,
-        "8": 92
+        "8": 93
       },
       "workstation_count": 2
     },
@@ -8471,7 +8473,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 807718,
           "nickname": "屠蝦",
-          "points": 15360,
+          "points": 17408,
           "rank": 1
         },
         {
@@ -8479,7 +8481,7 @@
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 814419,
           "nickname": "渤雍港盟套皮",
-          "points": 11264,
+          "points": 13312,
           "rank": 2
         },
         {
@@ -8508,8 +8510,8 @@
         }
       ],
       "uw_dominance": {
-        "3": 56,
-        "8": 44
+        "3": 55,
+        "8": 45
       },
       "workstation_count": 2
     },
@@ -8550,7 +8552,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -8558,8 +8560,8 @@
         }
       ],
       "uw_dominance": {
-        "1": 23,
-        "8": 77
+        "1": 22,
+        "8": 78
       },
       "workstation_count": 2
     },
@@ -8571,7 +8573,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 807718,
           "nickname": "屠蝦",
-          "points": 15360,
+          "points": 16384,
           "rank": 1
         },
         {
@@ -8579,7 +8581,7 @@
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 707196,
           "nickname": "路人",
-          "points": 10240,
+          "points": 11264,
           "rank": 2
         },
         {
@@ -8600,7 +8602,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -8608,9 +8610,9 @@
         }
       ],
       "uw_dominance": {
-        "1": 5,
-        "3": 24,
-        "8": 71
+        "1": 4,
+        "3": 25,
+        "8": 70
       },
       "workstation_count": 2
     },
@@ -8622,7 +8624,7 @@
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 678922,
           "nickname": "丫丫",
-          "points": 13312,
+          "points": 14336,
           "rank": 1
         },
         {
@@ -8634,11 +8636,11 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustCM06.png",
-          "emblem": "/images/nation/color_icon/minicoa01CM.png",
-          "id": 811502,
-          "nickname": "可可",
-          "points": 9216,
+          "avatar": "/images/actor/half/bustHK01A.png",
+          "emblem": "/images/nation/color_icon/minicoa03MG.png",
+          "id": 745838,
+          "nickname": "ux02",
+          "points": 10240,
           "rank": 3
         }
       ],
@@ -8651,7 +8653,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -8659,9 +8661,9 @@
         }
       ],
       "uw_dominance": {
-        "1": 40,
-        "3": 0,
-        "8": 60
+        "1": 39,
+        "3": 1,
+        "8": 61
       },
       "workstation_count": 2
     },
@@ -8738,7 +8740,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 757126,
           "nickname": "醉蝦 ",
-          "points": 14336,
+          "points": 16384,
           "rank": 1
         },
         {
@@ -8746,15 +8748,15 @@
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 675930,
           "nickname": "ux01",
-          "points": 11264,
+          "points": 12288,
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustFRMA01B.png",
+          "avatar": "/images/actor/half/bustMG04.png",
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
-          "id": 751749,
-          "nickname": "路人",
-          "points": 9216,
+          "id": 847628,
+          "nickname": "コ・テンショウ",
+          "points": 11264,
           "rank": 3
         }
       ],
@@ -8767,7 +8769,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -8790,7 +8792,7 @@
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 851591,
           "nickname": "中南美之盾 ",
-          "points": 11264,
+          "points": 12288,
           "rank": 1
         },
         {
@@ -8798,7 +8800,7 @@
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 840189,
           "nickname": "零木",
-          "points": 10240,
+          "points": 11264,
           "rank": 2
         },
         {
@@ -8819,7 +8821,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -8827,9 +8829,9 @@
         }
       ],
       "uw_dominance": {
-        "5": 7,
+        "5": 10,
         "6": 0,
-        "7": 52,
+        "7": 50,
         "8": 40
       },
       "workstation_count": 2
@@ -8842,7 +8844,7 @@
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 832843,
           "nickname": "貝西摩斯",
-          "points": 21504,
+          "points": 23552,
           "rank": 1
         },
         {
@@ -8879,9 +8881,9 @@
         }
       ],
       "uw_dominance": {
-        "1": 22,
-        "5": 4,
-        "7": 74
+        "1": 23,
+        "5": 5,
+        "7": 72
       },
       "workstation_count": 2
     },
@@ -8889,12 +8891,20 @@
       "can_collect_all": true,
       "kings": [
         {
+          "avatar": "/images/actor/half/bustCM07.png",
+          "emblem": "/images/nation/color_icon/minicoa01CM.png",
+          "id": 843810,
+          "nickname": "夏烏戈·法格恩",
+          "points": 3072,
+          "rank": 1
+        },
+        {
           "avatar": "/images/actor/half/bustHK05.png",
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 746619,
           "nickname": "夏夏子-滿州-喵喵汗",
           "points": 2048,
-          "rank": 1
+          "rank": 2
         },
         {
           "avatar": "/images/actor/half/bustCMXZX.png",
@@ -8902,14 +8912,6 @@
           "id": 660479,
           "nickname": "Regulus",
           "points": 2048,
-          "rank": 2
-        },
-        {
-          "avatar": "/images/actor/half/bustMC01A.png",
-          "emblem": "/images/nation/color_icon/minicoa07MC.png",
-          "id": 745570,
-          "nickname": "大海蘭珠",
-          "points": 1536,
           "rank": 3
         }
       ],
@@ -8944,9 +8946,9 @@
         }
       ],
       "uw_dominance": {
-        "1": 35,
-        "5": 14,
-        "7": 51
+        "1": 52,
+        "5": 10,
+        "7": 38
       },
       "workstation_count": 2
     },
@@ -8987,7 +8989,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -9001,7 +9003,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -9010,9 +9012,9 @@
       ],
       "uw_dominance": {
         "1": 0,
-        "5": 48,
-        "7": 42,
-        "8": 10
+        "5": 45,
+        "7": 46,
+        "8": 9
       },
       "workstation_count": 2
     },
@@ -9024,7 +9026,7 @@
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 664917,
           "nickname": "明嵐",
-          "points": 25600,
+          "points": 26624,
           "rank": 1
         },
         {
@@ -9053,7 +9055,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -9063,7 +9065,7 @@
       "uw_dominance": {
         "5": 15,
         "6": 2,
-        "7": 80,
+        "7": 81,
         "8": 2
       },
       "workstation_count": 2
@@ -9076,7 +9078,7 @@
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 664917,
           "nickname": "明嵐",
-          "points": 24576,
+          "points": 25600,
           "rank": 1
         },
         {
@@ -9113,8 +9115,8 @@
         }
       ],
       "uw_dominance": {
-        "5": 19,
-        "7": 78,
+        "5": 18,
+        "7": 79,
         "8": 3
       },
       "workstation_count": 2
@@ -9123,18 +9125,18 @@
       "can_collect_all": true,
       "kings": [
         {
-          "avatar": "/images/actor/half/bustFROR06.png",
-          "emblem": "/images/nation/color_icon/minicoa07MC.png",
-          "id": 726927,
-          "nickname": "夏夏ㄉ淚腺",
-          "points": 19456,
-          "rank": 1
-        },
-        {
           "avatar": "/images/actor/half/bustRB02A.png",
           "emblem": "/images/seal/Rcoaw01.png",
           "id": 791791,
           "nickname": "繆富艾謝•史迪奇",
+          "points": 21504,
+          "rank": 1
+        },
+        {
+          "avatar": "/images/actor/half/bustFROR06.png",
+          "emblem": "/images/nation/color_icon/minicoa07MC.png",
+          "id": 726927,
+          "nickname": "夏夏ㄉ淚腺",
           "points": 19456,
           "rank": 2
         },
@@ -9193,9 +9195,9 @@
       ],
       "uw_dominance": {
         "1": 1,
-        "10": 43,
+        "10": 45,
         "3": 0,
-        "7": 56
+        "7": 54
       },
       "workstation_count": 2
     },
@@ -9207,7 +9209,7 @@
           "emblem": "/images/seal/Rcoaw01.png",
           "id": 791791,
           "nickname": "繆富艾謝•史迪奇",
-          "points": 11264,
+          "points": 13312,
           "rank": 1
         },
         {
@@ -9273,9 +9275,9 @@
       ],
       "uw_dominance": {
         "1": 0,
-        "10": 77,
+        "10": 79,
         "3": 0,
-        "7": 22
+        "7": 20
       },
       "workstation_count": 2
     },
@@ -9287,7 +9289,7 @@
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 813539,
           "nickname": "六木",
-          "points": 34816,
+          "points": 36864,
           "rank": 1
         },
         {
@@ -9303,7 +9305,7 @@
           "emblem": "/images/seal/Rcoaw67.png",
           "id": 738949,
           "nickname": "Leee",
-          "points": 21504,
+          "points": 22528,
           "rank": 3
         }
       ],
@@ -9337,7 +9339,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -9351,7 +9353,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -9365,7 +9367,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -9379,7 +9381,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -9393,7 +9395,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -9407,7 +9409,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -9420,7 +9422,7 @@
         "2": 2,
         "3": 9,
         "7": 11,
-        "8": 26
+        "8": 28
       },
       "workstation_count": 2
     },
@@ -9512,12 +9514,12 @@
       ],
       "uw_dominance": {
         "1": 0,
-        "10": 69,
+        "10": 68,
         "2": 1,
         "3": 0,
         "6": 3,
         "7": 21,
-        "8": 6
+        "8": 7
       },
       "workstation_count": 2
     },
@@ -9598,7 +9600,7 @@
         "10": 85,
         "2": 0,
         "3": 0,
-        "5": 0,
+        "5": 1,
         "6": 0,
         "7": 12,
         "8": 2
@@ -9621,7 +9623,7 @@
           "emblem": "/images/seal/Rcoaw52.png",
           "id": 668742,
           "nickname": "蜃川浣紗潭",
-          "points": 7168,
+          "points": 8192,
           "rank": 2
         },
         {
@@ -9679,8 +9681,8 @@
       ],
       "uw_dominance": {
         "1": 1,
-        "10": 31,
-        "2": 68,
+        "10": 34,
+        "2": 66,
         "3": 0,
         "7": 0
       },
@@ -9776,8 +9778,8 @@
         "1": 0,
         "10": 19,
         "2": 0,
-        "6": 57,
-        "7": 23
+        "6": 58,
+        "7": 22
       },
       "workstation_count": 2
     },
@@ -9789,7 +9791,7 @@
           "emblem": "/images/nation/color_icon/minicoa05KZ.png",
           "id": 799111,
           "nickname": "拉拉",
-          "points": 19456,
+          "points": 20480,
           "rank": 1
         },
         {
@@ -9885,7 +9887,7 @@
         "1": 16,
         "10": 23,
         "2": 12,
-        "6": 37,
+        "6": 38,
         "7": 11
       },
       "workstation_count": 2
@@ -9894,19 +9896,19 @@
       "can_collect_all": true,
       "kings": [
         {
+          "avatar": "/images/actor/half/bustFRSE05.png",
+          "emblem": "/images/nation/color_icon/minicoa01CM.png",
+          "id": 832324,
+          "nickname": "夢想髓液",
+          "points": 31744,
+          "rank": 1
+        },
+        {
           "avatar": "/images/actor/half/bustRBTL.png",
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 657670,
           "nickname": "にゃ～ん",
           "points": 30720,
-          "rank": 1
-        },
-        {
-          "avatar": "/images/actor/half/bustFRSE05.png",
-          "emblem": "/images/nation/color_icon/minicoa01CM.png",
-          "id": 832324,
-          "nickname": "夢想髓液",
-          "points": 28672,
           "rank": 2
         },
         {
@@ -9977,9 +9979,9 @@
         }
       ],
       "uw_dominance": {
-        "1": 58,
+        "1": 59,
         "3": 1,
-        "7": 41
+        "7": 40
       },
       "workstation_count": 2
     },
@@ -10145,11 +10147,11 @@
       "can_collect_all": true,
       "kings": [
         {
-          "avatar": "/images/actor/half/bustFRTK03.png",
+          "avatar": "/images/actor/half/bustKZ03.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 846323,
           "nickname": "博克魯格",
-          "points": 4096,
+          "points": 5120,
           "rank": 1
         },
         {
@@ -10186,9 +10188,9 @@
         }
       ],
       "uw_dominance": {
-        "1": 74,
+        "1": 78,
         "3": 0,
-        "7": 25
+        "7": 21
       },
       "workstation_count": 2
     },
@@ -10272,7 +10274,7 @@
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 664917,
           "nickname": "明嵐",
-          "points": 9216,
+          "points": 13312,
           "rank": 2
         },
         {
@@ -10418,7 +10420,7 @@
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 664917,
           "nickname": "明嵐",
-          "points": 17408,
+          "points": 19456,
           "rank": 1
         },
         {
@@ -10511,10 +10513,10 @@
         }
       ],
       "uw_dominance": {
-        "1": 28,
+        "1": 27,
         "4": 5,
         "5": 1,
-        "7": 66
+        "7": 67
       },
       "workstation_count": 2
     },
@@ -10761,7 +10763,7 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 813648,
           "nickname": "味泉米糕",
-          "points": 11264,
+          "points": 12288,
           "rank": 1
         },
         {
@@ -11224,10 +11226,10 @@
       "can_collect_all": true,
       "kings": [
         {
-          "avatar": "/images/actor/half/bustFROR06.png",
+          "avatar": "/images/actor/half/bustKZ03.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 745423,
-          "nickname": "京極夏彥",
+          "nickname": "修塔爾克",
           "points": 32768,
           "rank": 1
         },
@@ -11316,7 +11318,7 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 752067,
           "nickname": "龜龜",
-          "points": 6144,
+          "points": 9216,
           "rank": 2
         },
         {
@@ -11373,9 +11375,9 @@
         }
       ],
       "uw_dominance": {
-        "1": 54,
+        "1": 57,
         "4": 0,
-        "7": 46
+        "7": 43
       },
       "workstation_count": 2
     },
@@ -11558,7 +11560,7 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 843660,
           "nickname": "ハン・リンシン",
-          "points": 26624,
+          "points": 28672,
           "rank": 1
         },
         {
@@ -11807,8 +11809,8 @@
       ],
       "uw_dominance": {
         "4": 0,
-        "5": 83,
-        "8": 17
+        "5": 84,
+        "8": 16
       },
       "workstation_count": 2
     },
@@ -12194,7 +12196,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -12232,7 +12234,7 @@
           "emblem": "/images/nation/color_icon/minicoa06UG.png",
           "id": 750586,
           "nickname": "克萊圖斯",
-          "points": 3584,
+          "points": 4096,
           "rank": 3
         }
       ],
@@ -12245,7 +12247,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -12259,7 +12261,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12273,7 +12275,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12287,7 +12289,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12539,7 +12541,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12553,7 +12555,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12567,7 +12569,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12590,7 +12592,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 832543,
           "nickname": "☀️Rabbit",
-          "points": 14336,
+          "points": 14338,
           "rank": 1
         },
         {
@@ -12619,7 +12621,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -12633,7 +12635,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12647,7 +12649,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12661,7 +12663,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12675,7 +12677,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12689,7 +12691,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12742,7 +12744,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12756,7 +12758,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12808,7 +12810,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12822,7 +12824,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12836,7 +12838,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12850,7 +12852,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12873,7 +12875,7 @@
           "emblem": "/images/seal/Rcoaw02.png",
           "id": 841065,
           "nickname": "伊丹 耀司",
-          "points": 25600,
+          "points": 26624,
           "rank": 1
         },
         {
@@ -12881,7 +12883,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 860643,
           "nickname": "S106",
-          "points": 4096,
+          "points": 5120,
           "rank": 2
         },
         {
@@ -12923,7 +12925,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12937,7 +12939,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12951,7 +12953,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -12959,9 +12961,9 @@
         }
       ],
       "uw_dominance": {
-        "10": 72,
+        "10": 71,
         "2": 0,
-        "3": 25,
+        "3": 26,
         "8": 3
       },
       "workstation_count": 2
@@ -12974,7 +12976,7 @@
           "emblem": "/images/seal/Rcoaw52.png",
           "id": 787956,
           "nickname": "Pegasus170",
-          "points": 63488,
+          "points": 65536,
           "rank": 1
         },
         {
@@ -13003,7 +13005,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -13017,7 +13019,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -13031,7 +13033,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -13045,7 +13047,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -13054,9 +13056,9 @@
       ],
       "uw_dominance": {
         "1": 1,
-        "10": 48,
+        "10": 49,
         "2": 2,
-        "3": 48,
+        "3": 47,
         "8": 1
       },
       "workstation_count": 2
@@ -13098,7 +13100,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -13112,7 +13114,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -13126,7 +13128,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -13140,7 +13142,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -13154,7 +13156,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -13168,7 +13170,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -13177,9 +13179,9 @@
       ],
       "uw_dominance": {
         "1": 0,
-        "2": 11,
-        "3": 51,
-        "8": 38
+        "2": 10,
+        "3": 53,
+        "8": 37
       },
       "workstation_count": 2
     },
@@ -13220,7 +13222,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -13234,7 +13236,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -13284,7 +13286,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -13298,7 +13300,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -13312,7 +13314,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -13326,7 +13328,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -13340,7 +13342,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -13354,7 +13356,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -13364,7 +13366,7 @@
       "uw_dominance": {
         "1": 0,
         "10": 0,
-        "3": 68,
+        "3": 69,
         "8": 31
       },
       "workstation_count": 2
@@ -13498,7 +13500,7 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 843660,
           "nickname": "ハン・リンシン",
-          "points": 30720,
+          "points": 37888,
           "rank": 1
         },
         {
@@ -13591,8 +13593,8 @@
         }
       ],
       "uw_dominance": {
-        "1": 98,
-        "7": 2
+        "1": 99,
+        "7": 1
       },
       "workstation_count": 2
     },
@@ -14048,10 +14050,10 @@
         }
       ],
       "uw_dominance": {
-        "1": 73,
-        "2": 6,
+        "1": 69,
+        "2": 12,
         "7": 8,
-        "8": 12
+        "8": 11
       },
       "workstation_count": 2
     },
@@ -14059,19 +14061,19 @@
       "can_collect_all": true,
       "kings": [
         {
+          "avatar": "/images/actor/half/bustCMXZX.png",
+          "emblem": "/images/nation/color_icon/minicoa01CM.png",
+          "id": 743190,
+          "nickname": "樹林龜",
+          "points": 15360,
+          "rank": 1
+        },
+        {
           "avatar": "/images/actor/half/bustTW05.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 711082,
           "nickname": "玩",
           "points": 15360,
-          "rank": 1
-        },
-        {
-          "avatar": "/images/actor/half/bustCMXZX.png",
-          "emblem": "/images/nation/color_icon/minicoa01CM.png",
-          "id": 743190,
-          "nickname": "樹林龜",
-          "points": 9216,
           "rank": 2
         },
         {
@@ -14156,8 +14158,8 @@
         }
       ],
       "uw_dominance": {
-        "1": 91,
-        "2": 8,
+        "1": 92,
+        "2": 7,
         "8": 0
       },
       "workstation_count": 2
@@ -14166,12 +14168,20 @@
       "can_collect_all": true,
       "kings": [
         {
+          "avatar": "/images/actor/half/bustTW01C.png",
+          "emblem": "/images/nation/color_icon/minicoa01CM.png",
+          "id": 741723,
+          "nickname": "鄒雅琪",
+          "points": 6144,
+          "rank": 1
+        },
+        {
           "avatar": "/images/actor/half/bustCMXJP.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 825178,
           "nickname": "英仙座",
           "points": 4096,
-          "rank": 1
+          "rank": 2
         },
         {
           "avatar": "/images/actor/half/bustCM04.png",
@@ -14179,14 +14189,6 @@
           "id": 826479,
           "nickname": "吱吱吱",
           "points": 4096,
-          "rank": 2
-        },
-        {
-          "avatar": "/images/actor/half/bustFROR07.png",
-          "emblem": "/images/nation/color_icon/minicoa08TW.png",
-          "id": 661724,
-          "nickname": "吞佛童子",
-          "points": 3072,
           "rank": 3
         }
       ],
@@ -14249,8 +14251,8 @@
         }
       ],
       "uw_dominance": {
-        "1": 77,
-        "2": 22,
+        "1": 81,
+        "2": 18,
         "3": 0,
         "7": 0,
         "8": 0
@@ -14277,11 +14279,11 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustFRNM01.png",
+          "avatar": "/images/actor/half/bustMG01.png",
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
-          "id": 654848,
-          "nickname": "玲雪",
-          "points": 512,
+          "id": 848755,
+          "nickname": "_",
+          "points": 768,
           "rank": 3
         }
       ],
@@ -14294,7 +14296,7 @@
           "prop_name": "線報",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -14308,7 +14310,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -14316,8 +14318,8 @@
         }
       ],
       "uw_dominance": {
-        "1": 50,
-        "8": 50
+        "1": 49,
+        "8": 51
       },
       "workstation_count": 2
     },
@@ -14329,7 +14331,7 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 742853,
           "nickname": "班傑明",
-          "points": 27648,
+          "points": 30720,
           "rank": 1
         },
         {
@@ -14407,7 +14409,7 @@
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 654848,
           "nickname": "玲雪",
-          "points": 18432,
+          "points": 20480,
           "rank": 1
         },
         {
@@ -14436,7 +14438,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -14450,7 +14452,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -14458,8 +14460,8 @@
         }
       ],
       "uw_dominance": {
-        "1": 44,
-        "8": 56
+        "1": 43,
+        "8": 57
       },
       "workstation_count": 2
     },
@@ -14471,7 +14473,7 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 816441,
           "nickname": "紅木",
-          "points": 16384,
+          "points": 19456,
           "rank": 1
         },
         {
@@ -14479,7 +14481,7 @@
           "emblem": "/images/nation/color_icon/minicoa03MG.png",
           "id": 813313,
           "nickname": "哈可",
-          "points": 11264,
+          "points": 12288,
           "rank": 2
         },
         {
@@ -14536,10 +14538,10 @@
         }
       ],
       "uw_dominance": {
-        "1": 52,
+        "1": 54,
         "10": 0,
         "6": 3,
-        "8": 45
+        "8": 43
       },
       "workstation_count": 2
     },
@@ -14713,7 +14715,7 @@
           "prop_name": "信用",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -14727,7 +14729,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": true,
+          "same_nation": false,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -14829,7 +14831,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -15054,7 +15056,7 @@
       "uw_dominance": {
         "1": 32,
         "2": 9,
-        "3": 30,
+        "3": 29,
         "6": 18,
         "7": 3,
         "8": 9
@@ -15069,7 +15071,7 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 738633,
           "nickname": "小波",
-          "points": 29696,
+          "points": 31744,
           "rank": 1
         },
         {
@@ -15176,8 +15178,8 @@
         }
       ],
       "uw_dominance": {
-        "1": 42,
-        "10": 48,
+        "1": 43,
+        "10": 47,
         "2": 6,
         "4": 1,
         "5": 2,
@@ -15193,7 +15195,7 @@
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 821723,
           "nickname": "茉利亞•史迪奇",
-          "points": 20480,
+          "points": 22528,
           "rank": 1
         },
         {
@@ -15272,10 +15274,10 @@
         }
       ],
       "uw_dominance": {
-        "1": 20,
-        "2": 22,
+        "1": 19,
+        "2": 21,
         "4": 2,
-        "7": 56
+        "7": 58
       },
       "workstation_count": 2
     },
@@ -15295,7 +15297,7 @@
           "emblem": "/images/seal/Rcoaw52.png",
           "id": 848291,
           "nickname": "母嘼",
-          "points": 5120,
+          "points": 6144,
           "rank": 2
         },
         {
@@ -15325,9 +15327,9 @@
       ],
       "uw_dominance": {
         "1": 0,
-        "10": 25,
+        "10": 29,
         "4": 0,
-        "7": 75
+        "7": 71
       },
       "workstation_count": 2
     },
@@ -15335,10 +15337,10 @@
       "can_collect_all": true,
       "kings": [
         {
-          "avatar": "/images/actor/half/bustRBTL.png",
+          "avatar": "/images/actor/half/bustUG02.png",
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 719512,
-          "nickname": "天空墓誌銘",
+          "nickname": "欣梅爾",
           "points": 17408,
           "rank": 1
         },
@@ -15417,7 +15419,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 807718,
           "nickname": "屠蝦",
-          "points": 22528,
+          "points": 24576,
           "rank": 1
         },
         {
@@ -15425,7 +15427,7 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 832922,
           "nickname": "趙团长",
-          "points": 17408,
+          "points": 19456,
           "rank": 2
         },
         {
@@ -15572,7 +15574,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -15649,7 +15651,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 835453,
           "nickname": "萬一安不了",
-          "points": 4096,
+          "points": 5120,
           "rank": 1
         },
         {
@@ -15678,7 +15680,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -15686,10 +15688,10 @@
         }
       ],
       "uw_dominance": {
-        "2": 70,
+        "2": 74,
         "4": 0,
-        "6": 9,
-        "7": 17,
+        "6": 7,
+        "7": 15,
         "8": 4
       },
       "workstation_count": 2
@@ -15710,7 +15712,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 808052,
           "nickname": "BETTA_326188",
-          "points": 15360,
+          "points": 16384,
           "rank": 2
         },
         {
@@ -15797,9 +15799,9 @@
       "uw_dominance": {
         "1": 12,
         "2": 2,
-        "4": 45,
+        "4": 46,
         "5": 6,
-        "6": 33,
+        "6": 32,
         "7": 2
       },
       "workstation_count": 2
@@ -16169,7 +16171,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -16221,7 +16223,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -16339,7 +16341,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -16431,7 +16433,7 @@
           "rank": 1
         },
         {
-          "avatar": "/images/actor/half/bustFRTK03.png",
+          "avatar": "/images/actor/half/bustKZ03.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 846323,
           "nickname": "博克魯格",
@@ -16439,11 +16441,11 @@
           "rank": 2
         },
         {
-          "avatar": "/images/actor/half/bustCM04.png",
-          "emblem": "/images/nation/color_icon/minicoa01CM.png",
-          "id": 851615,
-          "nickname": "張學良",
-          "points": 32,
+          "avatar": "/images/actor/half/bustKZ03.png",
+          "emblem": "/images/nation/color_icon/minicoa06UG.png",
+          "id": 647670,
+          "nickname": "圖爾遜",
+          "points": 64,
           "rank": 3
         }
       ],
@@ -16456,7 +16458,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -16507,7 +16509,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -16521,7 +16523,7 @@
           "prop_name": "汽油",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -16535,7 +16537,7 @@
           "prop_name": "話術",
           "reference_type": "Workstation",
           "religious": false,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "工作站",
           "state": 1,
           "workstation": null,
@@ -16587,7 +16589,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -16610,7 +16612,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 720264,
           "nickname": "花開魔女 弗蘭梅",
-          "points": 19456,
+          "points": 20480,
           "rank": 1
         },
         {
@@ -16647,8 +16649,8 @@
         }
       ],
       "uw_dominance": {
-        "1": 42,
-        "4": 55,
+        "1": 41,
+        "4": 56,
         "5": 1,
         "7": 3
       },
@@ -16691,7 +16693,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -16741,7 +16743,7 @@
           "prop_name": "傳單",
           "reference_type": "Workstation",
           "religious": true,
-          "same_nation": false,
+          "same_nation": true,
           "side_label": "金剛乘佛教",
           "state": 1,
           "workstation": null,
@@ -16765,7 +16767,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 807718,
           "nickname": "屠蝦",
-          "points": 15360,
+          "points": 16384,
           "rank": 1
         },
         {
@@ -16773,7 +16775,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 754205,
           "nickname": "夏夏ㄉ睫狀肌",
-          "points": 10240,
+          "points": 11264,
           "rank": 2
         },
         {
@@ -16816,8 +16818,16 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 830407,
           "nickname": "東亞政治女強人",
-          "points": 1024,
+          "points": 2048,
           "rank": 1
+        },
+        {
+          "avatar": "/images/actor/half/bustTB02.png",
+          "emblem": "/images/nation/color_icon/minicoa04TB.png",
+          "id": 908844,
+          "nickname": "青藏巨犀",
+          "points": 8,
+          "rank": 2
         }
       ],
       "sites": [
@@ -16924,23 +16934,23 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 840368,
           "nickname": "玥上尉连长",
-          "points": 9216,
+          "points": 10240,
           "rank": 1
-        },
-        {
-          "avatar": "/images/actor/half/bustTB04B.png",
-          "emblem": "/images/seal/Rcoaw25.png",
-          "id": 702970,
-          "nickname": "伊謝爾倫•史迪奇",
-          "points": 2048,
-          "rank": 2
         },
         {
           "avatar": "/images/actor/half/bustTW01C.png",
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 656800,
           "nickname": "睦月六兔",
-          "points": 2048,
+          "points": 4096,
+          "rank": 2
+        },
+        {
+          "avatar": "/images/actor/half/bustTB04B.png",
+          "emblem": "/images/seal/Rcoaw25.png",
+          "id": 702970,
+          "nickname": "伊謝爾倫•史迪奇",
+          "points": 3072,
           "rank": 3
         }
       ],
@@ -16961,10 +16971,10 @@
         }
       ],
       "uw_dominance": {
-        "1": 60,
-        "10": 13,
-        "4": 20,
-        "8": 7
+        "1": 53,
+        "10": 16,
+        "4": 26,
+        "8": 5
       },
       "workstation_count": 2
     },
@@ -17180,11 +17190,11 @@
       "can_collect_all": true,
       "kings": [
         {
-          "avatar": "/images/actor/half/bustFRTK03.png",
+          "avatar": "/images/actor/half/bustKZ03.png",
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 846323,
           "nickname": "博克魯格",
-          "points": 9216,
+          "points": 10240,
           "rank": 1
         },
         {
@@ -17242,11 +17252,11 @@
         }
       ],
       "uw_dominance": {
-        "1": 51,
+        "1": 53,
         "10": 5,
         "2": 0,
-        "3": 25,
-        "4": 15,
+        "3": 24,
+        "4": 14,
         "5": 1,
         "6": 0,
         "7": 3,
@@ -17322,7 +17332,6 @@
       "uw_dominance": {
         "1": 76,
         "10": 24,
-        "2": 0,
         "3": 0,
         "4": 0,
         "5": 0,
@@ -17444,7 +17453,7 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 801693,
           "nickname": "耶夢加德",
-          "points": 1024,
+          "points": 2048,
           "rank": 2
         },
         {
@@ -17473,8 +17482,8 @@
         }
       ],
       "uw_dominance": {
-        "1": 17,
-        "10": 83,
+        "1": 29,
+        "10": 71,
         "2": 0,
         "8": 0
       },
@@ -17560,12 +17569,12 @@
         }
       ],
       "uw_dominance": {
-        "1": 12,
-        "10": 70,
+        "1": 14,
+        "10": 69,
         "2": 4,
         "3": 3,
         "4": 9,
-        "5": 2,
+        "5": 1,
         "7": 0,
         "8": 0
       },
@@ -17587,7 +17596,7 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 707064,
           "nickname": "大魔法使賽莉耶",
-          "points": 54272,
+          "points": 55296,
           "rank": 2
         },
         {
@@ -17709,7 +17718,7 @@
       "uw_dominance": {
         "1": 7,
         "10": 44,
-        "2": 8,
+        "2": 9,
         "3": 1,
         "4": 31,
         "5": 4,
@@ -18420,19 +18429,19 @@
       "can_collect_all": true,
       "kings": [
         {
+          "avatar": "/images/actor/half/bustTW03B.png",
+          "emblem": "/images/nation/color_icon/minicoa08TW.png",
+          "id": 743186,
+          "nickname": "特里古拉夫•史迪奇",
+          "points": 21504,
+          "rank": 1
+        },
+        {
           "avatar": "/images/actor/half/bustRB02B.png",
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 815111,
           "nickname": "夏夏ㄉ肝臟",
           "points": 19456,
-          "rank": 1
-        },
-        {
-          "avatar": "/images/actor/half/bustTW03B.png",
-          "emblem": "/images/nation/color_icon/minicoa08TW.png",
-          "id": 743186,
-          "nickname": "特里古拉夫•史迪奇",
-          "points": 18432,
           "rank": 2
         },
         {
@@ -18767,7 +18776,7 @@
           "emblem": "/images/nation/color_icon/minicoa01CM.png",
           "id": 821269,
           "nickname": "夏夏ㄉ玻璃體",
-          "points": 11264,
+          "points": 12288,
           "rank": 1
         },
         {
@@ -18860,7 +18869,7 @@
         }
       ],
       "uw_dominance": {
-        "1": 79,
+        "1": 80,
         "10": 10,
         "2": 1,
         "4": 7,
@@ -18886,7 +18895,7 @@
           "emblem": "/images/nation/color_icon/minicoa07MC.png",
           "id": 739218,
           "nickname": "流浪米克斯",
-          "points": 6144,
+          "points": 7168,
           "rank": 2
         },
         {
@@ -18986,13 +18995,13 @@
       ],
       "uw_dominance": {
         "1": 2,
-        "10": 55,
+        "10": 54,
         "2": 8,
         "3": 1,
         "5": 0,
         "6": 0,
-        "7": 17,
-        "8": 17
+        "7": 19,
+        "8": 16
       },
       "workstation_count": 2
     },
@@ -19004,7 +19013,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 799132,
           "nickname": "小麥",
-          "points": 20480,
+          "points": 22528,
           "rank": 1
         },
         {
@@ -19111,9 +19120,9 @@
         }
       ],
       "uw_dominance": {
-        "1": 34,
+        "1": 32,
         "10": 0,
-        "2": 63,
+        "2": 64,
         "3": 1,
         "6": 0,
         "7": 2
@@ -19128,7 +19137,7 @@
           "emblem": "/images/seal/Rcoaw52.png",
           "id": 704191,
           "nickname": "寍海綠壳",
-          "points": 10240,
+          "points": 11264,
           "rank": 1
         },
         {
@@ -19243,8 +19252,8 @@
       ],
       "uw_dominance": {
         "1": 5,
-        "10": 37,
-        "2": 37,
+        "10": 39,
+        "2": 36,
         "3": 5,
         "4": 1,
         "5": 8,
@@ -19370,7 +19379,7 @@
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 798215,
           "nickname": "喜左衛門",
-          "points": 17408,
+          "points": 18432,
           "rank": 1
         },
         {
@@ -19449,9 +19458,9 @@
         }
       ],
       "uw_dominance": {
-        "1": 21,
+        "1": 20,
         "10": 7,
-        "2": 57,
+        "2": 58,
         "3": 0,
         "4": 0,
         "7": 15
@@ -19462,19 +19471,19 @@
       "can_collect_all": true,
       "kings": [
         {
+          "avatar": "/images/actor/half/bustFRMA.png",
+          "emblem": "/images/nation/color_icon/minicoa08TW.png",
+          "id": 826746,
+          "nickname": "一木",
+          "points": 9216,
+          "rank": 1
+        },
+        {
           "avatar": "/images/actor/half/bustRB02B.png",
           "emblem": "/images/nation/color_icon/minicoa08TW.png",
           "id": 727659,
           "nickname": "月懷昭",
           "points": 8192,
-          "rank": 1
-        },
-        {
-          "avatar": "/images/actor/half/bustFRMA.png",
-          "emblem": "/images/nation/color_icon/minicoa08TW.png",
-          "id": 826746,
-          "nickname": "一木",
-          "points": 7168,
           "rank": 2
         },
         {
@@ -19771,12 +19780,12 @@
       "uw_dominance": {
         "1": 3,
         "10": 15,
-        "2": 12,
+        "2": 13,
         "3": 35,
-        "4": 10,
+        "4": 9,
         "5": 0,
-        "6": 15,
-        "7": 8,
+        "6": 14,
+        "7": 7,
         "8": 2
       },
       "workstation_count": 2
@@ -19789,7 +19798,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 807718,
           "nickname": "屠蝦",
-          "points": 11264,
+          "points": 12288,
           "rank": 1
         },
         {
@@ -19797,7 +19806,7 @@
           "emblem": "/images/nation/color_icon/minicoa02HK.png",
           "id": 849256,
           "nickname": "光臨香港",
-          "points": 7168,
+          "points": 8192,
           "rank": 2
         },
         {
@@ -20208,8 +20217,16 @@
           "emblem": "/images/nation/color_icon/minicoa04TB.png",
           "id": 750510,
           "nickname": "米菈",
-          "points": 3072,
+          "points": 6144,
           "rank": 1
+        },
+        {
+          "avatar": "/images/actor/half/bustUG05.png",
+          "emblem": "/images/nation/color_icon/minicoa06UG.png",
+          "id": 849757,
+          "nickname": "阿賴耶識",
+          "points": 2560,
+          "rank": 2
         },
         {
           "avatar": "/images/actor/half/bustTW03B.png",
@@ -20217,14 +20234,6 @@
           "id": 675389,
           "nickname": "默言",
           "points": 1536,
-          "rank": 2
-        },
-        {
-          "avatar": "/images/actor/half/bustUG05.png",
-          "emblem": "/images/nation/color_icon/minicoa06UG.png",
-          "id": 849757,
-          "nickname": "阿賴耶識",
-          "points": 768,
           "rank": 3
         }
       ],
@@ -20318,9 +20327,9 @@
         "1": 0,
         "10": 0,
         "2": 0,
-        "3": 30,
-        "4": 57,
-        "5": 12,
+        "3": 17,
+        "4": 59,
+        "5": 23,
         "7": 0,
         "8": 0
       },
