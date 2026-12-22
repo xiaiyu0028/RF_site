@@ -95,6 +95,14 @@ try {
     Write-Log ""
     Write-Log ("===== 結束，結束碼 {0} =====" -f $exitCode)
 
+    # 失敗時發 Discord 通知；通知腳本在 RF_TW_mod，找不到就略過
+    $notice = "C:\code\RF_TW_mod\scripts\send_notice.ps1"
+    if ($exitCode -ne 0 -and -not $DryRun -and (Test-Path $notice)) {
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $notice `
+            -Title "RF_site_update 失敗（結束碼 $exitCode）" -Message "log：$logFile" 2>&1 |
+            ForEach-Object { Write-Log "$_" }
+    }
+
     # 清掉過期 log
     Get-ChildItem -Path $logDir -Filter "update_*.log" -File |
         Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-$KeepLogDays) } |
