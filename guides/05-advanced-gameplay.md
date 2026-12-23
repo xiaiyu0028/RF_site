@@ -10,13 +10,13 @@
 2. 將 APK 重新命名成 .zip
 3. 解壓縮後找到 `assets` 資料夾，開啟裡面的 `index.html`
 
-![下載APK](images/guide_image_15.png)
+![下載APK](images/guide_image_15.webp)
 
-![改名zip](images/guide_image_16.png)
+![改名zip](images/guide_image_16.webp)
 
-![解壓縮](images/guide_image_17.png)
+![解壓縮](images/guide_image_17.webp)
 
-![index.html](images/guide_image_18.png)
+![index.html](images/guide_image_18.webp)
 
 ---
 
@@ -63,9 +63,9 @@
 3. **路線規劃**：根據地圖狀態決定用哪個陣營的車，觀察可用 NPC 協助快速收地的路線。
 4. **預測他人動線**：觀察其他聯盟動向調整路線。
 
-![時間控制](images/guide_image_19.png)
+![時間控制](images/guide_image_19.webp)
 
-![路線規劃](images/guide_image_20.png)
+![路線規劃](images/guide_image_20.webp)
 
 ### 路線規劃實例
 
@@ -84,7 +84,7 @@
 | A9/A9-1 | 洛杉磯、奧克蘭 / 東京…福岡 | 舊金山 | 奧克蘭/福岡 | A9先宣戰再A9-1 |
 | A10/A10-1 | 雪梨 / 釜山、首爾 | 奧克蘭/福岡 | 雪梨/首爾 | A10趁A9-1未結束前宣戰 |
 
-![路線規劃實例地圖](images/guide_image_21.png)
+![路線規劃實例地圖](images/guide_image_21.webp)
 
 *感謝 Keeper 台灣是台灣人的台灣提供地圖*
 

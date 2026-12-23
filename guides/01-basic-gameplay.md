@@ -2,7 +2,7 @@
 
 手把手從遊戲介面開始熟悉遊戲
 
-![遊戲主介面](images/guide_image_1.png)
+![遊戲主介面](images/guide_image_1.webp)
 
 ---
 
@@ -61,13 +61,13 @@
 
 **A位**：只能放在隊伍第一個位置的角色，特徵是圖卡角落有花紋，血量特別高，承擔前排扛傷。
 
-![幹部分類](images/guide_image_2.png)
+![幹部分類](images/guide_image_2.webp)
 
-![幹部職業](images/guide_image_3.png)
+![幹部職業](images/guide_image_3.webp)
 
-![A位標記](images/guide_image_4.png)
+![A位標記](images/guide_image_4.webp)
 
-![同色升級](images/guide_image_5.png)
+![同色升級](images/guide_image_5.webp)
 
 ### (2) 任務
 
@@ -87,7 +87,7 @@
 | 爆裂 | 柴灣 |
 | 重擊 | 馬尼拉 |
 
-![任務介面](images/guide_image_6.png)
+![任務介面](images/guide_image_6.webp)
 
 ### (3) 排名戰
 
@@ -160,7 +160,7 @@
 
 ## 7. 地圖
 
-![地圖介面](images/guide_image_7.png)
+![地圖介面](images/guide_image_7.webp)
 
 1. **任務進度**：快速定位到當前劇情進度。
 2. **派系主力**：快速定位到當前聯盟主力位置；若主力所在城被其他陣營攻下，主力會回到 HQ。
@@ -168,7 +168,7 @@
 4. **HQ**：各陣營首都，出發起點，也是官職指派與領取官職獎勵的位置。
 5. **城**：可看到主權及當前佔領聯盟；自己聯盟佔領的會有本地援助字樣。
 
-![城介面](images/guide_image_8.png)
+![城介面](images/guide_image_8.webp)
 
 ### ⚔️ 雙刀（宣戰）
 
@@ -182,7 +182,7 @@
 - 水路/土路/空路：耗 10 點體力、戰力 -50%
 - 最多距離 3 格，戰力不得扣至 0
 
-![路線消耗](images/guide_image_9.png)
+![路線消耗](images/guide_image_9.webp)
 
 ### 🚚 遷移主力
 
@@ -196,7 +196,7 @@
 
 不知道城市位置時可利用搜尋功能找到對應城市。
 
-![搜尋](images/guide_image_10.png)
+![搜尋](images/guide_image_10.webp)
 
 ---
 
@@ -251,14 +251,14 @@
 ### (1) 素材
 分為 3 種等級、4 種顏色（對應四職業）。升級**相同顏色**的角色時經驗雙倍。各素材的實際經驗值見 **⚡ 戰力與養成篇**。
 
-![素材](images/guide_image_11.png)
+![素材](images/guide_image_11.webp)
 
 ### (2) 符文
 角色的戰力主要來源。目前共 9 種屬性、5 個階級（原初 1.7x → 強化 2.1x → 高等 5.0x → 庚子式 8.0x → 保定式 10.0x），另有活動限定（2.5x、9.5x）與排名戰限定（7.0x）。
 
 **高等階目前只缺暗器**，其餘八種皆已開放。完整對照表見 **⚡ 戰力與養成篇**。
 
-![符文](images/guide_image_12.png)
+![符文](images/guide_image_12.webp)
 
 ### (3) 祕笈
 招募到重複角色會變成祕笈，可用於提升該角色等級上限。當該角色已抽到 5 次（上限提升到 300 等）後就可以換個卡池。
@@ -266,7 +266,7 @@
 ### (4) 特殊
 能量石（恢復能量）、徵才告示（抽角色）、投誠泡麵（轉換陣營）。
 
-![特殊道具](images/guide_image_13.png)
+![特殊道具](images/guide_image_13.webp)
 
 ---
 
@@ -290,4 +290,4 @@
 
 可看不同陣營當前領土總數及陣營相關資訊。切換到不同陣營時右下角有投誠選項，可利用投誠泡麵轉換陣營（紅軍陣營無法投誠）。
 
-![陣營資訊](images/guide_image_14.png)
+![陣營資訊](images/guide_image_14.webp)

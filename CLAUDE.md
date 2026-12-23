@@ -28,7 +28,10 @@ python cal_power/resolve_actors.py               # 解析 actors.jsonl → 角�
 .\scripts\update_game_data.ps1 -CitySites off
 .\scripts\update_game_data.ps1 -CitySites all
 
-# 重建角色圖片索引（掃描 passionfruit/images/actor/）
+# 新增圖片後：把 PNG / GIF 轉成 WebP（驗證後刪除原檔，需 ffmpeg；--keep 保留、--dry-run 只列出）
+python scripts/convert_images.py
+
+# 重建角色圖片索引（掃描 passionfruit/images/actor/，要在轉檔之後跑）
 python generate_image_index.py
 ```
 
@@ -48,7 +51,7 @@ Python 依賴見 `requirements-data-update.txt`；`scripts/update_game_data.ps1`
   
   改解析邏輯就是改 `resolve_actors.py`（`resolve_actors.ipynb` 是舊版，已不再維護）。同名角色以最新資料為準；因為 `run_all_get_actors.py` 會清空 `actors.jsonl`，腳本會以現有 `unique_actors.json` 為底再覆蓋，沒有帳號持有的角色會沿用舊資料而不會消失（`--drop-missing` 可關閉）。穿著 ★ 造型時天賦與被動會 ×1.2（以 `gif_image` 是否等於同名基本造型的圖判斷，見 `changelog.wears_outfit()`），所以同一角色優先取沒穿造型的那筆，變動比對也會忽略只因造型造成的天賦 / 被動差異。
 - **首頁「最近更新」**：`scripts/changelog.py` 比對新舊快照，寫入 `return_data_example/changelog.json`（`{entries: [{date, items}]}`，同日合併、保留 30 筆）。國策 / 新城鎮 / 新地點由 `update_game_data.py` 寫檔前自動比對（只看策略 id 與新增的城市、地點 id，忽略佔領者、積分等每週浮動欄位）；角色由 `resolve_actors.py` 寫檔前和現有 `unique_actors.json` 比對（`--no-changelog` 可略過）。另有 `python scripts/changelog.py actors` 可與 git HEAD 版本比對補記。
-- **圖片**：`passionfruit/` 存放遊戲素材，大部分子目錄被 gitignore；`cal_power/image_index.json` 是檔名索引。
+- **圖片**：`passionfruit/` 存放遊戲素材，大部分子目錄被 gitignore；`cal_power/image_index.json` 是檔名索引。GitHub Pages 上限 1 GB，所以進版控的圖一律是 `.webp`；JSON 仍保留遊戲原始的 `.png` / `.gif` 路徑（變動比對會用到），由 `js/app.js` 的 `getAssetPath()` 換成 `.webp`。從遊戲補圖時要先跑 `scripts/convert_images.py`，否則前端會找不到檔案。
 
 前端頁面各自 hardcode 相對路徑（例如 `../cal_power/parsed_actors_skill.json?t=${Date.now()}`，帶 timestamp 破 cache，失敗再 retry 不帶參數）。新增資料來源時沿用這個模式。
 

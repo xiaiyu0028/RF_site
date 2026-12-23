@@ -284,6 +284,11 @@ function escapeHtml(value) {
         .replace(/'/g, '&#39;');
 }
 
+// 遊戲 API 給的是 .png / .gif，網站存的是 scripts/convert_images.py 轉好的 .webp
+function toWebpPath(path) {
+    return path.replace(/\.(png|gif|jpe?g)$/i, '.webp');
+}
+
 // 圖片路徑轉換（將遊戲 API 路徑轉為本地路徑）
 // /images/... -> ../passionfruit/images/... (從 pages/ 目錄存取)
 // /audio/... -> ../passionfruit/audio/...
@@ -297,7 +302,7 @@ function getAssetPath(originalPath) {
     
     // 轉換 /images/, /audio/, /video/ 開頭的路徑
     if (originalPath.startsWith('/images/')) {
-        return '../passionfruit' + originalPath;
+        return '../passionfruit' + toWebpPath(originalPath);
     }
     if (originalPath.startsWith('/audio/')) {
         return '../passionfruit' + originalPath;
@@ -315,7 +320,7 @@ function getAssetPathFromRoot(originalPath) {
     if (!originalPath) return '';
     
     if (originalPath.startsWith('/images/')) {
-        return 'passionfruit' + originalPath;
+        return 'passionfruit' + toWebpPath(originalPath);
     }
     if (originalPath.startsWith('/audio/')) {
         return 'passionfruit' + originalPath;
