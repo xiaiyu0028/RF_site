@@ -177,6 +177,10 @@
                                 <input type="checkbox" id="teamRestrictWeapons" checked>
                                 每隊最多一名匕首／重擊／刀劍
                             </label>
+                            <label style="display: inline-flex; align-items: center; gap: 6px; margin: 0 0 16px 16px; cursor: pointer;">
+                                <input type="checkbox" id="teamUsePieces" checked>
+                                先用掉背包裡的祕笈突破（當下等級上限）
+                            </label>
                             <div id="teamOptResult">
                                 <div class="alert alert-info">登入並抓取角色後會自動計算</div>
                             </div>
@@ -393,6 +397,7 @@
                 renderGachaAdvice();
             });
             document.getElementById('teamRestrictWeapons').addEventListener('change', scheduleTeamOptimization);
+            document.getElementById('teamUsePieces').addEventListener('change', scheduleTeamOptimization);
             document.querySelectorAll('[data-filter-clear]').forEach(button => {
                 button.addEventListener('click', function() {
                     clearFilterGroup(this.getAttribute('data-filter-clear'));
@@ -408,6 +413,7 @@
             showLoggedInState('示範模式', true);
             
             // 載入範例資料
+            loadActorPieces(null);
             loadOwnedCharacters(sampleOwnedCharacters);
             loadInventory(sampleInventory);
             loadGachaHistory(sampleGachaHistory);
@@ -681,6 +687,28 @@
                 if (el) el.innerHTML = `<div class="alert alert-danger">玩家總覽查詢失敗：${escapeHtml(e.message)}</div>`;
             }
 
+            // 背包要先查：配隊會用到祕笈數量，而角色一載入就會開始計算
+            showLoadingState('正在查詢庫存資料...');
+            
+            try {
+                // 查詢背包 - 回傳格式: { pieces: { actor_pieces, wild_card_pieces }, props, special, weapons }
+                const backpackData = await sendApiRequest('backpack', {});
+                console.log('📦 背包原始資料:', backpackData);
+                console.log('📦 weapons key:', backpackData?.weapons);
+                console.log('📦 weapon key:', backpackData?.weapon);
+                if (backpackData) {
+                    loadActorPieces(backpackData);
+                    // 解析背包資料（包含符文）
+                    const parsedInventory = parseBackpackData(backpackData);
+                    console.log('📦 解析後庫存:', parsedInventory);
+                    console.log('📦 符文數量:', parsedInventory.filter(i => i.category === 'rune').length);
+                    inventoryItems = parsedInventory;
+                    loadInventory(parsedInventory);
+                }
+            } catch (e) {
+                console.error('庫存查詢失敗:', e);
+            }
+            
             showLoadingState('正在查詢角色資料...');
             
             try {
@@ -698,26 +726,6 @@
                 loadActorPools(await sendApiRequest('actor_pools', {}));
             } catch (e) {
                 console.error('卡池查詢失敗:', e);
-            }
-            
-            showLoadingState('正在查詢庫存資料...');
-            
-            try {
-                // 查詢背包 - 回傳格式: { pieces: { actor_pieces, wild_card_pieces }, props, special, weapons }
-                const backpackData = await sendApiRequest('backpack', {});
-                console.log('📦 背包原始資料:', backpackData);
-                console.log('📦 weapons key:', backpackData?.weapons);
-                console.log('📦 weapon key:', backpackData?.weapon);
-                if (backpackData) {
-                    // 解析背包資料（包含符文）
-                    const parsedInventory = parseBackpackData(backpackData);
-                    console.log('📦 解析後庫存:', parsedInventory);
-                    console.log('📦 符文數量:', parsedInventory.filter(i => i.category === 'rune').length);
-                    inventoryItems = parsedInventory;
-                    loadInventory(parsedInventory);
-                }
-            } catch (e) {
-                console.error('庫存查詢失敗:', e);
             }
             
             showLoadingState('正在查詢抽獎歷史...');
@@ -1258,12 +1266,14 @@
         const teamProgress = { current: 0, max: 0 };
 
         // 抽卡建議：每重複一張突破一階，共 4 次，所以本體 + 突破 = 5 張抽滿
-        const GACHA_LADDER = { SSR: { start: 80, step: 55 }, SR: { start: 60, step: 25 } };
+        const GACHA_LADDER = { SSR: { start: 80, step: 55 }, SR: { start: 60, step: 25 }, R: { start: 30, step: 15 } };
         const GACHA_FULL_COPIES = 5;
         const GACHA_PITY = 200;  // 200 抽必出一隻該卡池的看板角色
         let actorPools = [];
         let recruitCoupons = 0;
         let advicePulls = GACHA_PITY;  // 試算抽數，抓到卡池後預設為玩家手上的抽數
+        let actorPieces = new Map();  // 背包裡的祕笈：角色 → 本數，1 本突破 1 階
+        let hasWildCardPieces = false;
         const adviceResults = { current: null, max: null };
         const adviceProgress = { current: 0, max: 0 };
         let adviceMetric = 'multi';
@@ -1288,6 +1298,17 @@
             return parsedActorsPromise;
         }
 
+        function loadActorPieces(backpack) {
+            actorPieces = new Map((backpack?.pieces?.actor_pieces || [])
+                .map(piece => [piece.name, Number(piece.quantity) || 0]));
+            hasWildCardPieces = (backpack?.pieces?.wild_card_pieces || []).length > 0;
+        }
+
+        // 要不要把祕笈算進去，由配隊分頁的勾選框決定
+        function getUsablePieces(name) {
+            return document.getElementById('teamUsePieces').checked ? actorPieces.get(name) || 0 : 0;
+        }
+
         // 玩家角色 → worker 輸入；current 用角色當下的等級上限，max 用稀有度滿級
         function buildTeamRoster(parsed, mode) {
             const byName = new Map();
@@ -1305,8 +1326,13 @@
                     return;
                 }
                 const rarityCap = TEAM_RARITY_CAP[data.scarcity] || 160;
-                const level = mode === 'max' ? rarityCap : Math.min(cap, rarityCap);
-                roster.push(toTeamActor(name, data, level));
+                const nowCap = Math.min(cap, rarityCap);
+                const step = GACHA_LADDER[data.scarcity]?.step || 0;
+                // 祕笈只用到滿級為止，多的不算
+                const piecesUsed = mode === 'max' || !step ? 0
+                    : Math.min(getUsablePieces(name), Math.ceil((rarityCap - nowCap) / step));
+                const level = mode === 'max' ? rarityCap : Math.min(nowCap + piecesUsed * step, rarityCap);
+                roster.push({ ...toTeamActor(name, data, level), nowCap, piecesUsed });
             });
             return { roster, unknown };
         }
@@ -1330,12 +1356,14 @@
             const candidates = [];
             Object.entries(parsed).forEach(([name, data]) => {
                 const ladder = GACHA_LADDER[data.scarcity];
-                if (!ladder) return;
+                if (!ladder || data.scarcity === 'R') return;  // R 很容易抽滿，不列入建議
                 const max = TEAM_RARITY_CAP[data.scarcity];
                 const index = ownedIndex.has(name) ? ownedIndex.get(name) : -1;
                 const cap = index >= 0 ? roster[index].level : 0;
                 if (cap >= max) return;
-                const next = index >= 0 ? Math.min(cap + ladder.step, max) : ladder.start;
+                // 沒有本體卻有祕笈時，抽到本體就能馬上接著突破
+                const spare = index >= 0 ? 0 : Math.min(getUsablePieces(name), GACHA_FULL_COPIES - 1);
+                const next = index >= 0 ? Math.min(cap + ladder.step, max) : ladder.start + spare * ladder.step;
                 const variants = { full: toTeamActor(name, data, max) };
                 if (mode === 'current') variants.next = toTeamActor(name, data, next);
                 candidates.push({
@@ -1343,7 +1371,9 @@
                     scarcity: data.scarcity,
                     nation: data.nation,
                     category: data.actor_category,
-                    copies: index >= 0 ? Math.ceil((max - cap) / ladder.step) : GACHA_FULL_COPIES
+                    nowCap: index >= 0 ? roster[index].nowCap : 0,
+                    piecesUsed: index >= 0 ? roster[index].piecesUsed : 0,
+                    copies: index >= 0 ? Math.ceil((max - cap) / ladder.step) : GACHA_FULL_COPIES - spare
                 });
             });
             return candidates;
@@ -1489,7 +1519,7 @@
                                     <td><strong>${escapeHtml(a.name)}</strong></td>
                                     <td><span class="badge scarcity-${a.scarcity}">${a.scarcity}</span></td>
                                     <td>${escapeHtml(a.nation)}／${escapeHtml(a.category)}</td>
-                                    <td>Lv.${a.level}</td>
+                                    <td>Lv.${a.level}${a.piecesUsed ? ` <small style="opacity: .7;">（目前 ${a.nowCap}）</small>` : ''}</td>
                                     <td>${formatPower(team.powers[i])}</td>
                                 </tr>`;
                             }).join('')}
@@ -1497,6 +1527,21 @@
                     </table>
                 </div>
             `;
+        }
+
+        // 列出要先用祕笈突破的角色：會上場的優先，其餘只報數量
+        function renderPieceHint(roster, result) {
+            const pending = roster.map((a, i) => ({ a, i })).filter(({ a }) => a.piecesUsed > 0);
+            if (!pending.length) return '';
+            const playing = new Set([result.top[0], ...(result.groups ? result.groups.best.teams : [])].flatMap(t => t.members));
+            const main = pending.filter(({ i }) => playing.has(i))
+                .sort((x, y) => (y.a.level - y.a.nowCap) - (x.a.level - x.a.nowCap));
+            const rest = pending.length - main.length;
+            const list = main.map(({ a }) =>
+                `<strong>${escapeHtml(a.name)}</strong> Lv.${a.nowCap} → ${a.level}（${a.piecesUsed} 本）`).join('、');
+            return `<div class="alert alert-warning">📖 以下結果已假設你用掉背包裡的祕笈。${main.length
+                ? `配隊中的角色請先突破：${list}。${rest ? `另有 ${rest} 名沒上場的角色也能突破。` : ''}`
+                : `有 ${rest} 名角色能突破，但都不影響最佳配隊。`}</div>`;
         }
 
         function renderTeamResult() {
@@ -1527,6 +1572,8 @@
                 container.innerHTML = html + '<div class="alert alert-info">角色不足 5 名（或受符文類型限制），無法組隊</div>';
                 return;
             }
+
+            html += renderPieceHint(roster, result);
 
             const groups = result.groups;
             const gain = groups ? groups.best.total - groups.greedy.total : 0;
@@ -1691,7 +1738,7 @@
                     : b.perCopy - a.perCopy);
 
             const intro = isCurrent
-                ? '以你目前的等級上限為基準，試算抽到每個角色後戰力會增加多少，包含未持有的，以及已持有但還沒突破滿的。'
+                ? `以你目前的等級上限${document.getElementById('teamUsePieces').checked ? '（先用掉背包裡的祕笈）' : ''}為基準，試算抽到每個角色後戰力會增加多少，包含未持有的，以及已持有但還沒突破滿的。`
                 : '假設你現有的角色全部滿級，只看未持有的角色抽滿後戰力會增加多少，適合當長期目標。';
             let html = `<p style="margin-top: 0; ${muted}">${intro}</p>`;
             if (!rows.length && !data.result.baseSingle) {
@@ -1780,7 +1827,8 @@
                                     <td>${i + 1}</td>
                                     <td><strong>${escapeHtml(c.name)}</strong> <span class="badge scarcity-${c.scarcity}">${c.scarcity}</span>
                                         <br><small style="opacity: .7;">${escapeHtml(c.nation)}／${escapeHtml(c.category)}</small></td>
-                                    <td>${c.index >= 0 ? `上限 Lv.${c.cap}` : '未持有'}</td>
+                                    <td>${c.index < 0 ? '未持有' : c.piecesUsed
+                                        ? `上限 Lv.${c.cap}<br><small style="opacity: .7;">${c.nowCap} + 祕笈 ${c.piecesUsed} 本</small>` : `上限 Lv.${c.cap}`}</td>
                                     ${isCurrent ? `<td><small>→ Lv.${c.next}<br>${cell(c.gain.next)}</small></td>` : ''}
                                     <td><small>${cell(c.gain.full)}</small></td>
                                     <td>${c.copies} 張${c.source ? `<br><small style="opacity: .7;">平均 ${count(c.copies * c.source.average)} 抽${c.source.pity
@@ -1808,7 +1856,8 @@
 
             html += `
                 <ul style="margin: 0; padding-left: 20px; ${muted} font-size: .9rem;">
-                    <li>抽滿共 ${GACHA_FULL_COPIES} 張：本體 1 張加突破 4 次。背包裡還沒使用的祕笈沒有扣除。</li>
+                    <li>抽滿共 ${GACHA_FULL_COPIES} 張：本體 1 張加突破 4 次。${document.getElementById('teamUsePieces').checked
+                        ? '「還需要」已扣掉背包裡的祕笈。' : '目前沒有計入背包裡的祕笈。'}${hasWildCardPieces ? '萬用祕笈可以自由分配，沒有計入。' : ''}</li>
                     ${hasPools ? `<li>每個池 ${GACHA_PITY} 抽必出一張保底角色，從 0 抽開始算；你在該池已經累積的抽數沒有計入，實際可能更快。</li>
                     <li>推估提升是各角色分開試算後相加的平均值，適合用來比較卡池。同時變強的角色會互相搶位置，實際提升通常會低一些。</li>
                     <li>每張的價值以「抽滿的提升 ÷ 還差張數」計算，抽滿之前的實際提升可能較少。</li>` : ''}
