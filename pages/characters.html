@@ -43,7 +43,7 @@
                     <input type="text" id="characterSearch" placeholder="搜尋角色名稱...">
                 </div>
 
-                <div class="grid grid-4">
+                <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
                     <div class="form-group">
                         <label class="form-label">稀有度</label>
                         <select class="form-control" id="scarcityFilter">
@@ -79,6 +79,15 @@
                             <option value="8">蒙古</option>
                             <option value="9">自由勢力</option>
                             <option value="10">反賊聯盟</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="obtainGroup" hidden>
+                        <label class="form-label" for="obtainFilter">取得方式</label>
+                        <select class="form-control" id="obtainFilter">
+                            <option value="">全部</option>
+                            <option value="限定">限定</option>
+                            <option value="紅軍專屬">紅軍專屬</option>
                         </select>
                     </div>
 
@@ -142,6 +151,7 @@
         let charactersData = [];
         let imageIndex = null;  // 圖片索引
         let visitPlots = {};   // 角色拜訪地點（選用資料集）
+        let regularPools = []; // 常駐與陣營卡池（選用資料集）
 
         // 初始化
         document.addEventListener('DOMContentLoaded', async function () {
@@ -150,6 +160,7 @@
             document.getElementById('scarcityFilter').value = params.get('rarity') || '';
             document.getElementById('roleFilter').value = params.get('role') || '';
             document.getElementById('nationFilter').value = params.get('nation') || '';
+            document.getElementById('obtainFilter').value = params.get('obtain') || '';
             document.getElementById('sortFilter').value = params.get('sort') || 'name';
             try {
                 // 同時載入角色資料和圖片索引
@@ -205,7 +216,8 @@
                 }));
 
                 // 拜訪地點為選用資料集，缺檔時靜默略過
-                await loadVisitPlots();
+                await Promise.all([loadVisitPlots(), loadRegularPools()]);
+                charactersData.forEach(char => { char.obtain = getObtainLabel(char.name); });
 
                 // 更新統計
                 updateStats();
@@ -226,6 +238,7 @@
             document.getElementById('scarcityFilter').addEventListener('change', filterCharacters);
             document.getElementById('roleFilter').addEventListener('change', filterCharacters);
             document.getElementById('nationFilter').addEventListener('change', filterCharacters);
+            document.getElementById('obtainFilter').addEventListener('change', filterCharacters);
             document.getElementById('sortFilter').addEventListener('change', filterCharacters);
         });
 
@@ -259,6 +272,8 @@
             const scarcity = document.getElementById('scarcityFilter').value;
             const role = document.getElementById('roleFilter').value;
             const nation = document.getElementById('nationFilter').value;
+            // 沒有卡池資料時篩選欄不會顯示，網址帶的條件也要忽略
+            const obtain = regularPools.length ? document.getElementById('obtainFilter').value : '';
             const sortBy = document.getElementById('sortFilter').value;
 
             let filtered = charactersData.filter(char => {
@@ -266,7 +281,8 @@
                 const matchScarcity = !scarcity || char.scarcity === scarcity;
                 const matchRole = !role || char.role === role;
                 const matchNation = !nation || char.nation == nation;
-                return matchSearch && matchScarcity && matchRole && matchNation;
+                const matchObtain = !obtain || char.obtain === obtain;
+                return matchSearch && matchScarcity && matchRole && matchNation && matchObtain;
             });
 
             // 排序
@@ -288,6 +304,7 @@
             if (scarcity) params.set('rarity', scarcity);
             if (role) params.set('role', role);
             if (nation) params.set('nation', nation);
+            if (obtain) params.set('obtain', obtain);
             if (sortBy !== 'name') params.set('sort', sortBy);
             const query = params.toString();
             history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}`);
@@ -319,6 +336,7 @@
                                 <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
                                     <span class="badge badge-primary">${getRoleName(char.role)}</span>
                                     <span class="badge ${getNationClass(char.nation)}">${getNationName(char.nation)}</span>
+                                    ${renderObtainBadge(char)}
                                 </div>
                                 <p><strong>最大等級：</strong>${char.maxLevel}</p>
                                 <p><strong>符文類型：</strong>${char.runeType}</p>
@@ -400,6 +418,34 @@
             } catch (e) {
                 console.info('未提供角色拜訪資料，略過此欄位。');
             }
+        }
+
+        // 載入卡池資料，用來判斷限定角色（缺檔時不顯示標籤）
+        async function loadRegularPools() {
+            try {
+                let response = await fetch(`../return_data_example/gacha_pools.json?t=${Date.now()}`);
+                if (!response.ok) response = await fetch('../return_data_example/gacha_pools.json');
+                if (!response.ok) return;
+                regularPools = ((await response.json()).pools || []).filter(pool => !pool.limited_time);
+                document.getElementById('obtainGroup').hidden = !regularPools.length;
+            } catch (e) {
+                console.info('未提供卡池資料，略過取得方式標籤。');
+            }
+        }
+
+        // 限定：常駐池與陣營池都抽不到（沒列出，或列出但機率是 0%）
+        // 紅軍專屬：只有共產陣營（alliance_id 1）看得到的池抽得到
+        function getObtainLabel(name) {
+            if (!regularPools.length) return '';
+            const obtainable = regularPools.filter(pool => pool.picks.some(pick => pick.name === name && pick.probability > 0));
+            if (!obtainable.length) return '限定';
+            return obtainable.every(pool => pool.alliance_id === 1) ? '紅軍專屬' : '';
+        }
+
+        function renderObtainBadge(char) {
+            if (char.obtain === '限定') return '<span class="badge badge-warning" title="常駐池與陣營池都抽不到">限定</span>';
+            if (char.obtain === '紅軍專屬') return '<span class="badge badge-danger" title="只有紅軍玩家的卡池抽得到">紅軍專屬</span>';
+            return '';
         }
 
         function showCharacterDetail(charName) {
@@ -507,6 +553,7 @@
                             <span class="badge ${getScarcityClass(char.scarcity)}">${char.scarcity}</span>
                             <span class="badge badge-primary">${getRoleName(char.role)}</span>
                             <span class="badge ${getNationClass(char.nation)}">${getNationName(char.nation)}</span>
+                            ${renderObtainBadge(char)}
                             ${char.vanguard ? '<span class="badge badge-warning" title="可站前排承受傷害">🛡️ 先鋒</span>' : ''}
                             ${char.canEvolute ? '<span class="badge badge-success" title="可進行角色進化">✨ 可進化</span>' : ''}
                         </div>
