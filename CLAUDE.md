@@ -59,7 +59,7 @@ Python 依賴見 `requirements-data-update.txt`；`scripts/update_game_data.ps1`
 - **導覽列由 JS 產生**：`upgradeNavigation()` 會覆寫 `#navMenu` 的 innerHTML。頁面 HTML 裡的 `<ul id="navMenu">` 只是 fallback；要改選單項目請改 `js/app.js`，不要改各頁 HTML。
 - `js/app.js` 提供共用工具：`loadJSON`、`showLoading/showError/showEmpty`、`parseMarkdown`、`initTabs/initAccordion/initSearch`、`storage`、`getNationName/getRoleName/getScarcityClass`、深色模式（`data-theme` attribute + localStorage）。頁面專屬邏輯則寫在各 HTML 的 inline `<script>`。
 - `pages/guide.html` 在 client 端載入 `guides/*.md` 並用 `parseMarkdown()` 渲染，還會把 md 裡的 `src="images/` 改寫成 `src="../guides/images/`。新增教學章節要同時建立 md 檔並加進該頁的 `guideSections` 陣列。
-- `pages/query.html` 直接在瀏覽器對遊戲 API 做登入 + WebSocket 查詢（帳號查詢、庫存、抽卡紀錄），不經過後端。抓到角色後「國戰配隊」分頁會自動用 `js/team-optimizer-worker.js`（Web Worker）枚舉所有五人隊伍，算單隊與三隊（角色不重複）最佳，分「當下等級上限」與「滿級上限」兩種，固定保定符文；戰力公式須與計算器、`cal_power/find_top_teams.py` 保持一致。
+- `pages/query.html` 直接在瀏覽器對遊戲 API 做登入 + WebSocket 查詢（帳號查詢、庫存、抽卡紀錄），不經過後端。抓到角色後「國戰配隊」分頁會自動用 `js/team-optimizer-worker.js`（Web Worker）枚舉所有五人隊伍，算單隊與三隊（角色不重複）最佳，分「當下等級上限」與「滿級上限」兩種，固定保定符文；戰力公式須與計算器、`cal_power/find_top_teams.py` 保持一致。配隊算完後同一個 worker 會接著跑 `task: 'advise'` 產生「抽卡建議」（逐一試算抽到各角色的戰力提升；突破 4 次、每池 200 抽保底必出看板角色）。卡池與機率由 `actor_pools` 事件即時取得：每個池的保底角色是 `feature_actor_prototype`（限時池的 `mark_up` 是 false，不能拿來判斷）；`original` 的「革命手記」是常駐池；有 `nation_id` 的是陣營池，只有該陣營能抽，API 也只回傳玩家自己陣營的那一個。改 worker 時記得更新頁面裡 `new Worker()` 的 `?v=`。
 
 ## 注意事項
 
