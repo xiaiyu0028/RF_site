@@ -371,3 +371,34 @@ details[open] > summary.changelog-row::after { transform: rotate(90deg); }
 .changelog-diff--old > span[aria-hidden], .changelog-diff--new > span[aria-hidden] { flex-shrink: 0; font-size: .75rem; line-height: 1.6rem; opacity: .7; }
 .changelog-diff--old { opacity: .85; }
 .changelog-diff--new { color: var(--ds-text); }
+
+/* 首頁：本週重點 */
+.weekly-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 16px; align-items: start; }
+.weekly-panel { padding: 18px 20px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
+.weekly-panel[hidden] { display: none; }
+.weekly-panel h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 8px; color: var(--ds-text); font-size: 1.05rem; }
+.weekly-panel h3 a { font-size: .85rem; font-weight: 700; text-decoration: none; }
+.weekly-pools { margin: 0; padding: 0; list-style: none; }
+.weekly-pools li + li { border-top: 1px solid var(--ds-border); }
+.weekly-pool { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; margin: 0 -8px; padding: 12px 8px; border-radius: var(--ds-radius-sm); color: var(--ds-text); text-decoration: none; }
+.weekly-pool:hover { background: var(--ds-surface-subtle); color: var(--ds-text); }
+.weekly-pool img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--ds-surface-subtle); }
+.weekly-pool-main strong { margin-right: 8px; font-size: 1.05rem; }
+.weekly-pool small { display: block; color: var(--ds-text-muted); font-size: .84rem; line-height: 1.5; }
+.weekly-pool-end { text-align: right; white-space: nowrap; }
+.weekly-pool-end.is-soon strong { color: var(--ds-danger); }
+.weekly-nations { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.weekly-nations th, .weekly-nations td { padding: 8px 6px; border-top: 1px solid var(--ds-border); text-align: left; white-space: nowrap; }
+.weekly-nations thead th { border-top: 0; color: var(--ds-text-muted); font-size: .8rem; font-weight: 700; }
+.weekly-nations th:nth-child(n+3), .weekly-nations td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; }
+.weekly-nations tbody a { display: inline-flex; vertical-align: middle; align-items: center; gap: 8px; color: var(--ds-text); font-weight: 700; text-decoration: none; }
+.weekly-nations tbody a:hover { color: var(--ds-primary); }
+.weekly-nations img { width: 24px; height: 24px; object-fit: contain; filter: drop-shadow(0 0 .5px #475569) drop-shadow(0 0 .5px #475569); } /* 反賊聯盟的徽章是白色，淺色模式要靠描邊 */
+[data-theme="dark"] .weekly-nations img { filter: none; }
+.weekly-nations .is-up { color: var(--ds-success); font-weight: 700; }
+.weekly-nations .is-down { color: var(--ds-danger); font-weight: 700; }
+@media (max-width: 767px) {
+    .weekly-panel { padding: 14px; }
+    .weekly-pool { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; }
+    .weekly-pool img { width: 52px; height: 52px; }
+}

@@ -51,6 +51,25 @@
                 </div>
             </section>
 
+            <section aria-labelledby="weekly-title" id="weeklySection" hidden>
+                <div class="section-heading">
+                    <div><h2 id="weekly-title">本週重點</h2><p>目前開放的 PU 卡池，以及各陣營生效中的國策加成。</p></div>
+                </div>
+                <div class="weekly-grid">
+                    <div class="weekly-panel" id="weeklyPools" hidden>
+                        <h3>當前 PU 卡池</h3>
+                        <ul class="weekly-pools" id="weeklyPoolList"></ul>
+                    </div>
+                    <div class="weekly-panel" id="weeklyNations" hidden>
+                        <h3>本週國策<a href="pages/nations.html">完整加成 →</a></h3>
+                        <table class="weekly-nations">
+                            <thead><tr><th scope="col">陣營</th><th scope="col">外交</th><th scope="col">我方戰力</th><th scope="col">敵方戰力</th></tr></thead>
+                            <tbody id="weeklyNationList"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
             <section aria-labelledby="changelog-title" id="changelogSection" hidden>
                 <div class="section-heading">
                     <div><h2 id="changelog-title">最近更新</h2><p>每次資料更新時自動比對出的國策、城鎮、地點與角色變動。</p></div>
@@ -204,6 +223,67 @@
                 showMore();
                 $('changelogSection').hidden = false;
             }
+            // 只列進行中的限時池；結束時間以瀏覽器當下時間判斷，資料晚更新也不會顯示過期卡池
+            async function renderWeeklyPools() {
+                let pools = [];
+                try {
+                    let response = await fetch(`return_data_example/gacha_pools.json?t=${Date.now()}`);
+                    if (!response.ok) response = await fetch('return_data_example/gacha_pools.json');
+                    if (!response.ok) return;
+                    pools = (await response.json()).pools || [];
+                } catch (error) {
+                    return;
+                }
+                const now = Date.now();
+                const active = pools
+                    .filter(pool => pool.limited_time && pool.feature_actor && Date.parse(pool.valid_from) <= now && Date.parse(pool.valid_to) > now)
+                    .sort((a, b) => Date.parse(a.valid_to) - Date.parse(b.valid_to));
+                if (!active.length) return;
+                $('weeklyPoolList').innerHTML = active.map(pool => {
+                    const endsAt = new Date(pool.valid_to);
+                    const hours = (endsAt - now) / 3600000;
+                    const left = hours >= 24 ? `剩 ${Math.floor(hours / 24)} 天` : hours >= 1 ? `剩 ${Math.floor(hours)} 小時` : '即將結束';
+                    const end = endsAt.toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+                    // 卡池給的是整張動態立繪，首頁改用同一角色的頭像
+                    const avatar = getAssetPathFromRoot((pool.feature_image || '').replace('/gif/tachie', '/head/avatar'));
+                    const pick = (pool.picks || []).find(item => item.name === pool.feature_actor);
+                    const scarcity = pick?.scarcity || '';
+                    const tagline = (pool.feature_description || '').replace(/^(SSR|SR|R)\s+/, '');
+                    return `<li><a class="weekly-pool" href="pages/characters.html?q=${encodeURIComponent(pool.feature_actor)}">
+                        ${avatar ? `<img src="${escapeHtml(avatar)}" alt="" width="64" height="64" loading="lazy" onerror="this.style.visibility='hidden'">` : ''}
+                        <span class="weekly-pool-main"><strong>${escapeHtml(pool.feature_actor)}</strong>${scarcity ? `<span class="badge ${getScarcityClass(scarcity)}">${escapeHtml(scarcity)}</span>` : ''}
+                            <small>${escapeHtml(tagline)}</small>
+                            <small>${escapeHtml(pool.name)}${pick ? `・機率 ${pick.probability}%` : ''}</small></span>
+                        <span class="weekly-pool-end${hours < 72 ? ' is-soon' : ''}"><strong>${left}</strong><small>${end} 結束</small></span>
+                    </a></li>`;
+                }).join('');
+                $('weeklyPools').hidden = false;
+                $('weeklySection').hidden = false;
+            }
+            function renderWeeklyNations(data) {
+                const diplomatic = new Map((data.diplomatic_strategies || []).map(item => [item.id, item]));
+                const general = new Map();
+                (data.general_strategies || []).forEach(item => {
+                    general.set(item.id, item);
+                    (item.general_strategy_routes || []).forEach(route => Object.values(route).forEach(level => { if (level?.id) general.set(level.id, level); }));
+                });
+                const rows = (data.nations || []).filter(nation => nation.player_joinable).sort((a, b) => a.id - b.id).map(nation => {
+                    const strategy = diplomatic.get(nation.diplomatic_strategy_id);
+                    const effects = calculateTotalEffects({
+                        diplomaticStrategyDesc: strategy?.description,
+                        selectedStrategies: (nation.general_strategy_ids || []).map(id => general.get(id)).filter(Boolean)
+                    });
+                    const icon = getAssetPathFromRoot(nation.color_icon);
+                    return `<tr><th scope="row"><a href="pages/nations.html?nation=${encodeURIComponent(nation.id)}">${icon ? `<img src="${escapeHtml(icon)}" alt="" width="24" height="24" loading="lazy" onerror="this.style.visibility='hidden'">` : ''}${escapeHtml(nation.name)}</a></th>
+                        <td>${escapeHtml(strategy?.name || '—')}</td>
+                        <td class="is-up">${effects.atkBoost ? `+${effects.atkBoost}%` : '—'}</td>
+                        <td class="is-down">${effects.enemyReduction ? `−${effects.enemyReduction}%` : '—'}</td></tr>`;
+                });
+                if (!rows.length) return;
+                $('weeklyNationList').innerHTML = rows.join('');
+                $('weeklyNations').hidden = false;
+                $('weeklySection').hidden = false;
+            }
             const externalContainer = $('externalSites');
             if (externalContainer && typeof EXTERNAL_SITES !== 'undefined') {
                 externalContainer.innerHTML = EXTERNAL_SITES.map(site => `
@@ -215,6 +295,7 @@
                 `).join('');
             }
             renderChangelog();
+            renderWeeklyPools();
             const results = $('globalSearchResults');
             const searchInput = $('globalSearch');
             let searchIndex = [];
@@ -244,6 +325,7 @@
                 const actorList = Array.isArray(actors) ? actors : Object.values(actors);
                 const cities = citiesData.cities || [];
                 const nations = nationData.nations || [];
+                renderWeeklyNations(nationData);
                 $('totalCharacters').textContent = actorList.length;
                 $('totalNations').textContent = nations.length;
                 $('totalRoles').textContent = new Set(actorList.map(actor => actor.actor_prototype?.actor_category?.name || actor.actor_category || actor.role).filter(Boolean)).size;
