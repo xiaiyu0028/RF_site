@@ -166,12 +166,18 @@ function upgradeNavigation() {
     skip.textContent = '跳至主要內容';
     navbar.before(skip);
     document.querySelectorAll('.page-header h1').forEach(heading => {
-        heading.textContent = heading.textContent.replace(/^[\p{Extended_Pictographic}\s]+/u, '');
+        heading.textContent = heading.textContent.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '');
     });
 }
 
 document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
+    // 有彈窗時先關最上層的彈窗
+    const modal = [...document.querySelectorAll('.modal')].filter(item => getComputedStyle(item).display !== 'none').pop();
+    if (modal) {
+        modal.querySelector('[data-modal-close]')?.click();
+        return;
+    }
     closeNavGroups();
     const menu = document.getElementById('navMenu');
     if (menu?.classList.contains('active')) toggleMenu();

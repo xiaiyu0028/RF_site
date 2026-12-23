@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="RF 國策資訊 - 各陣營國策一覽，查看戰力加成與本地援助效果">
     <title>國策資訊 - RF 攻略網站</title>
-    <link rel="stylesheet" href="../css/style.css?v=20261011">
-    <link rel="stylesheet" href="../css/design-system.css?v=20261011">
+    <link rel="stylesheet" href="../css/style.css?v=20261223">
+    <link rel="stylesheet" href="../css/design-system.css?v=20261223">
     <style>
         .nation-card {
             border-radius: 15px;
@@ -106,7 +106,7 @@
             color: var(--muted-text);
         }
     </style>
-    <link rel="stylesheet" href="../css/design-system.css?v=20261011">
+    <link rel="stylesheet" href="../css/design-system.css?v=20261223">
 </head>
 
 <body>
@@ -224,7 +224,7 @@
         </footer>
     </div>
 
-    <script src="../js/app.js?v=20261011"></script>
+    <script src="../js/app.js?v=20261223"></script>
     <script>
         // 國策資料（將從 JSON 載入）
         let nationsData = [];
@@ -336,6 +336,7 @@
                             slogan: nation.commander_words || [],
                             flag: nation.flag,
                             icon: nation.icon,
+                            colorIcon: nation.color_icon,
                             seal: nation.seal,
                             commander: nation.commander,
                             selectedStrategies: selectedStrategies,
@@ -566,7 +567,7 @@
                     ${nations.map(nation => `
                         <div class="card nation-card">
                             <div class="nation-header" style="background: ${nation.color}; ${nation.color === '#ffffff' || nation.color === '#fcb900' || nation.color === '#00e9e4' ? 'color: #333;' : ''}">
-                                ${nation.icon ? `<img src="${getAssetPath(nation.icon)}" alt="${nation.name}" style="width: 48px; height: 48px; margin-bottom: 10px;">` : ''}
+                                ${nation.icon ? `<img src="${getAssetPath(nation.icon)}" alt="${nation.name}" style="width: 48px; height: 48px; margin-bottom: 10px;" data-fallback="${getAssetPath(nation.colorIcon)}" onerror="useFallbackIcon(this)">` : ''}
                                 <h3>${nation.name}</h3>
                                 <div class="subtitle">${nation.subtitle}</div>
                             </div>
@@ -644,6 +645,14 @@
             `;
         }
 
+        // 陣營徽章載入失敗時改用彩色小圖示（自由勢力沒有正式徽章），再失敗就隱藏
+        function useFallbackIcon(img) {
+            const fallback = img.dataset.fallback;
+            img.dataset.fallback = '';
+            if (fallback) img.src = fallback;
+            else img.style.display = 'none';
+        }
+
         // 顯示全部國策 Modal
         function showAllStrategies(nationId) {
             const nation = nationsData.find(n => n.id === nationId);
@@ -676,7 +685,7 @@
                             </tbody>
                         </table>
                     </div>
-                    <button class="btn btn-primary" style="margin-top: 20px;" onclick="this.closest('.modal').remove()">
+                    <button class="btn btn-primary" data-modal-close style="margin-top: 20px;" onclick="this.closest('.modal').remove()">
                         關閉
                     </button>
                 </div>

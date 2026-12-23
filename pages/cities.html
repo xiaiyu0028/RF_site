@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="RF 城鎮資訊 - 查看城鎮詳細資料、劇情標題、通關獎勵與掉落物資訊">
     <title>城鎮資訊 - RF 攻略網站</title>
-    <link rel="stylesheet" href="../css/style.css?v=20261011">
-    <link rel="stylesheet" href="../css/design-system.css?v=20261011">
+    <link rel="stylesheet" href="../css/style.css?v=20261223">
+    <link rel="stylesheet" href="../css/design-system.css?v=20261223">
 </head>
 
 <body>
@@ -98,7 +98,7 @@
             <!-- 城鎮詳細資訊 Modal -->
             <div id="cityModal" class="modal" style="display: none;">
                 <div class="modal-content">
-                    <span class="modal-close" onclick="closeModal()">&times;</span>
+                    <button type="button" class="modal-close" data-modal-close aria-label="關閉" onclick="closeModal()">&times;</button>
                     <div id="cityDetail"></div>
                 </div>
             </div>
@@ -109,7 +109,7 @@
         </footer>
     </div>
 
-    <script src="../js/app.js?v=20261011"></script>
+    <script src="../js/app.js?v=20261223"></script>
     <script>
         let citiesData = [];
         let rawCitiesData = [];

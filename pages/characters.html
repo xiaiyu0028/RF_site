@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="RF 角色資訊 - 完整角色數據，包含職業、陣營、天賦表、符文類型、等級數值">
     <title>角色資訊 - RF 攻略網站</title>
-    <link rel="stylesheet" href="../css/style.css?v=20261011">
-    <link rel="stylesheet" href="../css/design-system.css?v=20261011">
+    <link rel="stylesheet" href="../css/style.css?v=20261223">
+    <link rel="stylesheet" href="../css/design-system.css?v=20261223">
 </head>
 
 <body>
@@ -126,7 +126,7 @@
             <!-- 角色詳情 Modal -->
             <div id="characterModal" class="modal" style="display: none;">
                 <div class="modal-content">
-                    <span class="modal-close" onclick="closeCharacterModal()">&times;</span>
+                    <button type="button" class="modal-close" data-modal-close aria-label="關閉" onclick="closeCharacterModal()">&times;</button>
                     <div id="characterDetail"></div>
                 </div>
             </div>
@@ -137,7 +137,7 @@
         </footer>
     </div>
 
-    <script src="../js/app.js?v=20261011"></script>
+    <script src="../js/app.js?v=20261223"></script>
     <script>
         let charactersData = [];
         let imageIndex = null;  // 圖片索引
