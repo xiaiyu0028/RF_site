@@ -377,8 +377,8 @@
             <!-- 使用說明 -->
             <div class="alert alert-info" style="margin-bottom: 25px;">
                 <strong>💡 使用說明：</strong>
-                先選擇角色與設定等級武器，再選擇己方陣營和敵對陣營，系統會根據國策加成計算最終據點戰戰力。<br>
-                <strong>計算公式：</strong> 每個角色的基礎戰力 × (1 + 職業國策加成% + 我方通用戰力提升% - 敵方對我方戰力減少%)
+                先選擇角色與設定等級武器，再選擇己方陣營，系統會根據國策加成計算最終據點戰戰力。敵對陣營可以不選，選了才會扣掉對方國策削減的戰力。<br>
+                <strong>計算公式：</strong> 每個角色的基礎戰力 × (1 + 職業國策加成% + 我方通用戰力提升% - 敵方對我方戰力減少%，沒選敵方就不扣)
             </div>
 
             <!-- 陣營選擇 -->
@@ -399,11 +399,11 @@
                             <div id="allyStrategySummary" class="strategy-summary" style="display: none;"></div>
                         </div>
                         <div class="nation-config-panel enemy">
-                            <h3>🔴 敵對陣營</h3>
+                            <h3>🔴 敵對陣營（選填）</h3>
                             <div class="actor-input-group">
                                 <label>選擇陣營</label>
                                 <select class="form-control" id="enemyNation" onchange="onEnemyNationChange()">
-                                    <option value="">-- 請選擇敵對陣營 --</option>
+                                    <option value="">不指定（不扣戰力）</option>
                                 </select>
                             </div>
                             <div id="enemyStrategySummary" class="strategy-summary" style="display: none;"></div>
@@ -1132,7 +1132,7 @@
                     // Summary
                     const totalChangePercent = totalBasePower > 0 ? ((totalNationPower / totalBasePower - 1) * 100) : 0;
                     const allyName = allyNation ? allyNation.name : '未選擇';
-                    const enemyName = enemyNation ? enemyNation.name : '未選擇';
+                    const enemyName = enemyNation ? enemyNation.name : '不指定';
 
                     const summaryHtml = `
                         <div class="summary">

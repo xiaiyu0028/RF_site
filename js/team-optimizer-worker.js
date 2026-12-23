@@ -5,7 +5,8 @@
 // {
 //   id,                 // 呼叫端自訂，原樣回傳
 //   actors: [{ level, scarcity, category, nation, weaponName,
-//              effect }],   // effect = parsed_passive_skills[該等級取 10 的倍數]
+//              effect,      // parsed_passive_skills[該等級取 10 的倍數]
+//              boost }],    // 國策倍率，乘在該角色的戰力上；沒給就是 1
 //   weapon,             // 符文名稱，預設「保定」
 //   restrictWeapons,    // 每隊最多一名匕首/重擊/刀劍
 //   teamCount,          // 想組幾隊（通常 3）
@@ -53,6 +54,7 @@ function prepareActors(raw, weapon) {
     return raw.map(a => {
         const self = stat(a.effect?.self);
         return {
+            boost: a.boost ?? 1,
             base: a.level * (RARITY_MULT[a.scarcity] || 1.0) * weaponMult / 10,
             selfAh: self.ah,
             selfDef: self.def,
@@ -84,6 +86,7 @@ function createModel(rawActors, weapon, restrictWeapons) {
         }
     }
     const base = Float64Array.from(actors, a => a.base);
+    const boost = Float64Array.from(actors, a => a.boost);
     const selfAh = Float64Array.from(actors, a => a.selfAh);
     const selfDef = Float64Array.from(actors, a => a.selfDef);
     const restricted = Uint8Array.from(actors, a => (restrictWeapons && a.restricted ? 1 : 0));
@@ -91,13 +94,13 @@ function createModel(rawActors, weapon, restrictWeapons) {
     const memberPowers = (t) => t.map(j => {
         let ah = selfAh[j], def = selfDef[j];
         for (const i of t) { ah += pAh[i * n + j]; def += pDef[i * n + j]; }
-        return base[j] * (1 + ((1 + ah / 100) * (1 + def / 100) - 1) * 0.2) + 4;
+        return (base[j] * (1 + ((1 + ah / 100) * (1 + def / 100) - 1) * 0.2) + 4) * boost[j];
     });
     // 供 enumerateTeams 直接計算：戰力 = flat + scale × (ah 加總) × (def 加總)，已把自身加成併入 selfAh / selfDef
     return {
         n, restricted, memberPowers,
-        flat: base.map(x => x * 0.8 + 4),
-        scale: base.map(x => x * 0.2),
+        flat: base.map((x, i) => (x * 0.8 + 4) * boost[i]),
+        scale: base.map((x, i) => x * 0.2 * boost[i]),
         ownAh: selfAh.map((x, i) => 1 + (x + pAh[i * n + i]) / 100),
         ownDef: selfDef.map((x, i) => 1 + (x + pDef[i * n + i]) / 100),
         pairAh: pAh.map(x => x / 100),

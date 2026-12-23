@@ -167,8 +167,17 @@
                         <div class="card-body">
                             <p style="margin-top: 0; color: var(--ds-text-muted, #666);">
                                 以你擁有的角色，算出單一隊與三隊（角色不重複）總戰力最高的組合。全部假設裝備<strong>保定</strong>符文。
-                                未計入 ★ 造型加成與國策加成。
+                                擁有 ★ 造型的角色會直接以穿上造型計算（被動 ×1.2）。
                             </p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+                                <label style="flex: 1 1 220px; max-width: 320px;">國戰所在陣營（套用本週國策）
+                                    <select class="form-control" id="teamAllyNation"><option value="">不套用國策</option></select>
+                                </label>
+                                <label style="flex: 1 1 220px; max-width: 320px;">敵對陣營（選填）
+                                    <select class="form-control" id="teamEnemyNation"><option value="">不指定（不扣戰力）</option></select>
+                                </label>
+                            </div>
+                            <div id="teamNationSummary"></div>
                             <div class="filter-chip-list" style="margin-bottom: 12px;">
                                 <button type="button" class="filter-chip active" data-team-mode="current">當下等級上限</button>
                                 <button type="button" class="filter-chip" data-team-mode="max">滿級上限（SSR 300／SR 160／R 90）</button>
@@ -396,8 +405,12 @@
                 advicePulls = Math.min(2000, Math.max(1, parseInt(event.target.value, 10) || GACHA_PITY));
                 renderGachaAdvice();
             });
-            document.getElementById('teamRestrictWeapons').addEventListener('change', scheduleTeamOptimization);
-            document.getElementById('teamUsePieces').addEventListener('change', scheduleTeamOptimization);
+            document.getElementById('teamRestrictWeapons').addEventListener('change', () => scheduleTeamOptimization());
+            document.getElementById('teamUsePieces').addEventListener('change', () => scheduleTeamOptimization());
+            ['teamAllyNation', 'teamEnemyNation'].forEach(id => {
+                document.getElementById(id).addEventListener('change', onTeamNationChange);
+            });
+            loadTeamNations();
             document.querySelectorAll('[data-filter-clear]').forEach(button => {
                 button.addEventListener('click', function() {
                     clearFilterGroup(this.getAttribute('data-filter-clear'));
@@ -414,6 +427,7 @@
             
             // 載入範例資料
             loadActorPieces(null);
+            setTeamAllyNation(null);
             loadOwnedCharacters(sampleOwnedCharacters);
             loadInventory(sampleInventory);
             loadGachaHistory(sampleGachaHistory);
@@ -709,6 +723,16 @@
                 console.error('庫存查詢失敗:', e);
             }
             
+            // 卡池也要先查：從陣營池可以知道玩家的陣營，用來預選國策
+            showLoadingState('正在查詢卡池資料...');
+
+            try {
+                // 查詢卡池 - 回傳格式: { actor_pools: [{ name, feature_actor_prototype, actor_picks, ... }], recruit_coupons }
+                loadActorPools(await sendApiRequest('actor_pools', {}));
+            } catch (e) {
+                console.error('卡池查詢失敗:', e);
+            }
+
             showLoadingState('正在查詢角色資料...');
             
             try {
@@ -721,12 +745,6 @@
                 console.error('角色查詢失敗:', e);
             }
 
-            try {
-                // 查詢卡池 - 回傳格式: { actor_pools: [{ name, feature_actor_prototype, actor_picks, ... }], recruit_coupons }
-                loadActorPools(await sendApiRequest('actor_pools', {}));
-            } catch (e) {
-                console.error('卡池查詢失敗:', e);
-            }
             
             showLoadingState('正在查詢抽獎歷史...');
             
@@ -970,6 +988,8 @@
 
         function normalizeOwnedCharacter(actor) {
             const nationId = normalizeNationId(actor);
+            // outfits 只列玩家擁有的造型，名稱帶 ★ 的才有加成；gif_image 是目前穿的那一套
+            const starOutfits = (actor.outfits || []).filter(outfit => (outfit.name || '').includes('★'));
             return {
                 name: actor.actor_prototype?.name || actor.name || '未知',
                 level: actor.level || 1,
@@ -981,7 +1001,9 @@
                 nationId,
                 nationName: nationId ? getNationName(nationId) : (actor.nation || '未知'),
                 blood: actor.blood || 0,
-                offense: actor.offense || 0
+                offense: actor.offense || 0,
+                hasStarOutfit: starOutfits.length > 0,
+                wearsStarOutfit: starOutfits.some(outfit => outfit.image === actor.gif_image)
             };
         }
 
@@ -1257,19 +1279,25 @@
         // 計算邏輯見 js/team-optimizer-worker.js
         // ──────────────────────────────────
         const TEAM_RARITY_CAP = { SSR: 300, SR: 160, R: 90 };
+        const STAR_OUTFIT_MULT = 1.2;
         const TEAM_MODE_LABEL = { current: '當下等級上限', max: '滿級上限' };
         let parsedActorsPromise = null;
         let teamMode = 'current';
         let teamJobId = 0;
         const teamWorkers = new Map();  // 模式 → { worker, reject }；兩種模式各用一個、同時跑
         const teamResults = { current: null, max: null };
+        const plainResults = { current: null, max: null };  // 不套用國策的配隊，用來對照
+        const teamNations = new Map();  // 陣營 id → { name, diplomatic, strategies, effects }
+        let teamNationsUpdatedAt = '';
         const teamProgress = { current: 0, max: 0 };
 
         // 抽卡建議：每重複一張突破一階，共 4 次，所以本體 + 突破 = 5 張抽滿
         const GACHA_LADDER = { SSR: { start: 80, step: 55 }, SR: { start: 60, step: 25 }, R: { start: 30, step: 15 } };
         const GACHA_FULL_COPIES = 5;
         const GACHA_PITY = 200;  // 200 抽必出一隻該卡池的看板角色
+        const RERUN_MARGIN = 1.1;  // 復刻比現在最好的卡池多出一成以上才建議等
         let actorPools = [];
+        let regularPools = [];  // 所有陣營的常駐池與陣營池（網站資料），用來判斷限定角色
         let recruitCoupons = 0;
         let advicePulls = GACHA_PITY;  // 試算抽數，抓到卡池後預設為玩家手上的抽數
         let actorPieces = new Map();  // 背包裡的祕笈：角色 → 本數，1 本突破 1 階
@@ -1298,6 +1326,96 @@
             return parsedActorsPromise;
         }
 
+        // 本週國策與全陣營卡池都是網站定期更新的資料；載入失敗只是少了對應功能
+        async function fetchSiteData(file) {
+            try {
+                let response = await fetch(`../return_data_example/${file}?t=${Date.now()}`);
+                if (!response.ok) response = await fetch(`../return_data_example/${file}`);
+                return response.ok ? await response.json() : null;
+            } catch (e) {
+                console.error(`${file} 載入失敗:`, e);
+                return null;
+            }
+        }
+
+        let teamNationsPromise = null;
+        function loadTeamNations() {
+            teamNationsPromise = teamNationsPromise || (async () => {
+                const [data, metadata, pools] = await Promise.all(
+                    ['nation.json', 'update_metadata.json', 'gacha_pools.json'].map(fetchSiteData));
+                regularPools = (pools?.pools || []).filter(pool => !pool.limited_time);
+                teamNationsUpdatedAt = metadata?.updated_at || '';
+                const diplomatic = new Map((data?.diplomatic_strategies || []).map(item => [item.id, item]));
+                const general = new Map();
+                (data?.general_strategies || []).forEach(item => {
+                    general.set(item.id, item);
+                    (item.general_strategy_routes || []).forEach(route =>
+                        Object.values(route).forEach(level => { if (level?.id) general.set(level.id, level); }));
+                });
+                const nations = (data?.nations || []).filter(nation => nation.player_joinable).sort((a, b) => a.id - b.id);
+                nations.forEach(nation => {
+                    const strategies = (nation.general_strategy_ids || []).map(id => general.get(id)).filter(Boolean);
+                    const diplomacy = diplomatic.get(nation.diplomatic_strategy_id);
+                    teamNations.set(nation.id, {
+                        name: nation.name,
+                        diplomatic: diplomacy?.name || '',
+                        strategies: strategies.map(item => item.name),
+                        effects: calculateTotalEffects({
+                            diplomaticStrategyDesc: diplomacy?.description,
+                            selectedStrategies: strategies
+                        })
+                    });
+                });
+                const options = nations.map(nation => `<option value="${nation.id}">${escapeHtml(nation.name)}</option>`).join('');
+                ['teamAllyNation', 'teamEnemyNation'].forEach(id => {
+                    document.getElementById(id).insertAdjacentHTML('beforeend', options);
+                });
+            })();
+            return teamNationsPromise;
+        }
+
+        function getTeamNation(id) {
+            return teamNations.get(Number(document.getElementById(id).value)) || null;
+        }
+
+        function setTeamAllyNation(nationId) {
+            document.getElementById('teamAllyNation').value = teamNations.has(nationId) ? String(nationId) : '';
+            renderTeamNationSummary();
+        }
+
+        // 換陣營只影響配隊；抽卡建議不套用國策，不用重算
+        function onTeamNationChange() {
+            renderTeamNationSummary();
+            scheduleTeamOptimization({ nationOnly: true });
+        }
+
+        // 國策倍率，公式與 calculator_nation.html 相同：1 + 職業加成 + 我方加成 − 敵方削減
+        function getNationBoost(category) {
+            const ally = getTeamNation('teamAllyNation')?.effects;
+            const enemy = getTeamNation('teamEnemyNation')?.effects;
+            return 1 + ((ally?.classBoosts[category] || 0) + (ally?.atkBoost || 0) - (enemy?.enemyReduction || 0)) / 100;
+        }
+
+        function hasNationBoost() {
+            return Boolean(getTeamNation('teamAllyNation') || getTeamNation('teamEnemyNation'));
+        }
+
+        function renderTeamNationSummary() {
+            const ally = getTeamNation('teamAllyNation');
+            const enemy = getTeamNation('teamEnemyNation');
+            const parts = [];
+            if (ally) {
+                const boosts = Object.entries(ally.effects.classBoosts).sort((a, b) => b[1] - a[1])
+                    .map(([category, value]) => `${escapeHtml(category)} +${value}%`);
+                parts.push(`<strong>${escapeHtml(ally.name)}</strong>：全體 +${ally.effects.atkBoost}%${boosts.length ? `，另外 ${boosts.join('、')}` : ''}
+                    <br><small>${escapeHtml([ally.diplomatic, ...ally.strategies].filter(Boolean).join('、'))}</small>`);
+            }
+            if (enemy) parts.push(`對上 <strong>${escapeHtml(enemy.name)}</strong>：全體 −${enemy.effects.enemyReduction}%`);
+            const updated = teamNationsUpdatedAt ? new Date(teamNationsUpdatedAt).toLocaleDateString('zh-TW') : '';
+            document.getElementById('teamNationSummary').innerHTML = parts.length
+                ? `<div class="alert alert-info">${parts.join('<br>')}${updated ? `<br><small>國策資料更新於 ${updated}</small>` : ''}</div>` : '';
+        }
+
         function loadActorPieces(backpack) {
             actorPieces = new Map((backpack?.pieces?.actor_pieces || [])
                 .map(piece => [piece.name, Number(piece.quantity) || 0]));
@@ -1315,11 +1433,11 @@
             ownedCharacters.forEach(char => {
                 const cap = parseInt(char.levelCap, 10) || parseInt(char.level, 10) || 1;
                 const prev = byName.get(char.name);
-                if (!prev || cap > prev.cap) byName.set(char.name, { name: char.name, cap });
+                if (!prev || cap > prev.cap) byName.set(char.name, { name: char.name, cap, star: char.hasStarOutfit, wearing: char.wearsStarOutfit });
             });
             const roster = [];
             const unknown = [];
-            byName.forEach(({ name, cap }) => {
+            byName.forEach(({ name, cap, star, wearing }) => {
                 const data = parsed[name];
                 if (!data) {
                     unknown.push(name);
@@ -1332,13 +1450,21 @@
                 const piecesUsed = mode === 'max' || !step ? 0
                     : Math.min(getUsablePieces(name), Math.ceil((rarityCap - nowCap) / step));
                 const level = mode === 'max' ? rarityCap : Math.min(nowCap + piecesUsed * step, rarityCap);
-                roster.push({ ...toTeamActor(name, data, level), nowCap, piecesUsed });
+                roster.push({ ...toTeamActor(name, data, level, star), nowCap, piecesUsed, star, needsOutfit: star && !wearing });
             });
             return { roster, unknown };
         }
 
-        function toTeamActor(name, data, level) {
+        function scaleEffect(value, times) {
+            if (typeof value === 'number') return value * times;
+            if (!value || typeof value !== 'object') return value;
+            return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, scaleEffect(item, times)]));
+        }
+
+        // star：擁有 ★ 造型，自身與給隊友的被動都 ×1.2（同計算器的「裝備造型」）
+        function toTeamActor(name, data, level, star = false) {
             const effectLevel = level - (level % 10);
+            const effect = (data.parsed_passive_skills || {})[String(effectLevel)] || {};
             return {
                 name,
                 level,
@@ -1346,7 +1472,7 @@
                 category: data.actor_category,
                 nation: data.nation,
                 weaponName: data.weapon_name,
-                effect: (data.parsed_passive_skills || {})[String(effectLevel)] || {}
+                effect: star ? scaleEffect(effect, STAR_OUTFIT_MULT) : effect
             };
         }
 
@@ -1364,8 +1490,9 @@
                 // 沒有本體卻有祕笈時，抽到本體就能馬上接著突破
                 const spare = index >= 0 ? 0 : Math.min(getUsablePieces(name), GACHA_FULL_COPIES - 1);
                 const next = index >= 0 ? Math.min(cap + ladder.step, max) : ladder.start + spare * ladder.step;
-                const variants = { full: toTeamActor(name, data, max) };
-                if (mode === 'current') variants.next = toTeamActor(name, data, next);
+                const star = index >= 0 && roster[index].star;
+                const variants = { full: toTeamActor(name, data, max, star) };
+                if (mode === 'current') variants.next = toTeamActor(name, data, next, star);
                 candidates.push({
                     name, index, cap, next, variants,
                     scarcity: data.scarcity,
@@ -1391,7 +1518,7 @@
         function runTeamWorker(mode, roster, onProgress, extra = {}) {
             return new Promise((resolve, reject) => {
                 if (!teamWorkers.has(mode)) {
-                    teamWorkers.set(mode, { worker: new Worker('../js/team-optimizer-worker.js?v=20261223') });
+                    teamWorkers.set(mode, { worker: new Worker('../js/team-optimizer-worker.js?v=20261223b') });
                 }
                 const entry = teamWorkers.get(mode);
                 entry.reject = reject;
@@ -1413,17 +1540,18 @@
             });
         }
 
-        async function scheduleTeamOptimization() {
+        // nationOnly：只換了國策陣營，已經算好的無國策配隊與抽卡建議可以沿用
+        async function scheduleTeamOptimization({ nationOnly = false } = {}) {
             const jobId = ++teamJobId;
-            ['current', 'max'].forEach(stopTeamWorker);
-            teamResults.current = null;
-            teamResults.max = null;
-            teamProgress.current = 0;
-            teamProgress.max = 0;
-            adviceResults.current = null;
-            adviceResults.max = null;
-            adviceProgress.current = 0;
-            adviceProgress.max = 0;
+            ['current', 'max'].forEach(mode => {
+                stopTeamWorker(mode);
+                teamResults[mode] = null;
+                teamProgress[mode] = 0;
+                if (nationOnly && adviceResults[mode] && !adviceResults[mode].error) return;
+                plainResults[mode] = null;
+                adviceResults[mode] = null;
+                adviceProgress[mode] = 0;
+            });
             renderGachaAdvice();
             const status = document.getElementById('teamOptStatus');
             if (!ownedCharacters.length) {
@@ -1436,7 +1564,7 @@
 
             let parsed;
             try {
-                parsed = await loadParsedActorsForTeams();
+                [parsed] = await Promise.all([loadParsedActorsForTeams(), loadTeamNations()]);
             } catch (error) {
                 if (jobId !== teamJobId) return;
                 status.textContent = '失敗';
@@ -1452,30 +1580,41 @@
         // 先算配隊，完成後再試算抽到各角色能提升多少
         async function computeTeamMode(mode, parsed, jobId) {
             const { roster, unknown } = buildTeamRoster(parsed, mode);
+            const boosted = hasNationBoost();
             const stale = () => jobId !== teamJobId;
             try {
-                const result = await runTeamWorker(mode, roster, (value) => {
+                const lineup = boosted ? roster.map(a => ({ ...a, boost: getNationBoost(a.category) })) : roster;
+                const result = !boosted && plainResults[mode] || await runTeamWorker(mode, lineup, (value) => {
                     teamProgress[mode] = value;
                     if (mode === teamMode && !stale()) renderTeamResult();
                 });
                 if (stale()) return;
-                teamResults[mode] = { roster, unknown, result };
+                teamResults[mode] = { roster: lineup, unknown, result };
+                if (!boosted) plainResults[mode] = result;
                 renderTeamResult();
 
-                const candidates = buildAdviceCandidates(parsed, roster, mode);
-                const advice = await runTeamWorker(mode, roster, (value) => {
-                    adviceProgress[mode] = value;
-                    if (mode === teamMode && !stale()) renderGachaAdvice();
-                }, {
-                    task: 'advise',
-                    candidates: candidates.map(({ index, variants }) => ({ index, variants }))
-                });
-                if (stale()) return;
-                adviceResults[mode] = { candidates, result: advice };
+                if (!plainResults[mode]) {
+                    const plain = await runTeamWorker(mode, roster, () => {});
+                    if (stale()) return;
+                    plainResults[mode] = plain;
+                    renderTeamResult();
+                }
+                if (!adviceResults[mode]) {
+                    const candidates = buildAdviceCandidates(parsed, roster, mode);
+                    const advice = await runTeamWorker(mode, roster, (value) => {
+                        adviceProgress[mode] = value;
+                        if (mode === teamMode && !stale()) renderGachaAdvice();
+                    }, {
+                        task: 'advise',
+                        candidates: candidates.map(({ index, variants }) => ({ index, variants }))
+                    });
+                    if (stale()) return;
+                    adviceResults[mode] = { candidates, result: advice };
+                }
             } catch (error) {
                 if (stale()) return;
                 if (!teamResults[mode]) teamResults[mode] = { roster, unknown, error: error.message };
-                adviceResults[mode] = { error: error.message };
+                if (!adviceResults[mode]) adviceResults[mode] = { error: error.message };
                 renderTeamResult();
             }
             stopTeamWorker(mode);
@@ -1498,7 +1637,7 @@
         function renderTeamMembers(team, roster) {
             return team.members.map((m, i) => {
                 const a = roster[m];
-                return `<span style="white-space: nowrap;"><strong>${escapeHtml(a.name)}</strong>
+                return `<span style="white-space: nowrap;"><strong>${escapeHtml(a.name)}</strong>${a.star ? ' ★' : ''}
                     <small style="opacity: .7;">Lv.${a.level} · ${formatPower(team.powers[i])}</small></span>`;
             }).join('、');
         }
@@ -1516,11 +1655,11 @@
                             ${team.members.map((m, i) => {
                                 const a = roster[m];
                                 return `<tr>
-                                    <td><strong>${escapeHtml(a.name)}</strong></td>
+                                    <td><strong>${escapeHtml(a.name)}</strong>${a.star ? ' <small title="以穿上 ★ 造型計算">★ 造型</small>' : ''}</td>
                                     <td><span class="badge scarcity-${a.scarcity}">${a.scarcity}</span></td>
                                     <td>${escapeHtml(a.nation)}／${escapeHtml(a.category)}</td>
                                     <td>Lv.${a.level}${a.piecesUsed ? ` <small style="opacity: .7;">（目前 ${a.nowCap}）</small>` : ''}</td>
-                                    <td>${formatPower(team.powers[i])}</td>
+                                    <td>${formatPower(team.powers[i])}${a.boost ? ` <small style="opacity: .7;">（國策 ×${a.boost.toFixed(2)}）</small>` : ''}</td>
                                 </tr>`;
                             }).join('')}
                         </tbody>
@@ -1542,6 +1681,40 @@
             return `<div class="alert alert-warning">📖 以下結果已假設你用掉背包裡的祕笈。${main.length
                 ? `配隊中的角色請先突破：${list}。${rest ? `另有 ${rest} 名沒上場的角色也能突破。` : ''}`
                 : `有 ${rest} 名角色能突破，但都不影響最佳配隊。`}</div>`;
+        }
+
+        // 有 ★ 造型卻沒穿的上場角色：結果已當成穿上，提醒玩家換裝
+        function renderOutfitHint(roster, result) {
+            const playing = new Set([result.top[0], ...(result.groups ? result.groups.best.teams : [])].flatMap(t => t.members));
+            const names = roster.filter((a, i) => a.needsOutfit && playing.has(i)).map(a => `<strong>${escapeHtml(a.name)}</strong>`);
+            return names.length ? `<div class="alert alert-warning">👗 ${names.join('、')} 有 ★ 造型但目前沒穿，以下結果以穿上計算，上場前記得換裝。</div>` : '';
+        }
+
+        // 和不套用國策的最佳配隊比較：換了誰、沿用舊配置會差多少
+        function renderNationComparison(roster, result) {
+            const plain = plainResults[teamMode];
+            if (!hasNationBoost() || !plain?.top.length) return '';
+            const teamsOf = (r) => r.groups ? r.groups.best.teams : [r.top[0]];
+            // 國策是直接乘在角色戰力上，舊配置套用國策後的戰力可以直接換算
+            const boostedScore = (team) => team.members.reduce((sum, m, i) => sum + team.powers[i] * roster[m].boost, 0);
+            const total = (teams, score) => teams.reduce((sum, t) => sum + score(t), 0);
+            const names = (list) => list.map(m => `<strong>${escapeHtml(roster[m].name)}</strong>`).join('、');
+            const line = (label, before, after) => {
+                const oldTotal = total(before, boostedScore);
+                const gain = total(after, t => t.score) - oldTotal;
+                const oldMembers = before.flatMap(t => t.members);
+                const newMembers = after.flatMap(t => t.members);
+                const joined = newMembers.filter(m => !oldMembers.includes(m));
+                const left = oldMembers.filter(m => !newMembers.includes(m));
+                const change = joined.length ? `換上 ${names(joined)}，換下 ${names(left)}`
+                    : gain >= 0.05 ? '成員不變，只重新分隊' : '配置不變';
+                return `<li>${label}：${change}。${gain >= 0.05 ? `沿用原配置是 ${formatPower(oldTotal)}，重新配隊多 ${formatPower(gain)}。` : ''}</li>`;
+            };
+            return `<div class="alert alert-info">🏴 和不套用國策的最佳配隊相比：
+                <ul style="margin: 6px 0 0; padding-left: 20px;">
+                    ${line('單隊', [plain.top[0]], [result.top[0]])}
+                    ${result.groups && plain.groups ? line(`${result.groups.k} 隊`, teamsOf(plain), teamsOf(result)) : ''}
+                </ul></div>`;
         }
 
         function renderTeamResult() {
@@ -1574,6 +1747,8 @@
             }
 
             html += renderPieceHint(roster, result);
+            html += renderOutfitHint(roster, result);
+            html += renderNationComparison(roster, result);
 
             const groups = result.groups;
             const gain = groups ? groups.best.total - groups.greedy.total : 0;
@@ -1656,6 +1831,9 @@
                 });
             recruitCoupons = Number(data?.recruit_coupons) || 0;
             advicePulls = recruitCoupons > 0 ? Math.min(2000, recruitCoupons) : GACHA_PITY;
+            // API 只回傳玩家自己陣營的陣營池，藉此預選國策陣營
+            const ownNation = actorPools.find(pool => pool.nationId)?.nationId;
+            loadTeamNations().then(() => setTeamAllyNation(ownNation));
             renderGachaAdvice();
         }
 
@@ -1687,6 +1865,11 @@
         // 平均要幾抽才會中一張
         function averagePulls(rate, pity) {
             return pity ? (1 - Math.pow(1 - rate, pity)) / rate : 1 / rate;
+        }
+
+        // 限定：所有陣營的常駐池與陣營池都抽不到（沒列出或機率 0%），只能等限時 PU。判斷方式同 characters.html
+        function getRegularSources(name) {
+            return regularPools.filter(pool => pool.picks.some(pick => pick.name === name && pick.probability > 0));
         }
 
         function formatPoolEnd(date) {
@@ -1751,6 +1934,7 @@
             }
 
             const gainText = (value) => value >= 0.05 ? `+${formatPower(value)}` : '—';
+            let rerun = null;
             const cell = (gain) => `三隊 ${gainText(gain.multi)}<br>單隊 ${gainText(gain.single)}`;
             const percent = (rate) => `${Number((rate * 100).toFixed(2))}%`;
             const count = (value) => Math.ceil(value).toLocaleString('zh-TW');
@@ -1771,11 +1955,36 @@
                 const best = pools[0];
                 const bestPickup = pickupRow(best.pool);
 
+                // 沒在 PU 的限定角色：假設用現在限時池的 PU 機率復刻，非保底角色的部分取現有限時池平均
+                const limitedPools = pools.filter(({ pool }) => pool.endsAt && pool.pickup);
+                const pickups = new Set(actorPools.map(pool => pool.pickup));
+                if (regularPools.length && limitedPools.length) {
+                    const rate = limitedPools.reduce((sum, { pool }) => sum + pool.rates.get(pool.pickup), 0) / limitedPools.length;
+                    const useful = new Map();
+                    const usefulCopies = (need) => {
+                        if (!useful.has(need)) useful.set(need, expectedUsefulCopies(rate, advicePulls, need, GACHA_PITY));
+                        return useful.get(need);
+                    };
+                    const reruns = rows.filter(c => c.scarcity === 'SSR' && !pickups.has(c.name) && !getRegularSources(c.name).length)
+                        .map(c => {
+                            const own = c.perCopy * usefulCopies(c.copies);
+                            const others = limitedPools.reduce((sum, { parts, otherValue }) =>
+                                sum + otherValue - (parts.find(x => x.c.name === c.name)?.value || 0), 0) / limitedPools.length;
+                            return { c, own, value: own + others };
+                        })
+                        .sort((a, b) => b.value - a.value);
+                    rerun = { rate, list: reruns, better: reruns.filter(x => x.value > best.value * RERUN_MARGIN), best };
+                }
+
                 html += best.value >= 0.05 ? `
                     <div class="alert alert-success">建議抽 <strong>${escapeHtml(best.pool.name)}</strong>：
                         用 ${advicePulls.toLocaleString('zh-TW')} 抽的推估提升最高（${metricLabel}約 +${formatPower(best.value)}）。${bestPickup
                             ? `保底角色 ${escapeHtml(bestPickup.name)} 再 ${bestPickup.copies} 張抽滿（最多 ${count(bestPickup.copies * GACHA_PITY)} 抽），共 +${formatPower(bestPickup.gain.full[metric])}。` : ''}</div>`
                     : `<div class="alert alert-info">目前開放的卡池都沒有能提升${metricLabel}戰力的角色，可以先把抽數留著。</div>`;
+                if (rerun?.better.length) {
+                    html += `<div class="alert alert-warning">⏳ 不急的話可以先留抽數：同樣 ${advicePulls.toLocaleString('zh-TW')} 抽，等 ${rerun.better.slice(0, 3).map(x =>
+                        `<strong>${escapeHtml(x.c.name)}</strong>（約 +${formatPower(x.value)}）`).join('、')} 復刻再抽，推估比現在最好的卡池高一成以上。復刻時間沒有保證。</div>`;
+                }
                 html += `
                     <label style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px;">
                         試算抽數
@@ -1843,11 +2052,46 @@
                 `;
             }
 
-            const missing = hasPools ? rows.filter(c => !c.source) : [];
+            if (rerun?.list.length) {
+                const list = rerun.list.slice(0, 10);
+                html += `
+                    <h3 style="margin: 0 0 10px;">等復刻再抽（前 ${list.length} 名）</h3>
+                    <p style="margin-top: 0; ${muted}">這些限定角色現在沒有 PU，常駐池和陣營池也抽不到。以下假設復刻時的 PU 機率和現在的限時池一樣是 ${percent(rerun.rate)}，並用同樣的 ${advicePulls.toLocaleString('zh-TW')} 抽試算。</p>
+                    <div class="table-container" style="margin-bottom: 24px;">
+                        <table class="table">
+                            <thead><tr><th>#</th><th>角色</th><th>目前</th><th>抽滿</th><th>還需要</th><th>復刻時推估提升</th><th>和現在最好的卡池比</th></tr></thead>
+                            <tbody>
+                                ${list.map(({ c, own, value }, i) => {
+                                    const diff = value - rerun.best.value;
+                                    return `<tr>
+                                        <td>${i + 1}</td>
+                                        <td><strong>${escapeHtml(c.name)}</strong>
+                                            <br><small style="opacity: .7;">${escapeHtml(c.nation)}／${escapeHtml(c.category)}</small></td>
+                                        <td>${c.index < 0 ? '未持有' : `上限 Lv.${c.cap}`}</td>
+                                        <td><small>${cell(c.gain.full)}</small></td>
+                                        <td>${c.copies} 張<br><small style="opacity: .7;">平均 ${count(c.copies * averagePulls(rerun.rate, GACHA_PITY))} 抽<br>最多 ${count(c.copies * GACHA_PITY)} 抽</small></td>
+                                        <td><strong>${gainText(value)}</strong><br><small style="opacity: .7;">其中本人 ${gainText(own)}</small></td>
+                                        <td>${value > rerun.best.value * RERUN_MARGIN ? '<span class="badge badge-success">值得等</span>'
+                                            : value * RERUN_MARGIN >= rerun.best.value ? '差不多' : '抽現在的比較好'}<br><small style="opacity: .7;">${diff >= 0 ? '+' : '−'}${formatPower(Math.abs(diff))}</small></td>
+                                    </tr>`;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+
+            const waiting = new Set((rerun?.list || []).map(x => x.c.name));
+            const missing = hasPools ? rows.filter(c => !c.source && !waiting.has(c.name)) : [];
             if (missing.length) {
                 // API 只回傳自己陣營的陣營池；紅軍不能投誠
                 const ownNation = actorPools.find(pool => pool.nationId)?.nationId;
-                const defectHint = ownNation && ownNation !== 1
+                const redOnly = missing.every(c => {
+                    const sources = getRegularSources(c.name);
+                    return sources.length && sources.every(pool => pool.alliance_id === 1);
+                });
+                const defectHint = redOnly ? '這些是紅軍專屬角色，只有紅軍的卡池抽得到，而且其他陣營不能轉到紅軍。'
+                    : ownNation && ownNation !== 1
                     ? '其他陣營的陣營池可能抽得到，但要先用投誠泡麵轉過去（紅軍除外），轉陣營後重新登入就會改用新的陣營池計算。'
                     : '可以留意之後開放的卡池。';
                 html += `<div class="alert alert-info">你目前能抽的卡池裡沒有這些角色：${missing.map(c =>
@@ -1861,6 +2105,7 @@
                     ${hasPools ? `<li>每個池 ${GACHA_PITY} 抽必出一張保底角色，從 0 抽開始算；你在該池已經累積的抽數沒有計入，實際可能更快。</li>
                     <li>推估提升是各角色分開試算後相加的平均值，適合用來比較卡池。同時變強的角色會互相搶位置，實際提升通常會低一些。</li>
                     <li>每張的價值以「抽滿的提升 ÷ 還差張數」計算，抽滿之前的實際提升可能較少。</li>` : ''}
+                    <li>抽卡建議沒有套用國策：國策每週都會換，抽到的角色則會一直留著。</li>
                     <li>每個角色都是單獨試算，同時抽到多名角色時，提升不能直接相加。</li>
                 </ul>
             `;
