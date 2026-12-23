@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [switch]$DryRun,
+    [switch]$PoolsOnly,
     [ValidateRange(5, 300)]
     [int]$Timeout = 60,
     [ValidateSet("off", "visitable", "all")]
@@ -25,6 +26,9 @@ $arguments = @(
 )
 if ($DryRun) {
     $arguments += "--dry-run"
+}
+if ($PoolsOnly) {
+    $arguments += "--pools-only"
 }
 $arguments += @("--city-sites", $CitySites, "--city-sites-delay", $CitySitesDelay)
 

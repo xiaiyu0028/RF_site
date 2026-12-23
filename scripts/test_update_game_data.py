@@ -2,9 +2,11 @@ import argparse
 import asyncio
 import tempfile
 import unittest
+from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
+import actor_pools
 import update_game_data as updater
 
 
@@ -34,7 +36,7 @@ class LocalEnvironmentTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / ".env").write_text("RF_EMAIL=file-user\nRF_PASSWORD=file-password\n", encoding="utf-8")
-            args = argparse.Namespace(city_sites="off", city_sites_delay=0, timeout=20, dry_run=True, output_root=root / "output")
+            args = argparse.Namespace(city_sites="off", city_sites_delay=0, timeout=20, dry_run=True, pools_only=False, output_root=root / "output")
             with (
                 patch.dict(updater.os.environ, {}, clear=True),
                 patch.object(updater, "PROJECT_ROOT", root),
@@ -42,6 +44,7 @@ class LocalEnvironmentTest(unittest.TestCase):
                 patch.object(updater, "login", return_value=("token", "id")) as login,
                 patch.object(updater, "request_snapshot", AsyncMock(return_value=({"nations": []}, {"cities": []}, None))),
                 patch.object(updater, "validate_snapshots"),
+                patch.object(updater, "request_actor_pools", AsyncMock(side_effect=OSError)),
             ):
                 self.assertEqual(updater.main(), 0)
             login.assert_called_once_with("file-user", "file-password", 20)
@@ -93,6 +96,55 @@ class CitySiteAccountsTest(unittest.TestCase):
         self.assertEqual(snapshot["sites"], response)
         self.assertEqual(snapshot["failed"], [])
         self.assertEqual(snapshot["requested"], 1)
+
+
+
+def raw_pool(pool_id, *, limited=False, valid_to="2024-01-01T00:00:00Z", nation_id=None, name="池", probability=1.1):
+    return {
+        "id": pool_id, "name": name, "nation_id": nation_id, "limited_time": limited,
+        "valid_from": "2023-01-01T00:00:00Z", "valid_to": valid_to, "feature_actor_prototype": "角色",
+        "actor_picks": [{"name": "角色", "scarcity": "SSR", "nation_id": 2, "probability": probability, "mark_up": False}],
+    }
+
+
+class ActorPoolsTest(unittest.TestCase):
+    now = datetime(2026, 12, 23, tzinfo=UTC)
+
+    def test_merges_nations_and_only_expires_limited_pools(self):
+        existing, _ = actor_pools.merge_pools([], [{"actor_pools": [
+            raw_pool(5, nation_id=8), raw_pool(9, limited=True, valid_to="2026-12-24T00:00:00Z"),
+        ]}], self.now)
+        self.assertEqual([pool["id"] for pool in existing], [9, 5])
+        later = datetime(2026, 12, 25, tzinfo=UTC)
+        merged, conflicts = actor_pools.merge_pools(existing, [{"actor_pools": [raw_pool(6, nation_id=2)]}], later)
+        self.assertEqual([pool["id"] for pool in merged], [6, 5])
+        self.assertEqual(conflicts, [])
+
+    def test_reports_same_pool_with_different_rates(self):
+        responses = [{"actor_pools": [raw_pool(2)]}, {"actor_pools": [raw_pool(2, probability=0.5)]}]
+        merged, conflicts = actor_pools.merge_pools([], responses, self.now)
+        self.assertEqual(merged[0]["picks"][0]["probability"], 0.5)
+        self.assertEqual(len(conflicts), 1)
+
+    def test_reads_concatenated_frames_and_drops_account_fields(self):
+        response = {"actor_pools": [raw_pool(5)], "recruit_coupons": 5}
+        frame = ["6", "16", "player:1", "phx_reply", {"status": "ok", "response": response}]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "raw.json"
+            path.write_text(f"{updater.json.dumps(frame)}\n{updater.json.dumps(response)}", encoding="utf-8-sig")
+            responses = actor_pools.read_responses(path)
+        self.assertEqual(len(responses), 2)
+        pools, _ = actor_pools.merge_pools([], responses, self.now)
+        self.assertNotIn("recruit_coupons", updater.json.dumps(actor_pools.build_payload(pools, self.now)))
+
+    def test_failed_fetch_does_not_overwrite_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "gacha_pools.json"
+            path.write_text("old", encoding="utf-8")
+            with patch.object(updater, "request_actor_pools", AsyncMock(return_value={"actor_pools": []})):
+                with self.assertRaises(updater.UpdateError):
+                    updater.update_actor_pools("token", "id", 20, path, False)
+            self.assertEqual(path.read_text(encoding="utf-8"), "old")
 
 
 if __name__ == "__main__":

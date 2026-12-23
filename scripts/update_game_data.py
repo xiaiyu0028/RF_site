@@ -22,6 +22,7 @@ from urllib.parse import quote
 import requests
 import websockets
 
+import actor_pools
 import changelog
 
 API_BASE = "https://api.komisureiya.com/api"
@@ -150,6 +151,26 @@ async def request_snapshot(
             )
 
         return nations, cities, city_sites
+
+
+async def request_actor_pools(token: str, user_id: str, timeout: int) -> dict[str, Any]:
+    async with game_channel(token, user_id, timeout) as request:
+        return await request("actor_pools", {}, "16")
+
+
+def update_actor_pools(token: str, user_id: str, timeout: int, path: Path, dry_run: bool) -> int:
+    """抓取這個帳號看得到的卡池並合併進既有檔案，回傳卡池數。"""
+    response = asyncio.run(request_actor_pools(token, user_id, timeout))
+    if not isinstance(response.get("actor_pools"), list) or not response["actor_pools"]:
+        raise UpdateError("卡池回應缺少卡池清單。")
+    now = datetime.now(UTC)
+    try:
+        pools, _ = actor_pools.merge_pools(actor_pools.load_pools(path), [response], now)
+    except (KeyError, TypeError, ValueError) as error:
+        raise UpdateError(f"卡池資料格式不完整：{error}") from None
+    if not dry_run:
+        write_json_atomic(path, actor_pools.build_payload(pools, now))
+    return len(pools)
 
 
 async def request_city_sites(
@@ -312,6 +333,7 @@ def parse_args() -> argparse.Namespace:
         default=0.35,
         help="逐城查詢之間的間隔秒數，避免對伺服器造成瞬間壓力",
     )
+    parser.add_argument("--pools-only", action="store_true", help="只更新卡池，不動國策與城鎮資料")
     return parser.parse_args()
 
 
@@ -325,6 +347,12 @@ def main() -> int:
         raise UpdateError("請在環境變數或專案根目錄的 .env 設定 RF_EMAIL 和 RF_PASSWORD。")
 
     token, user_id = login(email, password, args.timeout)
+    pools_path = args.output_root / "return_data_example" / actor_pools.POOLS_PATH.name
+    if args.pools_only:
+        count = update_actor_pools(token, user_id, args.timeout, pools_path, args.dry_run)
+        print(f"{'驗證成功' if args.dry_run else '更新完成'}：{count} 個卡池。")
+        return 0
+
     nations, cities, city_sites = asyncio.run(
         request_snapshot(
             token,
@@ -346,6 +374,12 @@ def main() -> int:
             print(f"  城內地點查詢失敗的城鎮 ID：{failed_ids}。")
 
     site_summary = f"、{len(city_sites['sites'])} 座城市的地點" if city_sites is not None else ""
+
+    # 卡池是附加資料，抓不到就沿用舊檔，不影響國策與城鎮更新
+    try:
+        site_summary += f"、{update_actor_pools(token, user_id, args.timeout, pools_path, args.dry_run)} 個卡池"
+    except (UpdateError, asyncio.TimeoutError, websockets.WebSocketException, OSError, ValueError) as error:
+        print(f"  卡池更新失敗，沿用舊資料（{type(error).__name__}）。")
 
     if args.dry_run:
         print(f"驗證成功：{len(nations['nations'])} 個陣營、{len(cities['cities'])} 個城鎮{site_summary}。")

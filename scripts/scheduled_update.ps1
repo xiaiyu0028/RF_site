@@ -3,6 +3,7 @@
   1. 執行 update_game_data.ps1 抓取最新國策 / 城鎮 / 城內地點資料
   2. 成功才執行 commit_game_data.ps1
   3. git push 到遠端（push 後 GitHub Pages 會自動部署）；加上 -NoPush 則只 commit 在本機
+加上 -PoolsOnly 則只更新並提交卡池（每週日的排程用，因為新 PU 池多半在週末開始）。
 加上 -DryRun 則只驗證抓取結果，不寫檔、不 commit，適合測試排程設定。
 所有輸出寫入 logs/update_yyyyMMdd_HHmmss.log，失敗時以非 0 結束碼離開，
 工作排程器的「上次執行結果」即可看出成敗。
@@ -11,6 +12,7 @@
 param(
     [switch]$NoPush,
     [switch]$DryRun,
+    [switch]$PoolsOnly,
     [ValidateRange(1, 3650)]
     [int]$KeepLogDays = 90
 )
@@ -60,7 +62,10 @@ $exitCode = 0
 try {
     Write-Log ("===== RF 遊戲資料排程更新 {0:yyyy-MM-dd HH:mm:ss} =====" -f (Get-Date))
 
-    $updateArgs = if ($DryRun) { @("-DryRun") } else { @() }
+    $modeArgs = @()
+    if ($PoolsOnly) { $modeArgs += "-PoolsOnly" }
+    $updateArgs = @($modeArgs)
+    if ($DryRun) { $updateArgs += "-DryRun" }
     $exitCode = Invoke-ChildScript -Name "更新遊戲資料" -ScriptName "update_game_data.ps1" -ExtraArguments $updateArgs
     if ($exitCode -ne 0) {
         Write-Log "更新失敗，略過 commit / push。"
@@ -71,7 +76,7 @@ try {
         return
     }
 
-    $exitCode = Invoke-ChildScript -Name "提交遊戲資料" -ScriptName "commit_game_data.ps1"
+    $exitCode = Invoke-ChildScript -Name "提交遊戲資料" -ScriptName "commit_game_data.ps1" -ExtraArguments $modeArgs
     if ($exitCode -ne 0) {
         Write-Log "Commit 失敗，略過 push。"
         return

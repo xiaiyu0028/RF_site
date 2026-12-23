@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
-    [string]$MessagePrefix = "chore(data): update game data"
+    [string]$MessagePrefix = "chore(data): update game data",
+    [switch]$PoolsOnly
 )
 
 $ErrorActionPreference = "Stop"
@@ -9,9 +10,16 @@ $dataFiles = @(
     "return_data_example/nation.json",
     "return_data_example/cities.json",
     "return_data_example/city_sites.json",
+    "return_data_example/gacha_pools.json",
     "return_data_example/update_metadata.json",
     "return_data_example/changelog.json"
 )
+if ($PoolsOnly) {
+    $dataFiles = @("return_data_example/gacha_pools.json")
+    if (-not $PSBoundParameters.ContainsKey("MessagePrefix")) {
+        $MessagePrefix = "chore(data): update gacha pools"
+    }
+}
 
 Push-Location $projectRoot
 try {
