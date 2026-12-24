@@ -13759,5 +13759,221 @@
         "nation_order": 90,
         "scarcity_icon": "/images/scarcity/icon/s_SSR.png",
         "no_weapon_image": "/images/weapon/w01X.png"
+    },
+    {
+        "actor_category_icon": "/images/actor_category/icon/cadre4.png",
+        "half_image": "/images/actor/half/bustFROC01.png",
+        "no_weapon_name": "言靈",
+        "id": 2338450,
+        "nation": "自由勢力",
+        "flag": "/images/home/flag/bigflag00FR.png",
+        "relation_exps": 0,
+        "nation_id": 9,
+        "scarcity_order": 1,
+        "level_cap": 80,
+        "scarcity_image": "/images/scarcity/image/b_SSR.png",
+        "level": 1,
+        "scarcity": "SSR",
+        "blood": 11000,
+        "offense": 1900,
+        "head_image": "/images/actor/head/avatarFROC01.png",
+        "active_skill": {
+            "activate_skill_point": 1,
+            "description": "回復我方全體幹部50~200%ATK的HP（隨機）。",
+            "image": "/images/active_skill/SKFROC01_1.png",
+            "level": "I",
+            "name": "庫帕拉之花"
+        },
+        "can_evolute": false,
+        "skill": 0,
+        "actor_category_order": 10,
+        "actor_category_decor": "/images/actor_category/decor/cadrecardPp.png",
+        "usable_weapon_ids": [],
+        "relation_level": 1,
+        "weapon": null,
+        "skill_percentage": 0,
+        "outfits": [
+            {
+                "id": 1180,
+                "image": "/images/actor/gif/tachieFROC01.gif",
+                "name": "依馮娜"
+            }
+        ],
+        "team": {
+            "alphabet_image": "",
+            "alphabet_in_team": "",
+            "id": null,
+            "position_in_team": "",
+            "power": 4,
+            "team_number": null,
+            "team_roman_number": null
+        },
+        "nation_icon": null,
+        "actor_prototype": {
+            "active_skills": [
+                {
+                    "activate_skill_point": 1,
+                    "background": "/images/actor_category/active_skill_background/Pp.png",
+                    "description": "回復我方全體幹部50~200%ATK的HP（隨機）。",
+                    "id": 1263,
+                    "image": "/images/active_skill/SKFROC01_1.png",
+                    "level": "I",
+                    "name": "庫帕拉之花"
+                }
+            ],
+            "actor_category": {
+                "font_color": "#94d5ec",
+                "id": 4,
+                "name": "宣傳家"
+            },
+            "blood_base_value": 11000,
+            "blood_elevation_value": 1000,
+            "description": "全名依馮娜．安德烈耶夫娜．卡利諾夫斯卡婭，父親是記者，母親是中學英文教師，在雙親的教育薰陶下最終成為了社民黨人。基於自己與家人的反政府立場，受人身安全顧慮所迫，在15歲生日前夕舉家搭火車離開祖國，越過西境抵達波蘭，在異鄉繼續學業。當時的她尚不知曉，日後的人生將與亞洲產生何種交會⋯⋯",
+            "ethnic_group": "白魯塞尼亞",
+            "family": "明斯克",
+            "has_visit_plot": false,
+            "id": 1076,
+            "name": "依馮娜",
+            "offense_base_value": 1900,
+            "offense_elevation_value": 200,
+            "origin": "自由勢力出身",
+            "relation_level_cap": 1,
+            "religion": "東儀天主教",
+            "religion_icon": "/images/religion/christianity_easterncatholic.png",
+            "sponsor": null,
+            "sponsor_gratitude": null,
+            "sponsor_image": null,
+            "talent_1": "故地之人 向大地極東開枝散葉",
+            "talent_2": "宣傳家成員ATK+80%<br/>哈薩克成員HP+70% 滿洲成員DEF+60%",
+            "vanguard": false,
+            "visitable_city": null,
+            "visitable_city_id": null
+        },
+        "passive_skills": [
+            {
+                "description": "宣傳家型成員攻擊力+5%",
+                "level": 10
+            },
+            {
+                "description": "宣傳家型成員攻擊力+10%哈薩克陣營成員血量+ 5%",
+                "level": 20
+            },
+            {
+                "description": "宣傳家型成員攻擊力+10% 滿洲陣營成員受到傷害-5%哈薩克陣營成員血量+ 5%",
+                "level": 30
+            },
+            {
+                "description": "宣傳家型成員攻擊力+15% 滿洲陣營成員受到傷害-5%哈薩克陣營成員血量+ 10%",
+                "level": 40
+            },
+            {
+                "description": "宣傳家型成員攻擊力+15% 滿洲陣營成員受到傷害-5%哈薩克陣營成員血量+ 10%",
+                "level": 50
+            },
+            {
+                "description": "宣傳家型成員攻擊力+20% 滿洲陣營成員受到傷害-10%哈薩克陣營成員血量+ 15%",
+                "level": 60
+            },
+            {
+                "description": "宣傳家型成員攻擊力+20% 滿洲陣營成員受到傷害-10%哈薩克陣營成員血量+ 15%",
+                "level": 70
+            },
+            {
+                "description": "宣傳家型成員攻擊力+25% 滿洲陣營成員受到傷害-15%哈薩克陣營成員血量+ 20%",
+                "level": 80
+            },
+            {
+                "description": "宣傳家型成員攻擊力+25% 滿洲陣營成員受到傷害-15%哈薩克陣營成員血量+ 20%",
+                "level": 90
+            },
+            {
+                "description": "宣傳家型成員攻擊力+30% 滿洲陣營成員受到傷害-15%哈薩克陣營成員血量+ 25%",
+                "level": 100
+            },
+            {
+                "description": "宣傳家型成員攻擊力+30% 滿洲陣營成員受到傷害-20%哈薩克陣營成員血量+ 25%",
+                "level": 110
+            },
+            {
+                "description": "宣傳家型成員攻擊力+35% 滿洲陣營成員受到傷害-20%哈薩克陣營成員血量+ 30%",
+                "level": 120
+            },
+            {
+                "description": "宣傳家型成員攻擊力+35% 滿洲陣營成員受到傷害-20%哈薩克陣營成員血量+ 30%",
+                "level": 130
+            },
+            {
+                "description": "宣傳家型成員攻擊力+40% 滿洲陣營成員受到傷害-25%哈薩克陣營成員血量+ 35%",
+                "level": 140
+            },
+            {
+                "description": "宣傳家型成員攻擊力+40% 滿洲陣營成員受到傷害-25%哈薩克陣營成員血量+ 35%",
+                "level": 150
+            },
+            {
+                "description": "宣傳家型成員攻擊力+45% 滿洲陣營成員受到傷害-30%哈薩克陣營成員血量+ 40%",
+                "level": 160
+            },
+            {
+                "description": "宣傳家型成員攻擊力+45% 滿洲陣營成員受到傷害-30%哈薩克陣營成員血量+ 40%",
+                "level": 170
+            },
+            {
+                "description": "宣傳家型成員攻擊力+50% 滿洲陣營成員受到傷害-35%哈薩克陣營成員血量+ 45%",
+                "level": 180
+            },
+            {
+                "description": "宣傳家型成員攻擊力+50% 滿洲陣營成員受到傷害-35%哈薩克陣營成員血量+ 45%",
+                "level": 190
+            },
+            {
+                "description": "宣傳家型成員攻擊力+55% 滿洲陣營成員受到傷害-35%哈薩克陣營成員血量+ 50%",
+                "level": 200
+            },
+            {
+                "description": "宣傳家型成員攻擊力+55% 滿洲陣營成員受到傷害-40%哈薩克陣營成員血量+ 50%",
+                "level": 210
+            },
+            {
+                "description": "宣傳家型成員攻擊力+60% 滿洲陣營成員受到傷害-40%哈薩克陣營成員血量+ 55%",
+                "level": 220
+            },
+            {
+                "description": "宣傳家型成員攻擊力+60% 滿洲陣營成員受到傷害-45%哈薩克陣營成員血量+ 55%",
+                "level": 230
+            },
+            {
+                "description": "宣傳家型成員攻擊力+65% 滿洲陣營成員受到傷害-45%哈薩克陣營成員血量+ 60%",
+                "level": 240
+            },
+            {
+                "description": "宣傳家型成員攻擊力+65% 滿洲陣營成員受到傷害-50%哈薩克陣營成員血量+ 60%",
+                "level": 250
+            },
+            {
+                "description": "宣傳家型成員攻擊力+70% 滿洲陣營成員受到傷害-50%哈薩克陣營成員血量+ 60%",
+                "level": 260
+            },
+            {
+                "description": "宣傳家型成員攻擊力+70% 滿洲陣營成員受到傷害-55%哈薩克陣營成員血量+ 65%",
+                "level": 270
+            },
+            {
+                "description": "宣傳家型成員攻擊力+75% 滿洲陣營成員受到傷害-55%哈薩克陣營成員血量+ 65%",
+                "level": 280
+            },
+            {
+                "description": "宣傳家型成員攻擊力+75% 滿洲陣營成員受到傷害-60%哈薩克陣營成員血量+ 65%",
+                "level": 290
+            },
+            {
+                "description": "宣傳家型成員攻擊力+80% 滿洲陣營成員受到傷害-60%哈薩克陣營成員血量+ 70%",
+                "level": 300
+            }
+        ],
+        "gif_image": "/images/actor/gif/tachieFROC01.gif",
+        "nation_order": 100,
+        "scarcity_icon": "/images/scarcity/icon/s_SSR.png",
+        "no_weapon_image": "/images/weapon/w01X.png"
     }
 ]

@@ -502,5 +502,12 @@
         "visitable_city_id": null,
         "visitable_city": null,
         "relation_level_cap": 1
+    },
+    "依馮娜": {
+        "name": "依馮娜",
+        "has_visit_plot": false,
+        "visitable_city_id": null,
+        "visitable_city": null,
+        "relation_level_cap": 1
     }
 }
