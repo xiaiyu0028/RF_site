@@ -1,9 +1,11 @@
 ﻿<#
 給 Windows 工作排程器使用的包裝腳本：
   1. 執行 update_game_data.ps1 抓取最新國策 / 城鎮 / 城內地點資料
-  2. 成功才執行 commit_game_data.ps1
-  3. git push 到遠端（push 後 GitHub Pages 會自動部署）；加上 -NoPush 則只 commit 在本機
-加上 -PoolsOnly 則只更新並提交卡池（每週日的排程用，因為新 PU 池多半在週末開始）。
+  2. 執行 download_images.py 從遊戲 media server 補齊缺少的圖片；
+     失敗不影響資料上線，但最後會以非 0 結束碼離開並發通知
+  3. 執行 commit_game_data.ps1（第 1 步失敗就不執行）
+  4. git push 到遠端（push 後 GitHub Pages 會自動部署）；加上 -NoPush 則只 commit 在本機
+加上 -PoolsOnly 則只更新並提交卡池與圖片（每週日的排程用，因為新 PU 池多半在週末開始）。
 加上 -DryRun 則只驗證抓取結果，不寫檔、不 commit，適合測試排程設定。
 所有輸出寫入 logs/update_yyyyMMdd_HHmmss.log，失敗時以非 0 結束碼離開，
 工作排程器的「上次執行結果」即可看出成敗。
@@ -59,6 +61,7 @@ function Invoke-ChildScript {
 
 Push-Location $projectRoot
 $exitCode = 0
+$imageExitCode = 0
 try {
     Write-Log ("===== RF 遊戲資料排程更新 {0:yyyy-MM-dd HH:mm:ss} =====" -f (Get-Date))
 
@@ -71,12 +74,24 @@ try {
         Write-Log "更新失敗，略過 commit / push。"
         return
     }
+
+    $venvPython = Join-Path $projectRoot ".venv\Scripts\python.exe"
+    $python = if (Test-Path $venvPython) { $venvPython } else { "python" }
+    $imageArgs = @((Join-Path $PSScriptRoot "download_images.py"))
+    if ($DryRun) { $imageArgs += "--dry-run" }
+    $imageExitCode = Invoke-Step -Name "補齊圖片" -FilePath $python -Arguments $imageArgs
+    if ($imageExitCode -ne 0) {
+        Write-Log "部分圖片沒有補齊，資料仍會照常提交；下次執行會再試。"
+    }
+
     if ($DryRun) {
         Write-Log "DryRun 模式：只驗證，不 commit / push。"
         return
     }
 
-    $exitCode = Invoke-ChildScript -Name "提交遊戲資料" -ScriptName "commit_game_data.ps1" -ExtraArguments $modeArgs
+    # 角色資料由 update_actor_data.ps1 手動更新，排程不代為提交，以免把還沒檢查的內容推上線
+    $commitArgs = if ($PoolsOnly) { @("-PoolsOnly") } else { @("-GameOnly") }
+    $exitCode = Invoke-ChildScript -Name "提交遊戲資料" -ScriptName "commit_game_data.ps1" -ExtraArguments $commitArgs
     if ($exitCode -ne 0) {
         Write-Log "Commit 失敗，略過 push。"
         return
@@ -97,6 +112,7 @@ try {
     $exitCode = 1
 } finally {
     Pop-Location
+    if ($exitCode -eq 0) { $exitCode = $imageExitCode }
     Write-Log ""
     Write-Log ("===== 結束，結束碼 {0} =====" -f $exitCode)
 

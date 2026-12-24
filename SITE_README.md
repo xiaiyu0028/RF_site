@@ -121,6 +121,15 @@ git diff -- return_data_example/nation.json return_data_example/cities.json retu
 git push
 ```
 
+#### 更新角色資料與圖片
+
+```powershell
+.\scripts\update_actor_data.ps1
+git push
+```
+
+會依序抓取角色、解析並記錄變動、從遊戲 media server 補齊缺少的圖片，最後 commit。中途失敗可加 `-SkipFetch` 接續；加 `-NoCommit` 則只更新檔案。圖片轉檔需要 ffmpeg。
+
 #### 可選：每週 Windows 工作排程器
 
 以下指令會建立每週三 18:17 的本機工作排程器；它只更新檔案，**不會** commit 或 push：
