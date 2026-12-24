@@ -77,6 +77,7 @@ def build_parsed_actors(actors: list[dict[str, Any]]) -> dict[str, dict[str, Any
             "nation": actor.get("nation"),
             "actor_category": (proto.get("actor_category") or {}).get("name"),
             "weapon_name": actor.get("no_weapon_name"),
+            "relation_level_cap": proto.get("relation_level_cap"),  # 羈絆上限，前端用來算等級上限
         }
     return parsed
 

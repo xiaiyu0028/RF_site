@@ -14,14 +14,6 @@ from typing import Dict, List, Tuple
 Actor = namedtuple('Actor', ['name', 'scarcity', 'category', 'nation', 'level', 'weapon_type', 'self_effect', 'cat_buff', 'nat_buff'])
 
 
-def floor_to_10(n: int) -> int:
-    try:
-        n = int(n)
-    except Exception:
-        return 0
-    return n - (n % 10)
-
-
 def load_parsed_actors(base_dir: str) -> Dict:
     """
     Load parsed actors JSON from likely locations.
@@ -39,9 +31,10 @@ def load_parsed_actors(base_dir: str) -> Dict:
 
 def get_effect_at_level(effect_map: Dict, level: int) -> Dict:
     """
-    Return effect dict at exact level if present, else empty dict.
+    Return the highest passive tier not above level, else empty dict.
     """
-    return effect_map.get(str(level), {}) if effect_map else {}
+    tiers = [int(tier) for tier in effect_map or {} if int(tier) <= level]
+    return effect_map[str(max(tiers))] if tiers else {}
 
 
 def zero_stat():
@@ -71,16 +64,7 @@ def cal_power(effects: Dict[str, float], scarcity: str, level: int, weapon: str)
         '雞腿': 9.5,
         '保定': 10.0,
     }
-    # Apply rarity level caps (match calculate_power.py)
-    if scarcity == "R":
-        level = min(level, 90)
-    elif scarcity == "SR":
-        level = min(level, 160)
-    elif scarcity == "SSR":
-        level = min(level, 300)
-    # Floor to nearest lower multiple of 10 when computing power
-    # level = floor_to_10(level)
-
+    # level 已在 build_actors 依「稀有度上限 + 羈絆加成」限制
     multiplier = power_multiplier.get(scarcity, 1.0)
     weapon_mult = weapon_multiplier.get(weapon, 1.0)
     atk = float(effects.get('atk', 0) or 0)
@@ -110,11 +94,9 @@ def build_actors(parsed: Dict, level: int, rarity_filter: List[str]) -> List[Act
         actor_nation = data.get('nation')
         weapon_type = data.get('weapon_name')  # 直接從 JSON 讀取
         passive = data.get('parsed_passive_skills') or {}
-        # Determine effective level: if level <= 0, use rarity cap; otherwise clamp to cap
-        cap = rarity_cap(scarcity)
+        # 等級上限 = 稀有度上限 + 羈絆加成（每級 +5）；level <= 0 時直接用上限
+        cap = rarity_cap(scarcity) + 5 * max((data.get('relation_level_cap') or 1) - 1, 0)
         effective_level = cap if (level is None or level <= 0) else min(level, cap)
-        # Floor to multiple of 10 for passive lookup
-        effective_level = floor_to_10(effective_level)
         effect = get_effect_at_level(passive, effective_level)
         self_effect = dict(effect.get('self') or {})
         # Normalize to floats and ensure keys exist

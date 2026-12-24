@@ -331,7 +331,7 @@
                 </div>
                 <div class="actor-input-group">
                     <label>等級</label>
-                    <input type="number" class="form-control" id="level-${id}" min="1" max="300" value="160" placeholder="等級">
+                    <input type="number" class="form-control" id="level-${id}" min="1" max="305" value="160" placeholder="等級">
                 </div>
                 <div class="actor-input-group" style="display: flex; flex-direction: row; align-items: center; gap: 5px; margin-top: 25px;">
                     <input type="checkbox" id="costume-${id}" style="width: 20px; height: 20px;">
@@ -386,16 +386,20 @@
             }
         }
 
-        // 稀有度等級上限；被動與戰力要用同一個等級，否則超過上限時會查不到被動
+        // 等級上限 = 稀有度上限 + 羈絆加成（羈絆從 1 級起，每升一級上限 +5）
         const LEVEL_CAP = { R: 90, SR: 160, SSR: 300 };
-        function clampLevel(level, scarcity) {
-            return Math.min(level, LEVEL_CAP[scarcity] || level);
+        const BOND_LEVEL_STEP = 5;
+        function getLevelCap(actorData) {
+            const bondLevels = Math.max((actorData.relation_level_cap || 1) - 1, 0);
+            return (LEVEL_CAP[actorData.scarcity] || LEVEL_CAP.R) + bondLevels * BOND_LEVEL_STEP;
         }
 
-        // 取 10 的倍數
-        function floorTo10(n) {
-            n = parseInt(n || 0);
-            return n - (n % 10);
+        // 生效的被動等級：不超過角色等級的最高一階（亨利可到 105 等，但被動只到 90）
+        function getPassiveLevel(actorData, level) {
+            const tiers = actorData.parsed_passive_skills
+                ? Object.keys(actorData.parsed_passive_skills).map(Number)
+                : (actorData.passive_skills || []).map(skill => skill.level);
+            return Math.max(0, ...tiers.filter(tier => tier <= level));
         }
 
         // 解析被動技能字串
@@ -484,7 +488,7 @@
                 if (!actor.name || !parsedActors[actor.name]) return;
 
                 const actorData = parsedActors[actor.name];
-                const activeLevel = floorTo10(actor.level);
+                const activeLevel = getPassiveLevel(actorData, actor.level);
                 const activeEffect = getActivePassiveSkill(actorData, activeLevel);
                 const costumeMultiplier = actor.hasCostume ? 1.2 : 1.0;
 
@@ -534,9 +538,6 @@
                 '保定': 10.0
             };
 
-            // 稀有度等級上限
-            level = clampLevel(level, scarcity);
-
             const multiplier = powerMultiplier[scarcity] || 1.0;
             const weaponMult = weaponMultiplier[weapon] || 1.0;
             const atkBonus = effects.atk || 0;
@@ -578,13 +579,12 @@
                         const hasCostume = costumeElement ? costumeElement.checked : false;
 
                         if (name && parsedActors[name]) {
-                            const scarcity = parsedActors[name].scarcity || 'R';
                             actors.push({
                                 name: name,
-                                level: clampLevel(level, scarcity),
+                                level: Math.min(level, getLevelCap(parsedActors[name])),
                                 weapon: weapon,
                                 hasCostume: hasCostume,
-                                scarcity: scarcity
+                                scarcity: parsedActors[name].scarcity || 'R'
                             });
                         } else if (name) {
                             unknownNames.push(name);
@@ -622,7 +622,7 @@
                         const selfEffects = { atk: 0, def: 0, hp: 0 };
 
                         // 獲取自身被動效果
-                        const effLevel = floorTo10(actor.level);
+                        const effLevel = getPassiveLevel(actorData, actor.level);
                         const activeEffect = getActivePassiveSkill(actorData, effLevel);
                         const costumeMultiplier = actor.hasCostume ? 1.2 : 1.0;
 

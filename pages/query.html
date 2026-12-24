@@ -180,7 +180,7 @@
                             <div id="teamNationSummary"></div>
                             <div class="filter-chip-list" style="margin-bottom: 12px;">
                                 <button type="button" class="filter-chip active" data-team-mode="current">當下等級上限</button>
-                                <button type="button" class="filter-chip" data-team-mode="max">滿級上限（SSR 300／SR 160／R 90）</button>
+                                <button type="button" class="filter-chip" data-team-mode="max">滿級上限（SSR 300／SR 160／R 90，加上羈絆加成）</button>
                             </div>
                             <label style="display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px; cursor: pointer;">
                                 <input type="checkbox" id="teamRestrictWeapons" checked>
@@ -994,6 +994,7 @@
                 name: actor.actor_prototype?.name || actor.name || '未知',
                 level: actor.level || 1,
                 levelCap: actor.level_cap || actor.levelCap || '-',
+                relationLevel: actor.relation_level || 1,
                 scarcity: normalizeScarcity(actor.scarcity),
                 role: actor.actor_prototype?.actor_category?.name || actor.role || '未知',
                 equipped: actor.weapon?.weapon_prototype?.name || actor.equipped || '無',
@@ -1279,6 +1280,7 @@
         // 計算邏輯見 js/team-optimizer-worker.js
         // ──────────────────────────────────
         const TEAM_RARITY_CAP = { SSR: 300, SR: 160, R: 90 };
+        const BOND_LEVEL_STEP = 5;  // 羈絆從 1 級起，每升一級等級上限 +5
         const STAR_OUTFIT_MULT = 1.2;
         const TEAM_MODE_LABEL = { current: '當下等級上限', max: '滿級上限' };
         let parsedActorsPromise = null;
@@ -1427,30 +1429,44 @@
             return document.getElementById('teamUsePieces').checked ? actorPieces.get(name) || 0 : 0;
         }
 
-        // 玩家角色 → worker 輸入；current 用角色當下的等級上限，max 用稀有度滿級
+        function getBondBonus(relationLevel) {
+            return Math.max((Number(relationLevel) || 1) - 1, 0) * BOND_LEVEL_STEP;
+        }
+
+        // 扣掉羈絆加成後的突破上限。level_cap 是否已含羈絆加成還沒有實例可查，
+        // 所以對齊到突破階梯（80／135／190…），兩種情況都能得到同一階
+        function getBreakCap(cap, scarcity, bond) {
+            const ladder = GACHA_LADDER[scarcity];
+            if (!bond || !ladder) return cap;
+            const steps = Math.max(0, Math.ceil((cap - bond - ladder.start) / ladder.step));
+            return ladder.start + steps * ladder.step;
+        }
+
+        // 玩家角色 → worker 輸入；current 用角色當下的等級上限與羈絆，max 用稀有度滿級與羈絆上限
         function buildTeamRoster(parsed, mode) {
             const byName = new Map();
             ownedCharacters.forEach(char => {
                 const cap = parseInt(char.levelCap, 10) || parseInt(char.level, 10) || 1;
                 const prev = byName.get(char.name);
-                if (!prev || cap > prev.cap) byName.set(char.name, { name: char.name, cap, star: char.hasStarOutfit, wearing: char.wearsStarOutfit });
+                if (!prev || cap > prev.cap) byName.set(char.name, { name: char.name, cap, relationLevel: char.relationLevel, star: char.hasStarOutfit, wearing: char.wearsStarOutfit });
             });
             const roster = [];
             const unknown = [];
-            byName.forEach(({ name, cap, star, wearing }) => {
+            byName.forEach(({ name, cap, relationLevel, star, wearing }) => {
                 const data = parsed[name];
                 if (!data) {
                     unknown.push(name);
                     return;
                 }
                 const rarityCap = TEAM_RARITY_CAP[data.scarcity] || 160;
-                const nowCap = Math.min(cap, rarityCap);
+                const bond = getBondBonus(mode === 'max' ? data.relation_level_cap : relationLevel);
+                const breakCap = Math.min(getBreakCap(cap, data.scarcity, bond), rarityCap);
                 const step = GACHA_LADDER[data.scarcity]?.step || 0;
                 // 祕笈只用到滿級為止，多的不算
                 const piecesUsed = mode === 'max' || !step ? 0
-                    : Math.min(getUsablePieces(name), Math.ceil((rarityCap - nowCap) / step));
-                const level = mode === 'max' ? rarityCap : Math.min(nowCap + piecesUsed * step, rarityCap);
-                roster.push({ ...toTeamActor(name, data, level, star), nowCap, piecesUsed, star, needsOutfit: star && !wearing });
+                    : Math.min(getUsablePieces(name), Math.ceil((rarityCap - breakCap) / step));
+                const level = (mode === 'max' ? rarityCap : Math.min(breakCap + piecesUsed * step, rarityCap)) + bond;
+                roster.push({ ...toTeamActor(name, data, level, star), bond, nowCap: breakCap + bond, piecesUsed, star, needsOutfit: star && !wearing });
             });
             return { roster, unknown };
         }
@@ -1463,8 +1479,10 @@
 
         // star：擁有 ★ 造型，自身與給隊友的被動都 ×1.2（同計算器的「裝備造型」）
         function toTeamActor(name, data, level, star = false) {
-            const effectLevel = level - (level % 10);
-            const effect = (data.parsed_passive_skills || {})[String(effectLevel)] || {};
+            // 生效的是不超過角色等級的最高一階被動（同計算器的 getPassiveLevel）
+            const passives = data.parsed_passive_skills || {};
+            const effectLevel = Math.max(0, ...Object.keys(passives).map(Number).filter(tier => tier <= level));
+            const effect = passives[String(effectLevel)] || {};
             return {
                 name,
                 level,
@@ -1483,8 +1501,10 @@
             Object.entries(parsed).forEach(([name, data]) => {
                 const ladder = GACHA_LADDER[data.scarcity];
                 if (!ladder || data.scarcity === 'R') return;  // R 很容易抽滿，不列入建議
-                const max = TEAM_RARITY_CAP[data.scarcity];
                 const index = ownedIndex.has(name) ? ownedIndex.get(name) : -1;
+                // 抽卡不會提升羈絆：已持有的沿用目前羈絆，未持有的從 1 級算；滿級模式才算到羈絆上限
+                const bond = index >= 0 ? roster[index].bond : mode === 'max' ? getBondBonus(data.relation_level_cap) : 0;
+                const max = TEAM_RARITY_CAP[data.scarcity] + bond;
                 const cap = index >= 0 ? roster[index].level : 0;
                 if (cap >= max) return;
                 // 沒有本體卻有祕笈時，抽到本體就能馬上接著突破

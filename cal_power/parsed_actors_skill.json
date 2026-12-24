@@ -127,6 +127,7 @@
         "nation": "自由勢力",
         "actor_category": "間諜",
         "weapon_name": "重擊",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -2688,6 +2689,7 @@
         "nation": "紅軍",
         "actor_category": "游擊隊",
         "weapon_name": "爆裂",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -5249,6 +5251,7 @@
         "nation": "自由勢力",
         "actor_category": "宣傳家",
         "weapon_name": "言靈",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -7810,6 +7813,7 @@
         "nation": "紅軍",
         "actor_category": "資助者",
         "weapon_name": "言靈",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -10371,6 +10375,7 @@
         "nation": "滿洲",
         "actor_category": "宣傳家",
         "weapon_name": "言靈",
+        "relation_level_cap": 2,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -12876,6 +12881,7 @@
         "nation": "臺灣",
         "actor_category": "游擊隊",
         "weapon_name": "刀劍",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -14247,6 +14253,7 @@
         "nation": "滿洲",
         "actor_category": "游擊隊",
         "weapon_name": "槍械",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -15674,6 +15681,7 @@
         "nation": "哈薩克",
         "actor_category": "間諜",
         "weapon_name": "刀劍",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -18235,6 +18243,7 @@
         "nation": "反賊聯盟",
         "actor_category": "游擊隊",
         "weapon_name": "爆裂",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -20740,6 +20749,7 @@
         "nation": "自由勢力",
         "actor_category": "間諜",
         "weapon_name": "暗器",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -22111,6 +22121,7 @@
         "nation": "香港",
         "actor_category": "間諜",
         "weapon_name": "弓弩",
+        "relation_level_cap": 2,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -23538,6 +23549,7 @@
         "nation": "自由勢力",
         "actor_category": "游擊隊",
         "weapon_name": "重擊",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -26043,6 +26055,7 @@
         "nation": "香港",
         "actor_category": "資助者",
         "weapon_name": "槍械",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -27470,6 +27483,7 @@
         "nation": "臺灣",
         "actor_category": "資助者",
         "weapon_name": "弓弩",
+        "relation_level_cap": 2,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -30031,6 +30045,7 @@
         "nation": "紅軍",
         "actor_category": "宣傳家",
         "weapon_name": "爆裂",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -32592,6 +32607,7 @@
         "nation": "反賊聯盟",
         "actor_category": "宣傳家",
         "weapon_name": "刀劍",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -35153,6 +35169,7 @@
         "nation": "自由勢力",
         "actor_category": "資助者",
         "weapon_name": "爆裂",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -37714,6 +37731,7 @@
         "nation": "自由勢力",
         "actor_category": "資助者",
         "weapon_name": "槍械",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -40275,6 +40293,7 @@
         "nation": "自由勢力",
         "actor_category": "間諜",
         "weapon_name": "暗器",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -42836,6 +42855,7 @@
         "nation": "自由勢力",
         "actor_category": "間諜",
         "weapon_name": "刀劍",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -45397,6 +45417,7 @@
         "nation": "蒙古",
         "actor_category": "間諜",
         "weapon_name": "匕首",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -47958,6 +47979,7 @@
         "nation": "自由勢力",
         "actor_category": "間諜",
         "weapon_name": "匕首",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -50519,6 +50541,7 @@
         "nation": "藏國",
         "actor_category": "游擊隊",
         "weapon_name": "弓弩",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -53080,6 +53103,7 @@
         "nation": "香港",
         "actor_category": "游擊隊",
         "weapon_name": "刀劍",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -55641,6 +55665,7 @@
         "nation": "自由勢力",
         "actor_category": "游擊隊",
         "weapon_name": "匕首",
+        "relation_level_cap": 2,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -58202,6 +58227,7 @@
         "nation": "自由勢力",
         "actor_category": "游擊隊",
         "weapon_name": "刀劍",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -60707,6 +60733,7 @@
         "nation": "反賊聯盟",
         "actor_category": "宣傳家",
         "weapon_name": "言靈",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -62078,6 +62105,7 @@
         "nation": "維吾爾",
         "actor_category": "宣傳家",
         "weapon_name": "言靈",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -63449,6 +63477,7 @@
         "nation": "滿洲",
         "actor_category": "資助者",
         "weapon_name": "槍械",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -64820,6 +64849,7 @@
         "nation": "臺灣",
         "actor_category": "資助者",
         "weapon_name": "槍械",
+        "relation_level_cap": 2,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -66191,6 +66221,7 @@
         "nation": "蒙古",
         "actor_category": "資助者",
         "weapon_name": "弓弩",
+        "relation_level_cap": 2,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -67562,6 +67593,7 @@
         "nation": "藏國",
         "actor_category": "資助者",
         "weapon_name": "刀劍",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -68933,6 +68965,7 @@
         "nation": "紅軍",
         "actor_category": "間諜",
         "weapon_name": "爆裂",
+        "relation_level_cap": 2,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -70304,6 +70337,7 @@
         "nation": "藏國",
         "actor_category": "間諜",
         "weapon_name": "匕首",
+        "relation_level_cap": 2,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -71675,6 +71709,7 @@
         "nation": "紅軍",
         "actor_category": "間諜",
         "weapon_name": "暗器",
+        "relation_level_cap": 2,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -73046,6 +73081,7 @@
         "nation": "反賊聯盟",
         "actor_category": "間諜",
         "weapon_name": "匕首",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -74417,6 +74453,7 @@
         "nation": "維吾爾",
         "actor_category": "間諜",
         "weapon_name": "匕首",
+        "relation_level_cap": 2,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -75788,6 +75825,7 @@
         "nation": "紅軍",
         "actor_category": "游擊隊",
         "weapon_name": "刀劍",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -77159,6 +77197,7 @@
         "nation": "蒙古",
         "actor_category": "游擊隊",
         "weapon_name": "刀劍",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -78502,6 +78541,7 @@
         "nation": "哈薩克",
         "actor_category": "宣傳家",
         "weapon_name": "言靈",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -79278,6 +79318,7 @@
         "nation": "自由勢力",
         "actor_category": "資助者",
         "weapon_name": "刀劍",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -80058,6 +80099,7 @@
         "nation": "自由勢力",
         "actor_category": "資助者",
         "weapon_name": "槍械",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -80915,6 +80957,7 @@
         "nation": "滿洲",
         "actor_category": "間諜",
         "weapon_name": "爆裂",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -81691,6 +81734,7 @@
         "nation": "反賊聯盟",
         "actor_category": "游擊隊",
         "weapon_name": "刀劍",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -82467,6 +82511,7 @@
         "nation": "香港",
         "actor_category": "游擊隊",
         "weapon_name": "重擊",
+        "relation_level_cap": 4,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -83271,6 +83316,7 @@
         "nation": "哈薩克",
         "actor_category": "資助者",
         "weapon_name": "重擊",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -84618,6 +84664,7 @@
         "nation": "蒙古",
         "actor_category": "宣傳家",
         "weapon_name": "言靈",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -85479,6 +85526,7 @@
         "nation": "藏國",
         "actor_category": "宣傳家",
         "weapon_name": "槍械",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -86364,6 +86412,7 @@
         "nation": "自由勢力",
         "actor_category": "宣傳家",
         "weapon_name": "言靈",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -87735,6 +87784,7 @@
         "nation": "自由勢力",
         "actor_category": "宣傳家",
         "weapon_name": "法器",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -89162,6 +89212,7 @@
         "nation": "自由勢力",
         "actor_category": "宣傳家",
         "weapon_name": "言靈",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -91723,6 +91774,7 @@
         "nation": "反賊聯盟",
         "actor_category": "資助者",
         "weapon_name": "法器",
+        "relation_level_cap": 2,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -94284,6 +94336,7 @@
         "nation": "臺灣",
         "actor_category": "間諜",
         "weapon_name": "法器",
+        "relation_level_cap": 2,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -96789,6 +96842,7 @@
         "nation": "維吾爾",
         "actor_category": "游擊隊",
         "weapon_name": "槍械",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -98216,6 +98270,7 @@
         "nation": "維吾爾",
         "actor_category": "資助者",
         "weapon_name": "爆裂",
+        "relation_level_cap": 2,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -100721,6 +100776,7 @@
         "nation": "臺灣",
         "actor_category": "宣傳家",
         "weapon_name": "言靈",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -102092,6 +102148,7 @@
         "nation": "哈薩克",
         "actor_category": "游擊隊",
         "weapon_name": "槍械",
+        "relation_level_cap": 2,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -103463,6 +103520,7 @@
         "nation": "自由勢力",
         "actor_category": "游擊隊",
         "weapon_name": "槍械",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -104834,6 +104892,7 @@
         "nation": "自由勢力",
         "actor_category": "資助者",
         "weapon_name": "爆裂",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -106261,6 +106320,7 @@
         "nation": "自由勢力",
         "actor_category": "間諜",
         "weapon_name": "槍械",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -108822,6 +108882,7 @@
         "nation": "香港",
         "actor_category": "宣傳家",
         "weapon_name": "爆裂",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -111383,6 +111444,7 @@
         "nation": "自由勢力",
         "actor_category": "資助者",
         "weapon_name": "重擊",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -113944,6 +114006,7 @@
         "nation": "反賊聯盟",
         "actor_category": "宣傳家",
         "weapon_name": "暗器",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -116505,6 +116568,7 @@
         "nation": "滿洲",
         "actor_category": "游擊隊",
         "weapon_name": "槍械",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -119066,6 +119130,7 @@
         "nation": "紅軍",
         "actor_category": "資助者",
         "weapon_name": "刀劍",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -121627,6 +121692,7 @@
         "nation": "紅軍",
         "actor_category": "宣傳家",
         "weapon_name": "言靈",
+        "relation_level_cap": 2,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -124188,6 +124254,7 @@
         "nation": "維吾爾",
         "actor_category": "宣傳家",
         "weapon_name": "言靈",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -126749,6 +126816,7 @@
         "nation": "紅軍",
         "actor_category": "間諜",
         "weapon_name": "法器",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -129310,6 +129378,7 @@
         "nation": "自由勢力",
         "actor_category": "游擊隊",
         "weapon_name": "法器",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -131871,6 +131940,7 @@
         "nation": "紅軍",
         "actor_category": "游擊隊",
         "weapon_name": "槍械",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -134432,6 +134502,7 @@
         "nation": "自由勢力",
         "actor_category": "資助者",
         "weapon_name": "法器",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -136993,6 +137064,7 @@
         "nation": "反賊聯盟",
         "actor_category": "宣傳家",
         "weapon_name": "言靈",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
@@ -139554,6 +139626,7 @@
         "nation": "自由勢力",
         "actor_category": "宣傳家",
         "weapon_name": "言靈",
+        "relation_level_cap": 1,
         "parsed_passive_skills": {
             "10": {
                 "self": {
