@@ -833,6 +833,12 @@
         // ──────────────────────────────────
         // Base power calculation (reused from base calculator)
         // ──────────────────────────────────
+        // 稀有度等級上限；被動與戰力要用同一個等級，否則超過上限時會查不到被動
+        const LEVEL_CAP = { R: 90, SR: 160, SSR: 300 };
+        function clampLevel(level, scarcity) {
+            return Math.min(level, LEVEL_CAP[scarcity] || level);
+        }
+
         function floorTo10(n) {
             n = parseInt(n || 0);
             return n - (n % 10);
@@ -933,9 +939,7 @@
                 '高等': 5.0, '限定': 2.5, '排名': 7.0,
                 '庚子': 8.0, '雞腿': 9.5, '保定': 10.0
             };
-            if (scarcity === 'R') level = Math.min(level, 90);
-            else if (scarcity === 'SR') level = Math.min(level, 160);
-            else if (scarcity === 'SSR') level = Math.min(level, 300);
+            level = clampLevel(level, scarcity);
 
             const multiplier = powerMultiplier[scarcity] || 1.0;
             const weaponMult = weaponMultiplier[weapon] || 1.0;
@@ -978,9 +982,10 @@
                         const hasCostume = costumeElement ? costumeElement.checked : false;
 
                         if (name && parsedActors[name]) {
+                            const scarcity = parsedActors[name].scarcity || 'R';
                             actors.push({
-                                name, level, weapon, hasCostume,
-                                scarcity: parsedActors[name].scarcity || 'R'
+                                name, weapon, hasCostume, scarcity,
+                                level: clampLevel(level, scarcity)
                             });
                         } else if (name) {
                             unknownNames.push(name);

@@ -86,4 +86,4 @@ Python 依賴見 `requirements-data-update.txt`；`scripts/update_game_data.ps1`
 
 - **不要把帳密進版控**。`cal_power/config.json` 內含明文帳密且**未被 .gitignore 涵蓋**——不要 `git add` 它，也不要把它的內容貼進輸出。Python 腳本一律從環境變數或 CLI 參數取得憑證。
 - GitHub Actions 只做部署，**不會**登入遊戲或抓資料；所有資料更新都是本機執行後 commit。
-- `cal_power/` 內另有一批離線分析腳本（`calculate_power.py`、`find_top_teams.py`、`generate_standalone.py`、`test_teams.json`、各種 `top_teams*.csv/json`），它們與網站無關，是自用的隊伍搜尋工具；`power_calculator_standalone.html` 是把資料內嵌的單檔版本，`generate_standalone.py` 產生。
+- `cal_power/` 內另有一批離線分析腳本（`calculate_power.py`、`find_top_teams.py`、`test_teams.json`、各種 `top_teams*.csv/json`），它們與網站無關，是自用的隊伍搜尋工具。
