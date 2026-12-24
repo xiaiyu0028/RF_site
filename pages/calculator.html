@@ -386,6 +386,12 @@
             }
         }
 
+        // 稀有度等級上限；被動與戰力要用同一個等級，否則超過上限時會查不到被動
+        const LEVEL_CAP = { R: 90, SR: 160, SSR: 300 };
+        function clampLevel(level, scarcity) {
+            return Math.min(level, LEVEL_CAP[scarcity] || level);
+        }
+
         // 取 10 的倍數
         function floorTo10(n) {
             n = parseInt(n || 0);
@@ -529,9 +535,7 @@
             };
 
             // 稀有度等級上限
-            if (scarcity === 'R') level = Math.min(level, 90);
-            else if (scarcity === 'SR') level = Math.min(level, 160);
-            else if (scarcity === 'SSR') level = Math.min(level, 300);
+            level = clampLevel(level, scarcity);
 
             const multiplier = powerMultiplier[scarcity] || 1.0;
             const weaponMult = weaponMultiplier[weapon] || 1.0;
@@ -574,12 +578,13 @@
                         const hasCostume = costumeElement ? costumeElement.checked : false;
 
                         if (name && parsedActors[name]) {
+                            const scarcity = parsedActors[name].scarcity || 'R';
                             actors.push({
                                 name: name,
-                                level: level,
+                                level: clampLevel(level, scarcity),
                                 weapon: weapon,
                                 hasCostume: hasCostume,
-                                scarcity: parsedActors[name].scarcity || 'R'
+                                scarcity: scarcity
                             });
                         } else if (name) {
                             unknownNames.push(name);
