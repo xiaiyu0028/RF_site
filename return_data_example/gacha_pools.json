@@ -1,6 +1,371 @@
 {
-  "updated_at": "2026-12-23T09:57:17.020054+00:00",
+  "updated_at": "2026-12-24T12:23:14.238602+00:00",
   "pools": [
+    {
+      "id": 773,
+      "name": "別洛韋日森林",
+      "nation_id": null,
+      "alliance_id": null,
+      "limited_time": true,
+      "original": false,
+      "valid_from": "2026-12-24T12:00:00Z",
+      "valid_to": "2027-02-07T16:00:00Z",
+      "feature_actor": "依馮娜",
+      "feature_image": "/images/actor/gif/tachieFROC01.gif",
+      "feature_description": "SSR 白俄羅斯少女",
+      "picks": [
+        {
+          "name": "依馮娜",
+          "scarcity": "SSR",
+          "nation_id": 9,
+          "probability": 1.1,
+          "mark_up": false
+        },
+        {
+          "name": "仙姑",
+          "scarcity": "SSR",
+          "nation_id": 2,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "伊斯坎德爾",
+          "scarcity": "SSR",
+          "nation_id": 5,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "六朝",
+          "scarcity": "SSR",
+          "nation_id": 9,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "卡姆蘭",
+          "scarcity": "SSR",
+          "nation_id": 9,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "嘉欣",
+          "scarcity": "SSR",
+          "nation_id": 3,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "嘎瓦",
+          "scarcity": "SSR",
+          "nation_id": 9,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "希拉雅",
+          "scarcity": "SSR",
+          "nation_id": 9,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "忽蘭",
+          "scarcity": "SSR",
+          "nation_id": 8,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "拜拉姆",
+          "scarcity": "SSR",
+          "nation_id": 9,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "未央",
+          "scarcity": "SSR",
+          "nation_id": 9,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "杏仁",
+          "scarcity": "SSR",
+          "nation_id": 10,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "樂樂",
+          "scarcity": "SSR",
+          "nation_id": 9,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "次仁拉莫",
+          "scarcity": "SSR",
+          "nation_id": 4,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "海蘭珠",
+          "scarcity": "SSR",
+          "nation_id": 7,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "葉爾肯",
+          "scarcity": "SSR",
+          "nation_id": 6,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "阿邁德",
+          "scarcity": "SSR",
+          "nation_id": 9,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "阿雯",
+          "scarcity": "SSR",
+          "nation_id": 9,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "黎訓",
+          "scarcity": "SSR",
+          "nation_id": 9,
+          "probability": 0.11,
+          "mark_up": false
+        },
+        {
+          "name": "Sylvia",
+          "scarcity": "SR",
+          "nation_id": 3,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "于征",
+          "scarcity": "SR",
+          "nation_id": 10,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "仁欽",
+          "scarcity": "SR",
+          "nation_id": 9,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "其其格",
+          "scarcity": "SR",
+          "nation_id": 8,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "基少",
+          "scarcity": "SR",
+          "nation_id": 3,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "小寧",
+          "scarcity": "SR",
+          "nation_id": 10,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "岩恩",
+          "scarcity": "SR",
+          "nation_id": 9,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "崔赫",
+          "scarcity": "SR",
+          "nation_id": 7,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "巴特爾",
+          "scarcity": "SR",
+          "nation_id": 8,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "希爾艾力",
+          "scarcity": "SR",
+          "nation_id": 5,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "張暖",
+          "scarcity": "SR",
+          "nation_id": 7,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "托米莉斯",
+          "scarcity": "SR",
+          "nation_id": 6,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "日嘎",
+          "scarcity": "SR",
+          "nation_id": 4,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "格桑卓瑪",
+          "scarcity": "SR",
+          "nation_id": 4,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "熱依瑪",
+          "scarcity": "SR",
+          "nation_id": 5,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "瓦旦",
+          "scarcity": "SR",
+          "nation_id": 2,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "米日古麗",
+          "scarcity": "SR",
+          "nation_id": 5,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "粉圓",
+          "scarcity": "SR",
+          "nation_id": 2,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "范姜",
+          "scarcity": "SR",
+          "nation_id": 2,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "葉爾江",
+          "scarcity": "SR",
+          "nation_id": 9,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "賽卡爾",
+          "scarcity": "SR",
+          "nation_id": 9,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "阿勒蘇",
+          "scarcity": "SR",
+          "nation_id": 9,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "阿勒騰別克",
+          "scarcity": "SR",
+          "nation_id": 6,
+          "probability": 1.6,
+          "mark_up": false
+        },
+        {
+          "name": "亨利",
+          "scarcity": "R",
+          "nation_id": 3,
+          "probability": 7.52,
+          "mark_up": false
+        },
+        {
+          "name": "明安",
+          "scarcity": "R",
+          "nation_id": 7,
+          "probability": 7.52,
+          "mark_up": false
+        },
+        {
+          "name": "桂暘",
+          "scarcity": "R",
+          "nation_id": 10,
+          "probability": 7.52,
+          "mark_up": false
+        },
+        {
+          "name": "瑪依拉",
+          "scarcity": "R",
+          "nation_id": 6,
+          "probability": 7.52,
+          "mark_up": false
+        },
+        {
+          "name": "貢布",
+          "scarcity": "R",
+          "nation_id": 9,
+          "probability": 7.52,
+          "mark_up": false
+        },
+        {
+          "name": "貢確嘉",
+          "scarcity": "R",
+          "nation_id": 4,
+          "probability": 7.52,
+          "mark_up": false
+        },
+        {
+          "name": "都固爾蘇隆",
+          "scarcity": "R",
+          "nation_id": 8,
+          "probability": 7.52,
+          "mark_up": false
+        },
+        {
+          "name": "馬胡塞",
+          "scarcity": "R",
+          "nation_id": 9,
+          "probability": 7.45,
+          "mark_up": false
+        }
+      ]
+    },
     {
       "id": 740,
       "name": "賽博信訪局",
@@ -383,371 +748,6 @@
           "name": "巫山神女",
           "scarcity": "SSR",
           "nation_id": 9,
-          "probability": 1.1,
-          "mark_up": false
-        },
-        {
-          "name": "仙姑",
-          "scarcity": "SSR",
-          "nation_id": 2,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "伊斯坎德爾",
-          "scarcity": "SSR",
-          "nation_id": 5,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "六朝",
-          "scarcity": "SSR",
-          "nation_id": 9,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "卡姆蘭",
-          "scarcity": "SSR",
-          "nation_id": 9,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "嘉欣",
-          "scarcity": "SSR",
-          "nation_id": 3,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "嘎瓦",
-          "scarcity": "SSR",
-          "nation_id": 9,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "希拉雅",
-          "scarcity": "SSR",
-          "nation_id": 9,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "忽蘭",
-          "scarcity": "SSR",
-          "nation_id": 8,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "拜拉姆",
-          "scarcity": "SSR",
-          "nation_id": 9,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "未央",
-          "scarcity": "SSR",
-          "nation_id": 9,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "杏仁",
-          "scarcity": "SSR",
-          "nation_id": 10,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "樂樂",
-          "scarcity": "SSR",
-          "nation_id": 9,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "次仁拉莫",
-          "scarcity": "SSR",
-          "nation_id": 4,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "海蘭珠",
-          "scarcity": "SSR",
-          "nation_id": 7,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "葉爾肯",
-          "scarcity": "SSR",
-          "nation_id": 6,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "阿邁德",
-          "scarcity": "SSR",
-          "nation_id": 9,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "阿雯",
-          "scarcity": "SSR",
-          "nation_id": 9,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "黎訓",
-          "scarcity": "SSR",
-          "nation_id": 9,
-          "probability": 0.11,
-          "mark_up": false
-        },
-        {
-          "name": "Sylvia",
-          "scarcity": "SR",
-          "nation_id": 3,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "于征",
-          "scarcity": "SR",
-          "nation_id": 10,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "仁欽",
-          "scarcity": "SR",
-          "nation_id": 9,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "其其格",
-          "scarcity": "SR",
-          "nation_id": 8,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "基少",
-          "scarcity": "SR",
-          "nation_id": 3,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "小寧",
-          "scarcity": "SR",
-          "nation_id": 10,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "岩恩",
-          "scarcity": "SR",
-          "nation_id": 9,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "崔赫",
-          "scarcity": "SR",
-          "nation_id": 7,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "巴特爾",
-          "scarcity": "SR",
-          "nation_id": 8,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "希爾艾力",
-          "scarcity": "SR",
-          "nation_id": 5,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "張暖",
-          "scarcity": "SR",
-          "nation_id": 7,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "托米莉斯",
-          "scarcity": "SR",
-          "nation_id": 6,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "日嘎",
-          "scarcity": "SR",
-          "nation_id": 4,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "格桑卓瑪",
-          "scarcity": "SR",
-          "nation_id": 4,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "熱依瑪",
-          "scarcity": "SR",
-          "nation_id": 5,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "瓦旦",
-          "scarcity": "SR",
-          "nation_id": 2,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "米日古麗",
-          "scarcity": "SR",
-          "nation_id": 5,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "粉圓",
-          "scarcity": "SR",
-          "nation_id": 2,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "范姜",
-          "scarcity": "SR",
-          "nation_id": 2,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "葉爾江",
-          "scarcity": "SR",
-          "nation_id": 9,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "賽卡爾",
-          "scarcity": "SR",
-          "nation_id": 9,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "阿勒蘇",
-          "scarcity": "SR",
-          "nation_id": 9,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "阿勒騰別克",
-          "scarcity": "SR",
-          "nation_id": 6,
-          "probability": 1.6,
-          "mark_up": false
-        },
-        {
-          "name": "亨利",
-          "scarcity": "R",
-          "nation_id": 3,
-          "probability": 7.52,
-          "mark_up": false
-        },
-        {
-          "name": "明安",
-          "scarcity": "R",
-          "nation_id": 7,
-          "probability": 7.52,
-          "mark_up": false
-        },
-        {
-          "name": "桂暘",
-          "scarcity": "R",
-          "nation_id": 10,
-          "probability": 7.52,
-          "mark_up": false
-        },
-        {
-          "name": "瑪依拉",
-          "scarcity": "R",
-          "nation_id": 6,
-          "probability": 7.52,
-          "mark_up": false
-        },
-        {
-          "name": "貢布",
-          "scarcity": "R",
-          "nation_id": 9,
-          "probability": 7.52,
-          "mark_up": false
-        },
-        {
-          "name": "貢確嘉",
-          "scarcity": "R",
-          "nation_id": 4,
-          "probability": 7.52,
-          "mark_up": false
-        },
-        {
-          "name": "都固爾蘇隆",
-          "scarcity": "R",
-          "nation_id": 8,
-          "probability": 7.52,
-          "mark_up": false
-        },
-        {
-          "name": "馬胡塞",
-          "scarcity": "R",
-          "nation_id": 9,
-          "probability": 7.45,
-          "mark_up": false
-        }
-      ]
-    },
-    {
-      "id": 674,
-      "name": "未完的故事",
-      "nation_id": null,
-      "alliance_id": null,
-      "limited_time": true,
-      "original": false,
-      "valid_from": "2026-11-08T05:00:00Z",
-      "valid_to": "2026-12-23T16:00:00Z",
-      "feature_actor": "黃瑤",
-      "feature_image": "/images/actor/gif/tachieRB05.gif",
-      "feature_description": "SSR 身世不明的女子",
-      "picks": [
-        {
-          "name": "黃瑤",
-          "scarcity": "SSR",
-          "nation_id": 10,
           "probability": 1.1,
           "mark_up": false
         },
