@@ -113,6 +113,7 @@
                     <div id="profileContent">
                         <div class="alert alert-info">請先驗證以查看玩家總覽</div>
                     </div>
+                    <div id="profileTeams"></div>
                 </div>
 
                 <!-- 角色查詢 -->
@@ -335,6 +336,7 @@
         // 查詢結果存放
         let ownedCharacters = [];
         let inventoryItems = [];
+        let backpackLoaded = false;
         let gachaRecords = [];
         let ownedFilterOptions = { rarities: [], roles: [], nations: [] };
         let gachaFilterOptions = { rarities: [] };
@@ -717,6 +719,7 @@
                     console.log('📦 解析後庫存:', parsedInventory);
                     console.log('📦 符文數量:', parsedInventory.filter(i => i.category === 'rune').length);
                     inventoryItems = parsedInventory;
+                    backpackLoaded = true;
                     loadInventory(parsedInventory);
                 }
             } catch (e) {
@@ -740,9 +743,13 @@
                 const actorsData = await sendApiRequest('actors', { body: '' });
                 if (actorsData && actorsData.actors) {
                     loadOwnedCharacters(actorsData.actors.map(normalizeOwnedCharacter));
+                    resolveRuneOwners();
+                    renderProfileTeams();
                 }
             } catch (e) {
                 console.error('角色查詢失敗:', e);
+                document.getElementById('profileTeams').innerHTML =
+                    `<div class="alert alert-danger" style="margin-top: 20px;">隊伍查詢失敗：${escapeHtml(e.message)}</div>`;
             }
 
             
@@ -819,46 +826,6 @@
                 ? `<div class="alert alert-info" style="margin-top: 15px;">🚶 移動中：前往城市 ID ${escapeHtml(profile.move_to_city_id)}${profile.move_to_city_at ? `，預計 ${escapeHtml(formatMoveTime(profile.move_to_city_at))} 抵達` : ''}</div>`
                 : '';
 
-            const team = Array.isArray(profile.first_team?.actors) ? profile.first_team.actors
-                       : Array.isArray(profile.first_team) ? profile.first_team
-                       : [];
-
-            const teamSection = team.length > 0 ? `
-                <div class="card" style="margin-top: 20px;">
-                    <div class="card-header">
-                        <span class="card-title">🛡️ 第一隊伍</span>
-                        <span class="badge badge-primary">${team.length} 名幹部</span>
-                    </div>
-                    <div class="card-body">
-                        <div class="table-container">
-                            <table class="table">
-                                <thead>
-                                    <tr><th>幹部</th><th>等級</th><th>關係等級</th><th>關係經驗</th><th>符文</th></tr>
-                                </thead>
-                                <tbody>
-                                    ${team.map(actor => {
-                                        const name = actor.actor_prototype?.name || actor.name || '未知';
-                                        const levelCap = actor.level_cap ? ` / ${actor.level_cap}` : '';
-                                        const relCap = actor.relation_level_cap ?? actor.actor_prototype?.relation_level_cap;
-                                        const relLevel = actor.relation_level ?? '-';
-                                        const weapon = actor.weapon?.weapon_prototype?.name || '未裝備';
-                                        return `
-                                            <tr>
-                                                <td><strong>${escapeHtml(name)}</strong></td>
-                                                <td>Lv.${escapeHtml(actor.level ?? '-')}${escapeHtml(levelCap)}</td>
-                                                <td>${escapeHtml(relLevel)}${relCap ? ` / ${escapeHtml(relCap)}` : ''}</td>
-                                                <td>${escapeHtml((actor.relation_exps ?? 0).toLocaleString())}</td>
-                                                <td>${escapeHtml(weapon)}</td>
-                                            </tr>
-                                        `;
-                                    }).join('')}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            ` : '';
-
             container.innerHTML = `
                 <div class="card">
                     <div class="card-header">
@@ -892,7 +859,93 @@
                         </div>
                     </div>
                 </div>
-                ${teamSection}
+            `;
+        }
+
+        // 符文等級：以遊戲說明的「戰力放大：N倍」判斷，名稱與 js/team-optimizer-worker.js 的 WEAPON_MULT 一致
+        const RUNE_TIERS = { '10': '保定', '9.5': '雞腿', '8': '庚子', '7': '排名', '5': '高等', '2.5': '限定', '2.1': '強化', '1.7': '原初' };
+
+        function getRuneInfo(prototype) {
+            if (!prototype) return null;
+            const name = (prototype.name || '未知符文').trim();
+            const mult = parseFloat((prototype.description || '').match(/戰力放大[：:]\s*([\d.]+)/)?.[1]) || 0;
+            // 沒有對應等級的特殊符文直接用原名
+            return { name, mult, tier: RUNE_TIERS[String(mult)] || name };
+        }
+
+        // 依等級統計，倍率高的在前，例如「保定 ×3、高等 ×2」
+        function summarizeRunes(runes) {
+            const tiers = new Map();
+            runes.forEach(({ tier, mult }) => {
+                const entry = tiers.get(tier) || { mult, count: 0 };
+                entry.count++;
+                tiers.set(tier, entry);
+            });
+            return [...tiers].sort((a, b) => b[1].mult - a[1].mult)
+                .map(([tier, { count }]) => `${tier} ×${count}`).join('、');
+        }
+
+        // 玩家目前編好的隊伍；戰力是遊戲算好的 team.power，隊伍戰力為隊員加總
+        function renderProfileTeams() {
+            const teams = new Map();
+            ownedCharacters.filter(char => char.team).forEach(char => {
+                if (!teams.has(char.team.number)) teams.set(char.team.number, []);
+                teams.get(char.team.number).push(char);
+            });
+            teams.forEach(members => members.sort((a, b) => a.team.position - b.team.position));
+
+            const powerOf = (members) => members.reduce((sum, char) => sum + char.team.power, 0);
+            const mainTeams = [1, 2, 3];
+            const numbers = [...new Set([...mainTeams, ...teams.keys()])].sort((a, b) => a - b);
+            const total = mainTeams.reduce((sum, number) => sum + powerOf(teams.get(number) || []), 0);
+            const heldRunes = inventoryItems.filter(item => item.rune).map(item => item.rune);
+
+            const renderTeam = (number) => {
+                const members = teams.get(number) || [];
+                if (members.length === 0) {
+                    return `<p style="margin: 12px 0; opacity: .7;">第 ${number} 隊：未編隊</p>`;
+                }
+                const runes = members.filter(char => char.rune).map(char => char.rune);
+                return `
+                    <details ${mainTeams.includes(number) ? 'open' : ''} style="margin: 12px 0;">
+                        <summary style="cursor: pointer; padding: 8px 0;">
+                            <strong>第 ${number} 隊　戰力 ${powerOf(members).toLocaleString('zh-TW')}</strong>
+                            <small style="opacity: .7;">　${members.length} 人 · 符文 ${runes.length} 顆${runes.length ? `（${escapeHtml(summarizeRunes(runes))}）` : ''}</small>
+                        </summary>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr><th>幹部</th><th>等級</th><th>戰力</th><th>符文</th><th>關係等級</th><th>關係經驗</th></tr>
+                                </thead>
+                                <tbody>
+                                    ${members.map(char => `
+                                        <tr>
+                                            <td><strong>${escapeHtml(char.name)}</strong></td>
+                                            <td>Lv.${escapeHtml(char.level)} / ${escapeHtml(char.levelCap)}</td>
+                                            <td>${char.team.power.toLocaleString('zh-TW')}</td>
+                                            <td>${char.rune ? escapeHtml(char.rune.name) : '未裝備'}</td>
+                                            <td>${escapeHtml(char.relationLevel ?? '-')}</td>
+                                            <td>${escapeHtml((char.relationExps ?? 0).toLocaleString('zh-TW'))}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </details>
+                `;
+            };
+
+            document.getElementById('profileTeams').innerHTML = `
+                <div class="card" style="margin-top: 20px;">
+                    <div class="card-header">
+                        <span class="card-title">🛡️ 目前隊伍</span>
+                        <span class="badge badge-primary">三隊合計 ${total.toLocaleString('zh-TW')}</span>
+                    </div>
+                    <div class="card-body">
+                        ${backpackLoaded ? `<p>持有符文 <strong>${heldRunes.length}</strong> 顆${heldRunes.length ? `：${escapeHtml(summarizeRunes(heldRunes))}` : ''}</p>` : ''}
+                        ${numbers.map(renderTeam).join('')}
+                    </div>
+                </div>
             `;
         }
 
@@ -951,6 +1004,8 @@
                         image: weapon.weapon_prototype?.image || '',
                         level: weapon.level || 1,
                         owner: ownerName,
+                        ownerId: weapon.actor?.id ?? null,
+                        rune: getRuneInfo(weapon.weapon_prototype) || { name: '未知符文', mult: 0, tier: '未知符文' },
                         description: weapon.weapon_prototype?.description?.replace(/<br\/?>|\n/g, ' ') || ''
                     });
                 });
@@ -959,7 +1014,16 @@
             return items;
         }
         
-        // 從圖片路徑取得角色名稱
+        // 背包只給裝備者的 id 與頭像，等角色載入後才能換成名稱；對不到就維持頭像代號
+        function resolveRuneOwners() {
+            const names = new Map(ownedCharacters.map(char => [char.id, char.name]));
+            inventoryItems.forEach(item => {
+                if (item.ownerId != null && names.has(item.ownerId)) item.owner = names.get(item.ownerId);
+            });
+            filterInventory(inventoryCategory);
+        }
+
+        // 從圖片路徑取得角色代號
         function getActorNameFromImage(imagePath) {
             if (!imagePath) return '未裝備';
             // 從 /images/actor/head/avatarXX.png 提取名稱代號
@@ -990,7 +1054,9 @@
             const nationId = normalizeNationId(actor);
             // outfits 只列玩家擁有的造型，名稱帶 ★ 的才有加成；gif_image 是目前穿的那一套
             const starOutfits = (actor.outfits || []).filter(outfit => (outfit.name || '').includes('★'));
+            const team = actor.team;
             return {
+                id: actor.id,
                 name: actor.actor_prototype?.name || actor.name || '未知',
                 level: actor.level || 1,
                 levelCap: actor.level_cap || actor.levelCap || '-',
@@ -1003,7 +1069,16 @@
                 blood: actor.blood || 0,
                 offense: actor.offense || 0,
                 hasStarOutfit: starOutfits.length > 0,
-                wearsStarOutfit: starOutfits.some(outfit => outfit.image === actor.gif_image)
+                wearsStarOutfit: starOutfits.some(outfit => outfit.image === actor.gif_image),
+                rune: getRuneInfo(actor.weapon?.weapon_prototype),
+                relationLevel: actor.relation_level,
+                relationExps: actor.relation_exps,
+                // 沒編隊的角色也有 team 物件，但 team_number 是 null
+                team: team?.team_number ? {
+                    number: Number(team.team_number),
+                    position: Number(team.position_in_team) || 0,
+                    power: Number(team.power) || 0
+                } : null
             };
         }
 
@@ -1169,6 +1244,7 @@
 
         // 載入庫存
         let currentInventory = [];
+        let inventoryCategory = 'all';
         function loadInventory(items) {
             currentInventory = items;
             renderInventory(items);
@@ -1214,6 +1290,7 @@
         }
 
         function filterInventory(category) {
+            inventoryCategory = category;
             let filtered = currentInventory;
             if (category !== 'all') {
                 filtered = currentInventory.filter(item => item.category === category);
