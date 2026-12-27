@@ -167,7 +167,7 @@
                         </div>
                         <div class="card-body">
                             <p style="margin-top: 0; color: var(--ds-text-muted, #666);">
-                                以你擁有的角色，算出單一隊與三隊（角色不重複）總戰力最高的組合。全部假設裝備<strong>保定</strong>符文。
+                                以你擁有的角色，算出單一隊與三隊（角色不重複）總戰力最高的組合。
                                 擁有 ★ 造型的角色會直接以穿上造型計算（被動 ×1.2）。
                             </p>
                             <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
@@ -182,6 +182,10 @@
                             <div class="filter-chip-list" style="margin-bottom: 12px;">
                                 <button type="button" class="filter-chip active" data-team-mode="current">當下等級上限</button>
                                 <button type="button" class="filter-chip" data-team-mode="max">滿級上限（SSR 300／SR 160／R 90）</button>
+                            </div>
+                            <div class="filter-chip-list" style="margin-bottom: 12px;">
+                                <button type="button" class="filter-chip active" data-team-rune="ideal">符文：全部保定</button>
+                                <button type="button" class="filter-chip" data-team-rune="owned">符文：我現有的（缺的用高等補）</button>
                             </div>
                             <label style="display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px; cursor: pointer;">
                                 <input type="checkbox" id="teamRestrictWeapons" checked>
@@ -406,6 +410,9 @@
                 if (event.target.id !== 'advicePulls') return;
                 advicePulls = Math.min(2000, Math.max(1, parseInt(event.target.value, 10) || GACHA_PITY));
                 renderGachaAdvice();
+            });
+            document.querySelectorAll('[data-team-rune]').forEach(button => {
+                button.addEventListener('click', () => setTeamRune(button.getAttribute('data-team-rune')));
             });
             document.getElementById('teamRestrictWeapons').addEventListener('change', () => scheduleTeamOptimization());
             document.getElementById('teamUsePieces').addEventListener('change', () => scheduleTeamOptimization());
@@ -1006,6 +1013,7 @@
                         owner: ownerName,
                         ownerId: weapon.actor?.id ?? null,
                         rune: getRuneInfo(weapon.weapon_prototype) || { name: '未知符文', mult: 0, tier: '未知符文' },
+                        runeType: getRuneType(weapon.weapon_prototype),
                         description: weapon.weapon_prototype?.description?.replace(/<br\/?>|\n/g, ' ') || ''
                     });
                 });
@@ -1361,9 +1369,22 @@
         let parsedActorsPromise = null;
         let teamMode = 'current';
         let teamJobId = 0;
+        let teamRequestId = 0;
         const teamWorkers = new Map();  // 模式 → { worker, reject }；兩種模式各用一個、同時跑
         const teamResults = { current: null, max: null };
-        const plainResults = { current: null, max: null };  // 不套用國策的配隊，用來對照
+        const plainResults = { current: {}, max: {} };  // 模式 → 符文假設 → 不套用國策的配隊，用來對照
+        const runeAdvice = { current: null, max: null };  // 再買一把保定時，各屬性的提升
+        let teamRune = 'ideal';  // ideal：全部保定；owned：玩家持有的符文
+
+        // 符文屬性：圖檔代號前兩碼；高等符文的掉落地點同 guides/01-basic-gameplay.md
+        const RUNE_TYPES = {
+            1: { name: '言靈', drop: '仰光、百靈廟' }, 2: { name: '法器', drop: '屯門' }, 3: { name: '重擊', drop: '馬尼拉' },
+            4: { name: '刀劍', drop: '雅加達' }, 5: { name: '匕首', drop: '九龍城' }, 6: { name: '暗器', drop: '' },
+            7: { name: '弓弩', drop: '西雙版納' }, 8: { name: '槍械', drop: '孟賽' }, 9: { name: '爆裂', drop: '柴灣' }
+        };
+        const RUNE_FARM_MULT = 5;     // 高等：刷得到，當成不限量
+        const RUNE_NO_HIGH_MULT = 2.1;  // 暗器沒有高等，只能用強化
+        const RUNE_BUY_MULT = 10;     // 貨廊目前只賣保定
         const teamNations = new Map();  // 陣營 id → { name, diplomatic, strategies, effects }
         let teamNationsUpdatedAt = '';
         const teamProgress = { current: 0, max: 0 };
@@ -1463,7 +1484,7 @@
         // 換陣營只影響配隊；抽卡建議不套用國策，不用重算
         function onTeamNationChange() {
             renderTeamNationSummary();
-            scheduleTeamOptimization({ nationOnly: true });
+            scheduleTeamOptimization({ keepPlain: true });
         }
 
         // 國策倍率，公式與 calculator_nation.html 相同：1 + 職業加成 + 我方加成 − 敵方削減
@@ -1491,6 +1512,45 @@
             const updated = teamNationsUpdatedAt ? new Date(teamNationsUpdatedAt).toLocaleDateString('zh-TW') : '';
             document.getElementById('teamNationSummary').innerHTML = parts.length
                 ? `<div class="alert alert-info">${parts.join('<br>')}${updated ? `<br><small>國策資料更新於 ${updated}</small>` : ''}</div>` : '';
+        }
+
+        // 名稱有寫屬性就用名稱，否則看圖檔代號（例如 w09C、01SPC1）
+        function getRuneType(prototype) {
+            const types = Object.values(RUNE_TYPES).map(type => type.name);
+            const named = types.find(type => (prototype?.name || '').includes(type));
+            const code = (prototype?.image || '').match(/\/w?0([1-9])[^/]*$/)?.[1];
+            return named || RUNE_TYPES[code]?.name || null;
+        }
+
+        // 玩家持有的符文 → worker 輸入。比刷得到的符文強的才算稀缺，需要分配
+        function buildRuneStock() {
+            const fallback = {};
+            Object.values(RUNE_TYPES).forEach(({ name, drop }) => { fallback[name] = drop ? RUNE_FARM_MULT : RUNE_NO_HIGH_MULT; });
+            const held = [];
+            const farmed = {};   // 已經有的保底符文數，用來算還要刷幾把
+            const unknown = [];
+            inventoryItems.filter(item => item.category === 'rune' && item.rune).forEach(({ rune, runeType }) => {
+                if (!runeType) {
+                    if (rune.mult > RUNE_FARM_MULT) unknown.push(rune.name);
+                    return;
+                }
+                if (rune.mult === fallback[runeType]) farmed[runeType] = (farmed[runeType] || 0) + 1;
+                if (rune.mult <= fallback[runeType]) return;
+                const same = held.find(item => item.type === runeType && item.mult === rune.mult);
+                if (same) same.count++;
+                else held.push({ type: runeType, mult: rune.mult, count: 1 });
+            });
+            held.sort((a, b) => b.mult - a.mult);
+            return { fallback, held, farmed, unknown };
+        }
+
+        function setTeamRune(rune) {
+            if (rune === teamRune) return;
+            teamRune = rune;
+            document.querySelectorAll('[data-team-rune]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-team-rune') === rune);
+            });
+            scheduleTeamOptimization({ keepPlain: true });
         }
 
         function loadActorPieces(backpack) {
@@ -1595,18 +1655,21 @@
         function runTeamWorker(mode, roster, onProgress, extra = {}) {
             return new Promise((resolve, reject) => {
                 if (!teamWorkers.has(mode)) {
-                    teamWorkers.set(mode, { worker: new Worker('../js/team-optimizer-worker.js?v=20261223b') });
+                    teamWorkers.set(mode, { worker: new Worker('../js/team-optimizer-worker.js?v=20261228') });
                 }
                 const entry = teamWorkers.get(mode);
+                const id = ++teamRequestId;
                 entry.reject = reject;
                 entry.worker.onmessage = (event) => {
                     const msg = event.data;
+                    if (msg.id !== id) return;
                     if (msg.type === 'progress') onProgress(msg.value);
                     else if (msg.type === 'done') resolve(msg.result);
                     else if (msg.type === 'error') reject(new Error(msg.message));
                 };
                 entry.worker.onerror = (event) => reject(new Error(event.message || 'Worker 執行失敗'));
                 entry.worker.postMessage({
+                    id,
                     actors: roster,
                     weapon: '保定',
                     restrictWeapons: document.getElementById('teamRestrictWeapons').checked,
@@ -1617,15 +1680,17 @@
             });
         }
 
-        // nationOnly：只換了國策陣營，已經算好的無國策配隊與抽卡建議可以沿用
-        async function scheduleTeamOptimization({ nationOnly = false } = {}) {
+        // keepPlain：只換了國策陣營或符文假設，已經算好的無國策配隊與抽卡建議可以沿用
+        async function scheduleTeamOptimization({ keepPlain = false } = {}) {
             const jobId = ++teamJobId;
             ['current', 'max'].forEach(mode => {
                 stopTeamWorker(mode);
                 teamResults[mode] = null;
                 teamProgress[mode] = 0;
-                if (nationOnly && adviceResults[mode] && !adviceResults[mode].error) return;
-                plainResults[mode] = null;
+                if (keepPlain && adviceResults[mode]?.error) adviceResults[mode] = null;
+                if (keepPlain) return;
+                plainResults[mode] = {};
+                runeAdvice[mode] = null;
                 adviceResults[mode] = null;
                 adviceProgress[mode] = 0;
             });
@@ -1650,6 +1715,9 @@
                 return;
             }
 
+            // 等資料時使用者可能又切換了條件，過期的工作不能再碰 worker
+            if (jobId !== teamJobId) return;
+
             await Promise.all(['current', 'max'].map(mode => computeTeamMode(mode, parsed, jobId)));
             if (jobId === teamJobId) status.textContent = '計算完成';
         }
@@ -1661,19 +1729,29 @@
             const stale = () => jobId !== teamJobId;
             try {
                 const lineup = boosted ? roster.map(a => ({ ...a, boost: getNationBoost(a.category) })) : roster;
-                const result = !boosted && plainResults[mode] || await runTeamWorker(mode, lineup, (value) => {
+                const stock = teamRune === 'owned' ? buildRuneStock() : null;
+                const runes = stock && { fallback: stock.fallback, held: stock.held };
+                const extra = runes ? { task: 'runes', runes } : {};
+                const plainOf = plainResults[mode];
+                const result = !boosted && plainOf[teamRune] || await runTeamWorker(mode, lineup, (value) => {
                     teamProgress[mode] = value;
                     if (mode === teamMode && !stale()) renderTeamResult();
-                });
+                }, extra);
                 if (stale()) return;
-                teamResults[mode] = { roster: lineup, unknown, result };
-                if (!boosted) plainResults[mode] = result;
+                teamResults[mode] = { roster: lineup, unknown, result, stock };
+                if (!boosted) plainOf[teamRune] = result;
                 renderTeamResult();
 
-                if (!plainResults[mode]) {
-                    const plain = await runTeamWorker(mode, roster, () => {});
+                if (!plainOf[teamRune]) {
+                    const plain = await runTeamWorker(mode, roster, () => {}, extra);
                     if (stale()) return;
-                    plainResults[mode] = plain;
+                    plainOf[teamRune] = plain;
+                    renderTeamResult();
+                }
+                if (runes && !runeAdvice[mode]) {
+                    const advice = await runTeamWorker(mode, roster, () => {}, { task: 'buyRune', runes, mult: RUNE_BUY_MULT });
+                    if (stale()) return;
+                    runeAdvice[mode] = advice;
                     renderTeamResult();
                 }
                 if (!adviceResults[mode]) {
@@ -1715,7 +1793,7 @@
             return team.members.map((m, i) => {
                 const a = roster[m];
                 return `<span style="white-space: nowrap;"><strong>${escapeHtml(a.name)}</strong>${a.star ? ' ★' : ''}
-                    <small style="opacity: .7;">Lv.${a.level} · ${formatPower(team.powers[i])}</small></span>`;
+                    <small style="opacity: .7;">Lv.${a.level}${team.mults ? ` · ${getRuneTier(team.mults[i])}` : ''} · ${formatPower(team.powers[i])}</small></span>`;
             }).join('、');
         }
 
@@ -1724,9 +1802,9 @@
                 <div class="table-container" style="margin-bottom: 16px;">
                     <table class="table">
                         <thead>
-                            <tr><th colspan="5">${title}　總戰力 <strong>${formatPower(team.score)}</strong>
-                                <small style="opacity: .7;">（單隊排名 #${team.rank}）</small></th></tr>
-                            <tr><th>角色</th><th>稀有度</th><th>陣營／職業</th><th>等級</th><th>戰力</th></tr>
+                            <tr><th colspan="${team.mults ? 6 : 5}">${title}　總戰力 <strong>${formatPower(team.score)}</strong>
+                                ${team.rank ? `<small style="opacity: .7;">（單隊排名 #${team.rank}）</small>` : ''}</th></tr>
+                            <tr><th>角色</th><th>稀有度</th><th>陣營／職業</th><th>等級</th>${team.mults ? '<th>符文</th>' : ''}<th>戰力</th></tr>
                         </thead>
                         <tbody>
                             ${team.members.map((m, i) => {
@@ -1736,6 +1814,7 @@
                                     <td><span class="badge scarcity-${a.scarcity}">${a.scarcity}</span></td>
                                     <td>${escapeHtml(a.nation)}／${escapeHtml(a.category)}</td>
                                     <td>Lv.${a.level}${a.piecesUsed ? ` <small style="opacity: .7;">（目前 ${a.nowCap}）</small>` : ''}</td>
+                                    ${team.mults ? `<td>${team.mults[i] > RUNE_FARM_MULT ? `<strong>${getRuneTier(team.mults[i])}${escapeHtml(a.weaponName)}</strong>` : `${getRuneTier(team.mults[i])}${escapeHtml(a.weaponName)}`} <small style="opacity: .7;">×${team.mults[i]}</small></td>` : ''}
                                     <td>${formatPower(team.powers[i])}${a.boost ? ` <small style="opacity: .7;">（國策 ×${a.boost.toFixed(2)}）</small>` : ''}</td>
                                 </tr>`;
                             }).join('')}
@@ -1760,6 +1839,54 @@
                 : `有 ${rest} 名角色能突破，但都不影響最佳配隊。`}</div>`;
         }
 
+        function getRuneTier(mult) {
+            return RUNE_TIERS[String(mult)] || `${mult} 倍`;
+        }
+
+        // 稀缺符文分給誰、還要刷哪些高等，以及再買一把保定該買哪個屬性
+        function renderRunePlan(roster, result, stock) {
+            if (!stock) return '';
+            if (!backpackLoaded) return '<div class="alert alert-warning">沒有取得背包資料，以下假設你沒有任何高階符文。</div>';
+            const teams = result.groups ? result.groups.best.teams : [result.top[0]];
+            const users = teams.flatMap(t => t.members.map((m, i) => ({ actor: roster[m], mult: t.mults[i] })));
+            const rows = stock.held.map(({ type, mult, count }) => {
+                const names = users.filter(u => u.mult === mult && u.actor.weaponName === type)
+                    .map(u => `<strong>${escapeHtml(u.actor.name)}</strong>`);
+                return `<tr><td>${getRuneTier(mult)}${type} <small style="opacity: .7;">×${mult}</small></td><td>${count}</td>
+                    <td style="white-space: normal;">${names.join('、') || '—'}</td><td>${count - names.length || '—'}</td></tr>`;
+            }).join('');
+            // 上場角色需要的高等（暗器是強化）扣掉已經有的
+            const farm = Object.values(RUNE_TYPES).map(({ name, drop }) => {
+                const need = users.filter(u => u.actor.weaponName === name && u.mult === stock.fallback[name]).length;
+                const short = need - (stock.farmed[name] || 0);
+                return short > 0 ? `<strong>${getRuneTier(stock.fallback[name])}${name}</strong> ${short} 把${drop ? `（${drop}）` : '（暗器沒有高等）'}` : '';
+            }).filter(Boolean);
+            const advice = runeAdvice[teamMode];
+            const buy = (advice || []).filter(x => x.multi >= 0.05 || x.single >= 0.05).sort((a, b) => b.multi - a.multi || b.single - a.single);
+            const label = result.groups ? `${result.groups.k} 隊` : '單隊';
+            return `
+                <h3 style="margin: 0 0 10px;">💎 高階符文分配（${label}）</h3>
+                ${rows ? `<div class="table-container" style="margin-bottom: 12px;">
+                    <table class="table">
+                        <thead><tr><th>符文</th><th>持有</th><th>給誰</th><th>沒用到</th></tr></thead>
+                        <tbody>${rows}</tbody>
+                    </table>
+                </div>` : '<div class="alert alert-info">你目前沒有比高等更強的符文，以下全部以刷得到的符文計算。</div>'}
+                ${stock.unknown.length ? `<div class="alert alert-warning">看不出屬性、沒有納入：${stock.unknown.map(escapeHtml).join('、')}</div>` : ''}
+                ${farm.length ? `<div class="alert alert-warning">⛏️ 這套配置還要刷：${farm.join('、')}。</div>` : '<div class="alert alert-success">這套配置需要的符文你都有了。</div>'}
+                <h3 style="margin: 16px 0 10px;">🛒 再買一把保定，買哪個屬性</h3>
+                ${!advice ? '<div class="alert alert-info">⏳ 正在試算…</div>' : buy.length ? `<div class="table-container" style="margin-bottom: 8px;">
+                    <table class="table">
+                        <thead><tr><th>#</th><th>符文</th><th>三隊提升</th><th>單隊提升</th></tr></thead>
+                        <tbody>${buy.map((x, i) => `<tr><td>${i + 1}</td><td><strong>保定${escapeHtml(x.type)}</strong></td>
+                            <td>${x.multi >= 0.05 ? `+${formatPower(x.multi)}` : '—'}</td><td>${x.single >= 0.05 ? `+${formatPower(x.single)}` : '—'}</td></tr>`).join('')}</tbody>
+                    </table>
+                </div>
+                <p style="margin: 0 0 24px; color: var(--ds-text-muted, #666);"><small>每個屬性各自試算「多一把後重新配隊」的提升，沒有套用國策，因為國策每週會換。${advice.some(x => !x.exact) ? '部分為近似值。' : ''}</small></p>`
+                    : '<div class="alert alert-info">再買一把保定也不會提升目前的最佳配隊。</div>'}
+            `;
+        }
+
         // 有 ★ 造型卻沒穿的上場角色：結果已當成穿上，提醒玩家換裝
         function renderOutfitHint(roster, result) {
             const playing = new Set([result.top[0], ...(result.groups ? result.groups.best.teams : [])].flatMap(t => t.members));
@@ -1769,7 +1896,7 @@
 
         // 和不套用國策的最佳配隊比較：換了誰、沿用舊配置會差多少
         function renderNationComparison(roster, result) {
-            const plain = plainResults[teamMode];
+            const plain = plainResults[teamMode][teamRune];
             if (!hasNationBoost() || !plain?.top.length) return '';
             const teamsOf = (r) => r.groups ? r.groups.best.teams : [r.top[0]];
             // 國策是直接乘在角色戰力上，舊配置套用國策後的戰力可以直接換算
@@ -1812,7 +1939,7 @@
                 return;
             }
 
-            const { roster, unknown, result } = data;
+            const { roster, unknown, result, stock } = data;
             let html = '';
             html += `<p style="color: var(--ds-text-muted, #666);">納入計算 ${roster.length} 名角色，共 ${result.totalTeams.toLocaleString('zh-TW')} 種合法隊伍。</p>`;
             if (unknown.length) {
@@ -1838,6 +1965,7 @@
                 </div>
             `;
 
+            html += renderRunePlan(roster, result, stock);
             html += `
                 <h3 style="margin: 0 0 10px;">🏆 單隊排行（前 ${result.top.length} 名）</h3>
                 <div class="table-container" style="margin-bottom: 24px;">
@@ -1868,7 +1996,8 @@
                 html += renderTeamDetail(team, roster, `第 ${i + 1} 隊`);
             });
 
-            const sameAsGreedy = groups.best.teams.every((t, i) => groups.greedy.teams[i] && groups.greedy.teams[i].rank === t.rank);
+            const sameAsGreedy = groups.best.teams.every((t, i) => groups.greedy.teams[i]
+                && [...t.members].sort().join() === [...groups.greedy.teams[i].members].sort().join());
             html += `
                 <h3 style="margin: 8px 0 10px;">📋 對照：依序挑最強（先選最強一隊，再從剩下的角色挑）</h3>
                 ${sameAsGreedy ? '<div class="alert alert-success">依序挑選的結果與整體最佳化相同。</div>' : `
@@ -1877,7 +2006,7 @@
                         <thead><tr><th>隊伍</th><th>戰力</th><th>隊員</th></tr></thead>
                         <tbody>
                             ${groups.greedy.teams.map((t, i) => `<tr>
-                                <td>第 ${i + 1} 隊 <small style="opacity: .7;">#${t.rank}</small></td>
+                                <td>第 ${i + 1} 隊${t.rank ? ` <small style="opacity: .7;">#${t.rank}</small>` : ''}</td>
                                 <td><strong>${formatPower(t.score)}</strong></td>
                                 <td style="white-space: normal;">${renderTeamMembers(t, roster)}</td>
                             </tr>`).join('')}
@@ -2182,7 +2311,7 @@
                     ${hasPools ? `<li>每個池 ${GACHA_PITY} 抽必出一張保底角色，從 0 抽開始算；你在該池已經累積的抽數沒有計入，實際可能更快。</li>
                     <li>推估提升是各角色分開試算後相加的平均值，適合用來比較卡池。同時變強的角色會互相搶位置，實際提升通常會低一些。</li>
                     <li>每張的價值以「抽滿的提升 ÷ 還差張數」計算，抽滿之前的實際提升可能較少。</li>` : ''}
-                    <li>抽卡建議沒有套用國策：國策每週都會換，抽到的角色則會一直留著。</li>
+                    <li>抽卡建議一律以全部保定、不套用國策試算：符文之後可以補，國策每週會換，抽到的角色則會一直留著。</li>
                     <li>每個角色都是單獨試算，同時抽到多名角色時，提升不能直接相加。</li>
                 </ul>
             `;

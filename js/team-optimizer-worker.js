@@ -15,12 +15,15 @@
 // 回傳的隊伍以 actors 陣列索引表示成員。
 //
 // task: 'advise' 時改算抽卡建議，另需 candidates，見 advise()。
+// task: 'runes' 時改用玩家持有的符文分配，另需 runes，見 optimizeRunes()。
+// task: 'buyRune' 時試算多一把符文的提升，見 adviseRunes()。
 // 戰力公式與 pages/calculator.html、cal_power/find_top_teams.py 相同：
 //   等級 × 稀有度倍率 × 符文倍率 × (1 + ((1 + (攻擊%+血量%)/100) × (1 + 防禦%/100) − 1) × 0.2) / 10 + 4
 
 const KEEP = 20000;          // 保留的候選隊伍數
 const BUFFER = 1 << 16;      // 暫存區大小，滿了就修剪
 const NODE_LIMIT = 2e7;       // 搜尋步數上限，超過就停下並標示為近似值
+const RUNE_NODE_LIMIT = 3e6;  // 符文有限時每一步較慢，上限也較低
 const RARITY_MULT = { R: 1.0, SR: 1.2, SSR: 1.4 };
 const WEAPON_MULT = {
     '無符文': 1.0, '原初': 1.7, '強化': 2.1, '限定': 2.5, '高等': 5.0,
@@ -32,7 +35,7 @@ if (typeof self !== 'undefined' && typeof importScripts === 'function') {
     self.onmessage = (event) => {
         const { id } = event.data;
         try {
-            const run = event.data.task === 'advise' ? advise : optimize;
+            const run = { advise, runes: optimizeRunes, buyRune: adviseRunes }[event.data.task] || optimize;
             const result = run(event.data, (value) => self.postMessage({ id, type: 'progress', value }));
             self.postMessage({ id, type: 'done', result });
         } catch (error) {
@@ -99,6 +102,11 @@ function createModel(rawActors, weapon, restrictWeapons) {
     // 供 enumerateTeams 直接計算：戰力 = flat + scale × (ah 加總) × (def 加總)，已把自身加成併入 selfAh / selfDef
     return {
         n, restricted, memberPowers,
+        cap: new Float64Array(n).fill(1),  // 每個角色只能用一次
+        reduced: (t, price) => t.score - priceOf(t.members, price),
+        usesOf: (t) => t.members,
+        total: sumScore,
+        toTeam: (members, score) => ({ score, members }),
         flat: base.map((x, i) => (x * 0.8 + 4) * boost[i]),
         scale: base.map((x, i) => x * 0.2 * boost[i]),
         ownAh: selfAh.map((x, i) => 1 + (x + pAh[i * n + i]) / 100),
@@ -108,9 +116,143 @@ function createModel(rawActors, weapon, restrictWeapons) {
     };
 }
 
+// 符文有限時的計分模型。隊伍加成只跟成員有關，所以每個人的戰力 = coef × 符文倍率 + 4 × 國策倍率，
+// 符文怎麼分配可以事後再決定。
+// runes = { fallback: { 屬性: 倍率 }, held: [{ type, mult, count }] }
+//   fallback 是刷得到、不限量的符文；held 是數量有限的符文，同屬性才能用。
+// 把每種 held 符文也當成要付「價格」的資源，排在角色後面：資源 n + s = held[s]，上限是持有數。
+function createRuneModel(rawActors, runes, restrictWeapons) {
+    const model = createModel(rawActors, '無符文', restrictWeapons);
+    const { n, ownAh, ownDef, pairAh, pairDef } = model;
+    const boost = rawActors.map(a => a.boost ?? 1);
+    const held = runes.held;
+    const fallback = rawActors.map(a => runes.fallback[a.weaponName] ?? 1);
+    // 每個角色可用的符文，倍率高的在前；slot = -1 是不限量的那種
+    const options = rawActors.map((a, i) => [
+        ...held.map((r, s) => ({ slot: s, mult: r.mult, type: r.type }))
+            .filter(r => r.type === a.weaponName && r.mult > fallback[i] && held[r.slot].count > 0),
+        { slot: -1, mult: fallback[i] }
+    ].sort((x, y) => y.mult - x.mult));
+    const flat = model.flat.map((x, i) => x - 4 * boost[i]);
+    const constant = Float64Array.from(boost, x => 4 * x);
+
+    const coefOf = (t) => t.map(j => {
+        let ah = ownAh[j], def = ownDef[j];
+        for (const i of t) if (i !== j) { ah += pairAh[i * n + j]; def += pairDef[i * n + j]; }
+        return flat[j] + model.scale[j] * ah * def;
+    });
+    const toTeam = (members) => {
+        const coef = coefOf(members);
+        return { members, coef, constant: members.reduce((sum, j) => sum + constant[j], 0) };
+    };
+    // 單看一隊、扣掉符文價格後的最佳分配；同一種符文在隊內也不能超過持有數。
+    // 調整價格時會呼叫上千萬次，所以用固定的陣列、不配置記憶體。
+    const optionMult = options.map(list => Float64Array.from(list, o => o.mult));
+    const optionSlot = options.map(list => Int32Array.from(list, o => o.slot));
+    const count = Int32Array.from(held, r => r.count);
+    const usage = new Int32Array(held.length);
+    const chosen = [0, 0, 0, 0, 0];
+    // 上界已經不超過 floor 時不必細算，直接回傳上界
+    function pick(t, price, floor = -Infinity) {
+        const { members, coef } = t;
+        let value = t.constant, over = false;
+        for (let x = 0; x < 5; x++) {
+            const mults = optionMult[members[x]], slots = optionSlot[members[x]], c = coef[x];
+            let best = -Infinity, slot = -1;
+            for (let o = 0; o < mults.length; o++) {
+                const s = slots[o];
+                const v = s < 0 ? c * mults[o] : c * mults[o] - price[n + s];
+                if (v > best) { best = v; slot = s; }
+            }
+            chosen[x] = slot;
+            value += best;
+            if (slot >= 0 && ++usage[slot] > count[slot]) over = true;
+        }
+        for (let x = 0; x < 5; x++) if (chosen[x] >= 0) usage[chosen[x]] = 0;
+        if (!over || value <= floor) return value;
+        // 有人搶同一種符文：符文只能給同屬性的人，所以只要重排該屬性的成員，其他人不受影響
+        for (let first = 0; first < 5; first++) {
+            const type = types[members[first]];
+            let size = 0, conflict = false, earlier = false;
+            for (let x = 0; x < 5; x++) {
+                if (types[members[x]] !== type) continue;
+                if (x < first) { earlier = true; break; }
+                group[size++] = x;
+                for (let y = 0; y < size - 1; y++) if (chosen[x] >= 0 && chosen[group[y]] === chosen[x]) conflict = true;
+            }
+            if (earlier || !conflict) continue;
+            for (let g = 0; g < size; g++) {
+                const x = group[g];
+                value -= coef[x] * multOf(members[x], chosen[x]) - (chosen[x] < 0 ? 0 : price[n + chosen[x]]);
+            }
+            groupBest = -Infinity;
+            assign(0, size, 0, t, price);
+            value += groupBest;
+            for (let g = 0; g < size; g++) chosen[group[g]] = bestSlots[g];
+        }
+        return value;
+    }
+    const types = rawActors.map(a => a.weaponName);
+    const group = new Int32Array(5), trySlots = new Int32Array(5), bestSlots = new Int32Array(5);
+    let groupBest = 0;
+    const multOf = (j, slot) => (slot < 0 ? fallback[j] : held[slot].mult);
+    function assign(g, size, sum, t, price) {
+        if (g === size) {
+            if (sum > groupBest) { groupBest = sum; for (let i = 0; i < size; i++) bestSlots[i] = trySlots[i]; }
+            return;
+        }
+        const x = group[g], mults = optionMult[t.members[x]], slots = optionSlot[t.members[x]];
+        for (let o = 0; o < mults.length; o++) {
+            const s = slots[o];
+            if (s >= 0 && usage[s] >= count[s]) continue;
+            if (s >= 0) usage[s]++;
+            trySlots[g] = s;
+            assign(g + 1, size, sum + t.coef[x] * mults[o] - (s < 0 ? 0 : price[n + s]), t, price);
+            if (s >= 0) usage[s]--;
+        }
+    }
+    // 多隊共用符文時的實際分配：同屬性的人依 coef 由高到低拿倍率最高的，就是最佳解
+    function assignRunes(teams, counts = held.map(r => r.count)) {
+        const left = counts.slice();
+        const slots = teams.map(() => [-1, -1, -1, -1, -1]);
+        let total = 0;
+        const wanting = [];
+        teams.forEach((t, a) => {
+            total += t.constant;
+            for (let x = 0; x < 5; x++) {
+                const list = options[t.members[x]];
+                if (list.length === 1) total += t.coef[x] * list[0].mult;
+                else wanting.push({ a, x, coef: t.coef[x], list });
+            }
+        });
+        wanting.sort((p, q) => q.coef - p.coef);
+        for (const { a, x, coef, list } of wanting) {
+            const o = list.find(item => item.slot < 0 || left[item.slot] > 0);
+            if (o.slot >= 0) left[o.slot]--;
+            slots[a][x] = o.slot;
+            total += coef * o.mult;
+        }
+        return { total, slots, left };
+    }
+    return {
+        ...model, flat, constant, options, fallback, held, toTeam, assignRunes,
+        cap: Float64Array.from([...model.cap, ...held.map(r => r.count)]),
+        reduced: (t, price, floor = -Infinity) => {
+            const p = priceOf(t.members, price);
+            return pick(t, price, floor + p) - p;
+        },
+        usesOf: (t, price) => {
+            pick(t, price);
+            return [...t.members, ...chosen.filter(slot => slot >= 0).map(slot => n + slot)];
+        },
+        total: (teams) => assignRunes(teams).total
+    };
+}
+
 // 枚舉成員都在 pool（索引陣列）裡的合法隊伍；fixed >= 0 時每隊必含該角色。
 // value = 戰力 − 成員價格；只有 value >= gate.min 的隊伍才呼叫 visit(team, score, value)，
 // visit 可以隨時調高 gate.min。team 是重複使用的陣列，要保存請自行複製。
+// 符文有限的模型（model.options）改以「每人各自選最划算的符文」計分，是實際值的上界。
 // 這是最耗時的部分：前 4 人的加總先算好，最內層只補上第 5 人的影響。
 function enumerateTeams(model, pool, fixed, price, gate, visit, onProgress = () => {}) {
     const { n, restricted, flat, scale, ownAh, ownDef, pairAh, pairDef } = model;
@@ -158,8 +300,65 @@ function enumerateTeams(model, pool, fixed, price, gate, visit, onProgress = () 
         stats.maxScore = maxScore;
         stats.maxValue = maxValue;
     }
+    // 符文有限時：戰力 = coef × 倍率，每人取「coef × 倍率 − 符文價格」最高的一種。
+    // 選項攤平成一條陣列，角色 j 的選項在 from[j] 到 from[j + 1] 之間
+    const { options, constant } = model;
+    const from = new Int32Array(n + 1);
+    if (options) options.forEach((list, j) => { from[j + 1] = from[j] + list.length; });
+    const mult = new Float64Array(from[n]), cost = new Float64Array(from[n]);
+    if (options) options.forEach((list, j) => list.forEach((o, x) => {
+        mult[from[j] + x] = o.mult;
+        cost[from[j] + x] = o.slot < 0 ? 0 : price[n + o.slot];
+    }));
+    const four = new Int32Array(4), ah = new Float64Array(4), def = new Float64Array(4);
+    function runeLeaf(start, count) {
+        let fixedPart = 0;
+        for (let x = 0; x < 4; x++) four[x] = team[prefix[x]];
+        for (let x = 0; x < 4; x++) {
+            const j = four[x];
+            let sumAh = ownAh[j], sumDef = ownDef[j];
+            for (let y = 0; y < 4; y++) {
+                if (y === x) continue;
+                sumAh += pairAh[four[y] * n + j]; sumDef += pairDef[four[y] * n + j];
+            }
+            ah[x] = sumAh; def[x] = sumDef;
+            fixedPart += constant[j] - price[j];
+        }
+        let total = 0, maxValue = stats.maxValue;
+        for (let i = start; i < m; i++) {
+            const e = pool[i];
+            if (count + restricted[e] > 1) continue;
+            const en = e * n;
+            let v = fixedPart + constant[e] - price[e];
+            let eAh = ownAh[e], eDef = ownDef[e];
+            for (let x = 0; x < 5; x++) {
+                let j, coef;
+                if (x < 4) {
+                    j = four[x];
+                    coef = flat[j] + scale[j] * (ah[x] + pairAh[en + j]) * (def[x] + pairDef[en + j]);
+                    eAh += pairAh[j * n + e]; eDef += pairDef[j * n + e];
+                } else {
+                    j = e;
+                    coef = flat[e] + scale[e] * eAh * eDef;
+                }
+                let o = from[j];
+                let top = coef * mult[o] - cost[o];
+                for (o++; o < from[j + 1]; o++) {
+                    const w = coef * mult[o] - cost[o];
+                    if (w > top) top = w;
+                }
+                v += top;
+            }
+            total++;
+            if (v > maxValue) maxValue = v;
+            if (v >= gate.min) { team[last] = e; visit(team, v, v); }
+        }
+        stats.total += total;
+        stats.maxValue = maxValue;
+    }
+    const finish = options ? runeLeaf : leaf;
     (function rec(depth, start, count) {
-        if (depth === last) { leaf(start, count); return; }
+        if (depth === last) { finish(start, count); return; }
         for (let i = start; i <= m - (free - depth); i++) {
             const c = count + restricted[pool[i]];
             if (c > 1) continue;
@@ -180,6 +379,7 @@ function unpackTeam(id) {
 const priceOf = (t, price) => price[t[0]] + price[t[1]] + price[t[2]] + price[t[3]] + price[t[4]];
 const isFree = (t, used) => !(used[t[0]] || used[t[1]] || used[t[2]] || used[t[3]] || used[t[4]]);
 const markTeam = (t, used, value) => { for (const i of t) used[i] = value; };
+const priceTotal = (price, cap) => price.reduce((sum, p, i) => sum + p * cap[i], 0);
 const sumScore = (teams) => teams.reduce((sum, t) => sum + t.score, 0);
 
 // 收集「戰力 − 成員價格」最高的 KEEP 隊（價格全 0 就是單純的戰力排行）
@@ -190,6 +390,11 @@ function collectTop(model, price, onProgress) {
     const sortedOrder = () => Array.from({ length: len }, (_, i) => i).sort((x, y) => values[y] - values[x]);
     const all = Array.from({ length: model.n }, (_, i) => i);
     const { total } = enumerateTeams(model, all, -1, price, gate, (team, s, v) => {
+        if (model.options) {
+            // 枚舉給的是上界，換成考慮隊內符文數量的值
+            v = model.reduced(model.toTeam(Array.from(team)), price, gate.min);
+            if (v < gate.min) return;
+        }
         if (len === BUFFER) {
             // 滿了就只留前 KEEP 名，並把門檻提高到第 KEEP 名
             const order = sortedOrder().slice(0, KEEP);
@@ -201,7 +406,7 @@ function collectTop(model, price, onProgress) {
         }
         values[len] = v; scores[len] = s; ids[len] = packTeam(team); len++;
     }, onProgress);
-    const list = sortedOrder().slice(0, KEEP).map(r => ({ score: scores[r], members: unpackTeam(ids[r]) }));
+    const list = sortedOrder().slice(0, KEEP).map(r => model.toTeam(unpackTeam(ids[r]), scores[r]));
     return { list, total, complete: total <= KEEP };
 }
 
@@ -222,24 +427,33 @@ function pickGreedy(list, k, n) {
 // 每個角色只能用一次，把這個限制換成「角色價格」：搶手的角色價格高。
 //   任何 k 隊總和 <= Σ(戰力 − 成員價格) + 全部價格總和
 // 以次梯度法把右邊壓低，就能剪掉絕大多數隊伍，剩下的再做 branch & bound。
+// 符文有限時，符文也是同樣處理的資源（model.cap 是各資源的數量）。
 // incumbent：前一輪已找到的解，當作下界。
-function solveGroups(list, k, n, startPrice, incumbent) {
-    let price = Float64Array.from(startPrice || new Float64Array(n));
+function solveGroups(model, list, k, startPrice, incumbent) {
+    const { n, cap } = model;
+    const size = cap.length;
+    const nodeLimit = model.options ? RUNE_NODE_LIMIT : NODE_LIMIT;
+    let price = Float64Array.from(startPrice || new Float64Array(size));
     let bestTeams = incumbent ? incumbent.teams : null;
     let best = incumbent && incumbent.teams ? incumbent.total : -Infinity;
     const tryPick = (sorted) => {
         const picked = pickGreedy(sorted, k, n);
-        if (picked.length === k && sumScore(picked) > best) { best = sumScore(picked); bestTeams = picked; }
+        if (picked.length < k) return;
+        const total = model.total(picked);
+        if (total > best) { best = total; bestTeams = picked; }
     };
-    const byReduced = (p) => list.map(t => ({ t, v: t.score - priceOf(t.members, p) })).sort((x, y) => y.v - x.v);
+    const byReduced = (p) => list.map(t => ({ t, v: model.reduced(t, p) })).sort((x, y) => y.v - x.v);
     tryPick(list);
 
     let bestPrice = price, bestBound = Infinity, theta = 1, stall = 0;
+    const values = model.options ? new Float64Array(list.length) : null;
     for (let iter = 0; iter < 200; iter++) {
         // 放寬不重複限制後的前 k 名
         const top = [];
-        for (const t of list) {
-            const v = t.score - priceOf(t.members, price);
+        for (let r = 0; r < list.length; r++) {
+            const t = list[r];
+            const v = model.reduced(t, price, top.length === k ? top[k - 1].v : -Infinity);
+            if (values) values[r] = v;
             if (top.length === k && v <= top[k - 1].v) continue;
             top.push({ t, v });
             top.sort((x, y) => y.v - x.v);
@@ -247,16 +461,22 @@ function solveGroups(list, k, n, startPrice, incumbent) {
         }
         let bound = 0;
         for (const x of top) bound += x.v;
-        for (const p of price) bound += p;
+        bound += priceTotal(price, cap);
+        // 符文有限時計分較慢，所以隨時淘汰「就算搭配最好的 k − 1 隊也贏不了目前解」的隊伍
+        if (values && iter % 4 === 3) {
+            const need = best + 1e-9 - priceTotal(price, cap) - (k - 1) * top[0].v;
+            list = list.filter((_, r) => values[r] > need);
+            if (list.length < k) return { teams: bestTeams, total: best, price: bound < bestBound ? price : bestPrice, finished: true };
+        }
         if (bound < bestBound - 1e-6) { bestBound = bound; bestPrice = price; stall = 0; }
         else if (++stall >= 8) { theta /= 2; stall = 0; price = bestPrice; }
         if (iter % 20 === 19) tryPick(byReduced(price).map(x => x.t));
         if (bestBound <= best + 1e-6) break;
 
-        const g = new Float64Array(n).fill(1);
-        for (const x of top) for (const i of x.t.members) g[i]--;
+        const g = Float64Array.from(cap);
+        for (const x of top) for (const i of model.usesOf(x.t, price)) g[i]--;
         let norm = 0;
-        for (let i = 0; i < n; i++) if (g[i] < 0 || price[i] > 0) norm += g[i] * g[i];
+        for (let i = 0; i < size; i++) if (g[i] < 0 || price[i] > 0) norm += g[i] * g[i];
         if (!norm) break;
         const target = best > 0 ? best : bestBound * 0.95;
         const step = theta * Math.max(bound - target, 1e-3) / norm;
@@ -265,18 +485,18 @@ function solveGroups(list, k, n, startPrice, incumbent) {
 
     const sorted = byReduced(bestPrice);
     tryPick(sorted.map(x => x.t));
-    const priceSum = bestPrice.reduce((x, y) => x + y, 0);
+    const priceSum = priceTotal(bestPrice, cap);
     const used = new Uint8Array(n);
     const stack = [];
     let nodes = 0;
     (function rec(start, reduced, left) {
         if (left === 0) {
-            const total = sumScore(stack);
+            const total = model.total(stack);
             if (total > best) { best = total; bestTeams = stack.slice(); }
             return;
         }
         for (let r = start; r < sorted.length; r++) {
-            if (priceSum + reduced + sorted[r].v * left <= best + 1e-9 || ++nodes > NODE_LIMIT) return;
+            if (priceSum + reduced + sorted[r].v * left <= best + 1e-9 || ++nodes > nodeLimit) return;
             const { t, v } = sorted[r];
             if (!isFree(t.members, used)) continue;
             markTeam(t.members, used, 1);
@@ -286,7 +506,7 @@ function solveGroups(list, k, n, startPrice, incumbent) {
             markTeam(t.members, used, 0);
         }
     })(0, 0, k);
-    return { teams: bestTeams, total: best, price: bestPrice, finished: nodes <= NODE_LIMIT };
+    return { teams: bestTeams, total: best, price: bestPrice, finished: nodes <= nodeLimit };
 }
 
 // 同一個 worker 先算配隊再算抽卡建議時，沿用同一份基準結果
@@ -358,10 +578,12 @@ function optimize({ actors, weapon = '保定', restrictWeapons = true, teamCount
     };
 }
 
-// 算出單隊排行與 k 隊最佳；pool / price 供 advise 沿用
-function solveRoster(model, teamCount, onProgress = () => {}) {
+// 算出單隊排行與 k 隊最佳；pool / price 供 advise 沿用。
+// startPrice：條件相近的前一次結果的價格，有給就直接從它開始收候選（不產生單隊排行）
+function solveRoster(model, teamCount, onProgress = () => {}, startPrice = null) {
     const { n, restricted } = model;
-    const first = collectTop(model, new Float64Array(n), v => onProgress(v * 0.5));
+    const size = model.cap.length;
+    const first = collectTop(model, startPrice || new Float64Array(size), v => onProgress(v * 0.5));
     const base = {
         byScore: first.list, totalTeams: first.total, scoresComplete: first.complete,
         k: 1, best: null, exact: true, pool: first.list
@@ -376,10 +598,11 @@ function solveRoster(model, teamCount, onProgress = () => {}) {
     if (k < 2) return base;
 
     let list = first.list;
-    let price = new Float64Array(n);
+    let price = new Float64Array(size);
     let cut = -Infinity;  // 沒收進 list 的隊伍，「戰力 − 價格」都不超過這個值
-    let found = solveGroups(list, k, n);
+    let found = solveGroups(model, list, k, startPrice);
     base.exact = first.complete && found.finished;
+    if (startPrice && !first.complete) prove(first.list, startPrice);
     if (first.complete) price = found.price;
     // 候選有截斷時，改依「扣掉價格後」的排名補收，直到能證明沒收到的隊伍不可能更好。
     // 各輪候選要累積：只留最新一批的話價格會來回震盪，甚至湊不出 k 隊。
@@ -387,22 +610,26 @@ function solveRoster(model, teamCount, onProgress = () => {}) {
     for (let round = 0; round < 8 && !first.complete && !base.exact; round++) {
         price = found.price;
         const more = collectTop(model, price, v => onProgress(0.5 + v * 0.5)).list;
-        const value = (t) => t.score - priceOf(t.members, price);
-        const highest = value(more[0]);
-        cut = value(more[more.length - 1]);
         list = list.concat(more.filter(t => {
             const id = packTeam(t.members);
             return !known.has(id) && known.add(id);
         }));
-        found = solveGroups(list, k, n, price, found);
-        const missed = cut + (k - 1) * highest + price.reduce((x, y) => x + y, 0);
-        base.exact = found.finished && missed <= found.total + 1e-6;
+        found = solveGroups(model, list, k, price, found);
+        prove(more, price);
     }
     base.best = found.teams ? { teams: found.teams, total: found.total } : null;
     base.pool = list;
     base.price = price;
     base.cut = cut;
     return base;
+
+    // 用收候選時的價格，證明沒收進來的隊伍不可能組出更好的結果
+    function prove(collected, usedPrice) {
+        const highest = model.reduced(collected[0], usedPrice);
+        cut = model.reduced(collected[collected.length - 1], usedPrice);
+        const missed = cut + (k - 1) * highest + priceTotal(usedPrice, model.cap);
+        base.exact = found.finished && missed <= found.total + 1e-6;
+    }
 }
 
 // 抽卡建議：逐一把候選角色加入（或把已持有角色升到更高上限）後，重算單隊與多隊最佳。
@@ -490,4 +717,85 @@ function advise({ actors, candidates, weapon = '保定', restrictWeapons = true,
     }
 }
 
-if (typeof module !== 'undefined') module.exports = { optimize, advise };
+// 符文有限時的單隊前 topN 名（精確）；counts 是還能用的符文數
+function topRuneTeams(model, pool, topN, counts) {
+    const top = [];
+    const gate = { min: -Infinity };
+    enumerateTeams(model, pool, -1, new Float64Array(model.cap.length), gate, (team) => {
+        const t = model.toTeam(Array.from(team));
+        const { total, slots } = model.assignRunes([t], counts);
+        if (total <= gate.min) return;
+        top.push({ ...t, score: total, slots: slots[0] });
+        top.sort((x, y) => y.score - x.score);
+        if (top.length > topN) top.pop();
+        if (top.length === topN) gate.min = top[topN - 1].score;
+    });
+    return top;
+}
+
+// 用玩家持有的符文算單隊與多隊最佳。回傳格式同 optimize()，隊伍多了
+// mults（每人分到的符文倍率）；符文在多隊之間共用，所以不提供單隊排名。
+function optimizeRunes({ actors, runes, restrictWeapons = true, teamCount = 3, topN = 5 }, onProgress = () => {}) {
+    if (actors.length < 5) return { totalTeams: 0, top: [], groups: null };
+    const model = createRuneModel(actors, runes, restrictWeapons);
+    const describe = (t, slots) => {
+        const mults = t.members.map((j, x) => (slots[x] < 0 ? model.fallback[j] : model.held[slots[x]].mult));
+        const powers = t.coef.map((c, x) => c * mults[x] + model.constant[t.members[x]]);
+        return { rank: null, score: powers.reduce((x, y) => x + y, 0), members: t.members, powers, mults };
+    };
+    const everyone = Array.from({ length: model.n }, (_, i) => i);
+    const all = model.held.map(r => r.count);
+    const top = topRuneTeams(model, everyone, topN, all);
+    onProgress(0.1);
+    const { totalTeams, k, best, exact } = solveRoster(model, teamCount, v => onProgress(0.1 + v * 0.9));
+    const result = { totalTeams, top: top.map((t, i) => ({ ...describe(t, t.slots), rank: i + 1 })), groups: null };
+    if (!best) return result;
+
+    // 對照組：依序挑最強，前面的隊伍先拿走符文
+    const greedy = [];
+    const used = new Uint8Array(model.n);
+    let left = all;
+    while (greedy.length < k) {
+        const t = greedy.length ? topRuneTeams(model, everyone.filter(i => !used[i]), 1, left)[0] : top[0];
+        if (!t) break;
+        markTeam(t.members, used, 1);
+        left = model.assignRunes([t], left).left;
+        greedy.push(describe(t, t.slots));
+    }
+    const { slots } = model.assignRunes(best.teams);
+    result.groups = {
+        k, exact,
+        best: { total: best.total, teams: best.teams.map((t, i) => describe(t, slots[i])).sort((x, y) => y.score - x.score) },
+        greedy: { total: sumScore(greedy), teams: greedy }
+    };
+    return result;
+}
+
+// 多一把 mult 倍符文時，各屬性分別能提升多少。回傳 [{ type, single, multi, exact }]
+function adviseRunes({ actors, runes, mult, restrictWeapons = true, teamCount = 3 }, onProgress = () => {}) {
+    const solve = (list, startPrice) => {
+        const model = createRuneModel(actors, list, restrictWeapons);
+        const everyone = Array.from({ length: model.n }, (_, i) => i);
+        const single = topRuneTeams(model, everyone, 1, model.held.map(r => r.count))[0]?.score || 0;
+        const { best, exact, price } = solveRoster(model, teamCount, undefined, startPrice);
+        return { single, multi: best ? best.total : single, exact, price };
+    };
+    if (actors.length < 5) return [];
+    const now = solve(runes);
+    const n = actors.length;
+    // 原本沒有的符文先用同倍率符文的平均價格當起點
+    const similar = runes.held.map((r, s) => (r.mult === mult && now.price ? now.price[n + s] : 0)).filter(p => p > 0);
+    const guess = similar.reduce((x, y) => x + y, 0) / (similar.length || 1);
+    const types = [...new Set(actors.map(a => a.weaponName))];
+    return types.map((type, i) => {
+        const held = runes.held.map(r => ({ ...r }));
+        const same = held.find(r => r.type === type && r.mult === mult);
+        if (same) same.count++;
+        else held.push({ type, mult, count: 1 });
+        const next = solve({ ...runes, held }, now.price && (same ? now.price : Float64Array.from([...now.price, guess])));
+        onProgress((i + 1) / types.length);
+        return { type, single: Math.max(0, next.single - now.single), multi: Math.max(0, next.multi - now.multi), exact: now.exact && next.exact };
+    });
+}
+
+if (typeof module !== 'undefined') module.exports = { optimize, advise, optimizeRunes, adviseRunes };
