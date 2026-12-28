@@ -17,11 +17,15 @@
 // task: 'advise' 時改算抽卡建議，另需 candidates，見 advise()。
 // task: 'runes' 時改用玩家持有的符文分配，另需 runes，見 optimizeRunes()。
 // task: 'buyRune' 時試算多一把符文的提升，見 adviseRunes()。
+// task: 'simulate' 時模擬抽卡，見 simulatePulls()。
 // 戰力公式與 pages/calculator.html、cal_power/find_top_teams.py 相同：
 //   等級 × 稀有度倍率 × 符文倍率 × (1 + ((1 + (攻擊%+血量%)/100) × (1 + 防禦%/100) − 1) × 0.2) / 10 + 4
 
 const KEEP = 20000;          // 保留的候選隊伍數
 const BUFFER = 1 << 16;      // 暫存區大小，滿了就修剪
+const SIM_ACTORS = 34;        // 模擬抽卡時只拿基礎戰力最高的這些人來配隊
+const SIM_KEEP = 3000;        // 模擬抽卡時保留的候選隊伍數
+const SIM_NODE_LIMIT = 1e5;
 const NODE_LIMIT = 2e7;       // 搜尋步數上限，超過就停下並標示為近似值
 const RUNE_NODE_LIMIT = 3e6;  // 符文有限時每一步較慢，上限也較低
 const RARITY_MULT = { R: 1.0, SR: 1.2, SSR: 1.4 };
@@ -35,8 +39,8 @@ if (typeof self !== 'undefined' && typeof importScripts === 'function') {
     self.onmessage = (event) => {
         const { id } = event.data;
         try {
-            const run = { advise, runes: optimizeRunes, buyRune: adviseRunes }[event.data.task] || optimize;
-            const result = run(event.data, (value) => self.postMessage({ id, type: 'progress', value }));
+            const run = { advise, runes: optimizeRunes, buyRune: adviseRunes, simulate: simulatePulls }[event.data.task] || optimize;
+            const result = run(event.data, (value, partial) => self.postMessage({ id, type: 'progress', value, partial }));
             self.postMessage({ id, type: 'done', result });
         } catch (error) {
             self.postMessage({ id, type: 'error', message: error.message || String(error) });
@@ -384,6 +388,7 @@ const sumScore = (teams) => teams.reduce((sum, t) => sum + t.score, 0);
 
 // 收集「戰力 − 成員價格」最高的 KEEP 隊（價格全 0 就是單純的戰力排行）
 function collectTop(model, price, onProgress) {
+    if (model.keep) return collectQuick(model, price);
     let values = new Float64Array(BUFFER), scores = new Float64Array(BUFFER), ids = new Float64Array(BUFFER);
     let len = 0;
     const gate = { min: -Infinity };
@@ -410,6 +415,35 @@ function collectTop(model, price, onProgress) {
     return { list, total, complete: total <= KEEP };
 }
 
+// 模擬抽卡用的 collectTop：緩衝區小、門檻拉得快，只排序最後留下來的隊伍
+function collectQuick(model, price) {
+    const { keep } = model;
+    const size = keep * 3;
+    const values = new Float64Array(size), scores = new Float64Array(size), ids = new Float64Array(size);
+    let len = 0;
+    const gate = { min: -Infinity };
+    const trim = () => {
+        if (len <= keep) return;
+        const min = values.slice(0, len).sort()[len - keep];
+        let to = 0;
+        for (let i = 0; i < len; i++) {
+            if (values[i] < min || to === keep) continue;
+            values[to] = values[i]; scores[to] = scores[i]; ids[to] = ids[i]; to++;
+        }
+        len = to;
+        gate.min = min;
+    };
+    const all = Array.from({ length: model.n }, (_, i) => i);
+    const { total } = enumerateTeams(model, all, -1, price, gate, (team, s, v) => {
+        if (len === size) { trim(); if (v < gate.min) return; }
+        values[len] = v; scores[len] = s; ids[len] = packTeam(team); len++;
+    });
+    trim();
+    const list = Array.from({ length: len }, (_, i) => i).sort((x, y) => values[y] - values[x])
+        .map(i => model.toTeam(unpackTeam(ids[i]), scores[i]));
+    return { list, total, complete: total <= keep };
+}
+
 // 依排序逐一挑不重複的隊伍
 function pickGreedy(list, k, n) {
     const used = new Uint8Array(n);
@@ -432,7 +466,7 @@ function pickGreedy(list, k, n) {
 function solveGroups(model, list, k, startPrice, incumbent) {
     const { n, cap } = model;
     const size = cap.length;
-    const nodeLimit = model.options ? RUNE_NODE_LIMIT : NODE_LIMIT;
+    const nodeLimit = model.keep ? SIM_NODE_LIMIT : model.options ? RUNE_NODE_LIMIT : NODE_LIMIT;
     let price = Float64Array.from(startPrice || new Float64Array(size));
     let bestTeams = incumbent ? incumbent.teams : null;
     let best = incumbent && incumbent.teams ? incumbent.total : -Infinity;
@@ -446,7 +480,7 @@ function solveGroups(model, list, k, startPrice, incumbent) {
     tryPick(list);
 
     let bestPrice = price, bestBound = Infinity, theta = 1, stall = 0;
-    const values = model.options ? new Float64Array(list.length) : null;
+    const values = model.options || model.keep ? new Float64Array(list.length) : null;
     for (let iter = 0; iter < 200; iter++) {
         // 放寬不重複限制後的前 k 名
         const top = [];
@@ -462,7 +496,7 @@ function solveGroups(model, list, k, startPrice, incumbent) {
         let bound = 0;
         for (const x of top) bound += x.v;
         bound += priceTotal(price, cap);
-        // 符文有限時計分較慢，所以隨時淘汰「就算搭配最好的 k − 1 隊也贏不了目前解」的隊伍
+        // 符文有限（計分較慢）或模擬抽卡（要算很多次）時，隨時淘汰「就算搭配最好的 k − 1 隊也贏不了目前解」的隊伍
         if (values && iter % 4 === 3) {
             const need = best + 1e-9 - priceTotal(price, cap) - (k - 1) * top[0].v;
             list = list.filter((_, r) => values[r] > need);
@@ -580,7 +614,7 @@ function optimize({ actors, weapon = '保定', restrictWeapons = true, teamCount
 
 // 算出單隊排行與 k 隊最佳；pool / price 供 advise 沿用。
 // startPrice：條件相近的前一次結果的價格，有給就直接從它開始收候選（不產生單隊排行）
-function solveRoster(model, teamCount, onProgress = () => {}, startPrice = null) {
+function solveRoster(model, teamCount, onProgress = () => {}, startPrice = null, rounds = 8) {
     const { n, restricted } = model;
     const size = model.cap.length;
     const first = collectTop(model, startPrice || new Float64Array(size), v => onProgress(v * 0.5));
@@ -607,7 +641,7 @@ function solveRoster(model, teamCount, onProgress = () => {}, startPrice = null)
     // 候選有截斷時，改依「扣掉價格後」的排名補收，直到能證明沒收到的隊伍不可能更好。
     // 各輪候選要累積：只留最新一批的話價格會來回震盪，甚至湊不出 k 隊。
     const known = new Set(first.complete ? [] : list.map(t => packTeam(t.members)));
-    for (let round = 0; round < 8 && !first.complete && !base.exact; round++) {
+    for (let round = 0; round < rounds && !first.complete && !base.exact; round++) {
         price = found.price;
         const more = collectTop(model, price, v => onProgress(0.5 + v * 0.5)).list;
         list = list.concat(more.filter(t => {
@@ -798,4 +832,74 @@ function adviseRunes({ actors, runes, mult, restrictWeapons = true, teamCount = 
     });
 }
 
-if (typeof module !== 'undefined') module.exports = { optimize, advise, optimizeRunes, adviseRunes };
+// 模擬抽卡用的快速配隊：只看基礎戰力最高的 SIM_ACTORS 人、不證明最佳，誤差遠小於抽卡的運氣
+function quickTotals(actors, weapon, restrictWeapons, teamCount) {
+    const strength = (a) => a.level * (RARITY_MULT[a.scarcity] || 1);
+    const picked = actors.slice().sort((x, y) => strength(y) - strength(x)).slice(0, SIM_ACTORS);
+    if (picked.length < 5) return { single: 0, multi: 0 };
+    const model = { ...createModel(picked, weapon, restrictWeapons), keep: SIM_KEEP };
+    const { byScore, best } = solveRoster(model, teamCount, undefined, null, 3);
+    const single = byScore.length ? byScore[0].score : 0;
+    return { single, multi: best ? best.total : single };
+}
+
+// 每個卡池各模擬 samples 次「抽 pulls 抽後整隊重算」，回傳平均提升與運氣好壞的範圍。
+// 一次抽到很多角色時會互相搶位置，把各角色的提升相加會高估一倍以上，所以只能整隊重算。
+// pools: [{ pickup, picks: [[名稱, 機率]] }]；每 pity 抽必出一張 pickup，中途自然抽到不會重置
+// 每 batch 次就經由 onProgress 的第二個參數回報一次目前結果，頁面可以邊算邊顯示
+// stages: { 名稱: { index, actors } }，index 為已持有角色的索引（未持有 -1），actors[i] 是多 i + 1 張後的狀態
+function simulatePulls({ actors, pools, stages, pulls, pity, samples = 60, batch = 10, weapon = '保定', restrictWeapons = true, teamCount = 3 }, onProgress = () => {}) {
+    const now = quickTotals(actors, weapon, restrictWeapons, teamCount);
+    // 看板角色排最前面、其餘依名稱，再讓各卡池共用同一串亂數，比較時運氣成分會互相抵消
+    const tables = pools.map(({ pickup, picks }) => {
+        const sorted = picks.slice().sort((x, y) => (y[0] === pickup) - (x[0] === pickup) || (x[0] < y[0] ? -1 : 1));
+        let sum = 0;
+        return { pickup, names: sorted.map(x => x[0]), upto: sorted.map(x => (sum += x[1])) };
+    });
+    const results = pools.map(() => ({ single: [], multi: [], copies: 0 }));
+    let seed = 20261228;
+    const random = () => (seed = seed * 48271 % 2147483647) / 2147483647;
+    for (let r = 0; r < samples; r++) {
+        const rolls = Float64Array.from({ length: pulls }, random);
+        tables.forEach(({ pickup, names, upto }, p) => {
+            const copies = new Map();
+            for (let i = 0; i < pulls; i++) {
+                let name = pickup;
+                if (!pickup || (i + 1) % pity) {
+                    const x = upto.findIndex(u => rolls[i] < u);
+                    if (x < 0) continue;
+                    name = names[x];
+                }
+                copies.set(name, (copies.get(name) || 0) + 1);
+            }
+            const roster = actors.slice();
+            copies.forEach((count, name) => {
+                const stage = stages[name];
+                if (!stage || !stage.actors.length) return;
+                const actor = stage.actors[Math.min(count, stage.actors.length) - 1];
+                if (stage.index >= 0) roster[stage.index] = actor;
+                else roster.push(actor);
+            });
+            const { single, multi } = quickTotals(roster, weapon, restrictWeapons, teamCount);
+            results[p].single.push(Math.max(0, single - now.single));
+            results[p].multi.push(Math.max(0, multi - now.multi));
+            results[p].copies += copies.get(pickup) || 0;
+        });
+        const ran = r + 1;
+        onProgress(ran / samples, ran % batch === 0 && ran < samples ? report(ran) : undefined);
+    }
+    return report(samples);
+
+    function summarize(list) {
+        const sorted = list.slice().sort((x, y) => x - y);
+        const mean = list.reduce((x, y) => x + y, 0) / list.length;
+        const variance = list.reduce((sum, x) => sum + (x - mean) ** 2, 0) / list.length;
+        const at = (q) => sorted[Math.min(list.length - 1, Math.floor(q * list.length))];
+        return { mean, error: Math.sqrt(variance / list.length), low: at(0.1), high: at(0.9) };
+    }
+    function report(ran) {
+        return results.map(({ single, multi, copies }) => ({ single: summarize(single), multi: summarize(multi), copies: copies / ran }));
+    }
+}
+
+if (typeof module !== 'undefined') module.exports = { optimize, advise, optimizeRunes, adviseRunes, simulatePulls, quickTotals };

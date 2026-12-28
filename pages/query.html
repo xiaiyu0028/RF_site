@@ -410,6 +410,7 @@
                 if (event.target.id !== 'advicePulls') return;
                 advicePulls = Math.min(2000, Math.max(1, parseInt(event.target.value, 10) || GACHA_PITY));
                 renderGachaAdvice();
+                ensurePoolSimulation();
             });
             document.querySelectorAll('[data-team-rune]').forEach(button => {
                 button.addEventListener('click', () => setTeamRune(button.getAttribute('data-team-rune')));
@@ -1393,6 +1394,9 @@
         const GACHA_LADDER = { SSR: { start: 80, step: 55 }, SR: { start: 60, step: 25 }, R: { start: 30, step: 15 } };
         const GACHA_FULL_COPIES = 5;
         const GACHA_PITY = 200;  // 200 抽必出一隻該卡池的看板角色
+        const RERUN_LIMIT = 6;     // 復刻最多模擬幾名
+        const POOL_SIM_SAMPLES = 100;  // 每個卡池模擬幾次
+        const poolSims = { current: null, max: null };  // 模擬抽卡結果 { pulls, results, reruns }
         const RERUN_MARGIN = 1.1;  // 復刻比現在最好的卡池多出一成以上才建議等
         let actorPools = [];
         let regularPools = [];  // 所有陣營的常駐池與陣營池（網站資料），用來判斷限定角色
@@ -1514,10 +1518,11 @@
                 ? `<div class="alert alert-info">${parts.join('<br>')}${updated ? `<br><small>國策資料更新於 ${updated}</small>` : ''}</div>` : '';
         }
 
-        // 名稱有寫屬性就用名稱，否則看圖檔代號（例如 w09C、01SPC1）
+        // 名稱有寫屬性就用名稱；雞腿（唯一的 9.5 倍）是爆裂；其他看圖檔代號（例如 w09C、01SPC1）
         function getRuneType(prototype) {
             const types = Object.values(RUNE_TYPES).map(type => type.name);
             const named = types.find(type => (prototype?.name || '').includes(type));
+            if (!named && getRuneInfo(prototype)?.mult === 9.5) return '爆裂';
             const code = (prototype?.image || '').match(/\/w?0([1-9])[^/]*$/)?.[1];
             return named || RUNE_TYPES[code]?.name || null;
         }
@@ -1655,7 +1660,7 @@
         function runTeamWorker(mode, roster, onProgress, extra = {}) {
             return new Promise((resolve, reject) => {
                 if (!teamWorkers.has(mode)) {
-                    teamWorkers.set(mode, { worker: new Worker('../js/team-optimizer-worker.js?v=20261228') });
+                    teamWorkers.set(mode, { worker: new Worker('../js/team-optimizer-worker.js?v=20261228b') });
                 }
                 const entry = teamWorkers.get(mode);
                 const id = ++teamRequestId;
@@ -1663,7 +1668,7 @@
                 entry.worker.onmessage = (event) => {
                     const msg = event.data;
                     if (msg.id !== id) return;
-                    if (msg.type === 'progress') onProgress(msg.value);
+                    if (msg.type === 'progress') onProgress(msg.value, msg.partial);
                     else if (msg.type === 'done') resolve(msg.result);
                     else if (msg.type === 'error') reject(new Error(msg.message));
                 };
@@ -1685,6 +1690,10 @@
             const jobId = ++teamJobId;
             ['current', 'max'].forEach(mode => {
                 stopTeamWorker(mode);
+                if (!keepPlain) {
+                    stopTeamWorker(`${mode}:sim`);
+                    poolSims[mode] = null;
+                }
                 teamResults[mode] = null;
                 teamProgress[mode] = 0;
                 if (keepPlain && adviceResults[mode]?.error) adviceResults[mode] = null;
@@ -1764,7 +1773,7 @@
                         candidates: candidates.map(({ index, variants }) => ({ index, variants }))
                     });
                     if (stale()) return;
-                    adviceResults[mode] = { candidates, result: advice };
+                    adviceResults[mode] = { candidates, result: advice, roster, parsed };
                 }
             } catch (error) {
                 if (stale()) return;
@@ -1774,6 +1783,7 @@
             }
             stopTeamWorker(mode);
             renderGachaAdvice();
+            if (mode === teamMode) ensurePoolSimulation();
         }
 
         function setTeamMode(mode) {
@@ -1783,6 +1793,7 @@
             });
             renderTeamResult();
             renderGachaAdvice();
+            ensurePoolSimulation();
         }
 
         function formatPower(value) {
@@ -2043,34 +2054,130 @@
             renderGachaAdvice();
         }
 
-        // 抽 pulls 次後，某角色「用得到的張數」期望值（超過 need 張就沒有幫助）。
-        // pity > 0 時連續 pity 抽沒中就必中，抽中後重新計算。
-        function expectedUsefulCopies(rate, pulls, need, pity) {
-            const span = pity || 1;
-            // state[m][s]：已有 m 張、已連續 s 抽沒中的機率（沒有保底時不記 s）
-            let state = Array.from({ length: need }, () => new Float64Array(span));
-            state[0][0] = 1;
-            let expected = 0;
-            for (let i = 0; i < pulls; i++) {
-                const next = Array.from({ length: need }, () => new Float64Array(span));
-                for (let m = 0; m < need; m++) {
-                    for (let miss = 0; miss < span; miss++) {
-                        const prob = state[m][miss];
-                        if (!prob) continue;
-                        const hit = pity && miss === pity - 1 ? 1 : rate;
-                        expected += prob * hit;
-                        if (m + 1 < need) next[m + 1][0] += prob * hit;
-                        if (hit < 1) next[m][pity ? miss + 1 : 0] += prob * (1 - hit);
-                    }
+        // 抽到 copies 張平均要幾抽。有保底時每 GACHA_PITY 抽固定必出一張，中途自然抽到不會重置
+        const averagePullsCache = new Map();
+        function averagePulls(rate, copies, hasPity) {
+            if (!hasPity) return copies / rate;
+            const key = `${rate}|${copies}`;
+            if (averagePullsCache.has(key)) return averagePullsCache.get(key);
+            let state = new Float64Array(copies);  // state[m]：目前有 m 張、還沒抽滿的機率
+            state[0] = 1;
+            let average = 0;
+            for (let pull = 1; pull <= copies * GACHA_PITY; pull++) {
+                average += state.reduce((sum, p) => sum + p, 0);
+                const hit = pull % GACHA_PITY === 0 ? 1 : rate;
+                const next = new Float64Array(copies);
+                for (let m = 0; m < copies; m++) {
+                    next[m] += state[m] * (1 - hit);
+                    if (m + 1 < copies) next[m + 1] += state[m] * hit;
                 }
                 state = next;
             }
-            return expected;
+            averagePullsCache.set(key, average);
+            return average;
         }
 
-        // 平均要幾抽才會中一張
-        function averagePulls(rate, pity) {
-            return pity ? (1 - Math.pow(1 - rate, pity)) / rate : 1 / rate;
+        // 抽 pulls 抽平均拿到幾張看板角色
+        function expectedPickups(rate, pulls) {
+            const guaranteed = Math.floor(pulls / GACHA_PITY);
+            return guaranteed + (pulls - guaranteed) * rate;
+        }
+
+        // 沒在 PU 的限定 SSR：只能等復刻，取抽滿後提升最多的幾名
+        function getRerunCandidates({ candidates, result }) {
+            const pickups = new Set(actorPools.map(pool => pool.pickup));
+            if (!regularPools.length || !actorPools.some(pool => pool.endsAt && pool.pickup)) return [];
+            return candidates.map((c, i) => ({ ...c, gain: result.gains[i] }))
+                .filter(c => c.scarcity === 'SSR' && c.gain.full.multi >= 0.05
+                    && !pickups.has(c.name) && !getRegularSources(c.name).length)
+                .sort((a, b) => b.gain.full.multi - a.gain.full.multi)
+                .slice(0, RERUN_LIMIT);
+        }
+
+        // 某角色再多 1、2、3… 張後的狀態，直到滿級；已經滿級就是空陣列
+        function buildDrawStage(parsed, roster, name) {
+            const data = parsed[name];
+            const ladder = GACHA_LADDER[data?.scarcity];
+            if (!ladder) return null;
+            const index = roster.findIndex(a => a.name === name);
+            const max = TEAM_RARITY_CAP[data.scarcity];
+            let level = index >= 0 ? roster[index].level
+                : ladder.start + (Math.min(getUsablePieces(name), GACHA_FULL_COPIES - 1) - 1) * ladder.step;
+            const actors = [];
+            while (level < max) {
+                level = Math.min(level + ladder.step, max);
+                actors.push(toTeamActor(name, data, level, index >= 0 && roster[index].star));
+            }
+            return { index, actors };
+        }
+
+        // 用試算抽數模擬各卡池與復刻，只算目前看的等級模式；條件沒變就沿用
+        async function ensurePoolSimulation() {
+            const mode = teamMode;
+            const data = adviceResults[mode];
+            if (!data || data.error || !data.result.baseSingle || !actorPools.length) return;
+            if (poolSims[mode]?.pulls === advicePulls && !poolSims[mode].error) return;
+            ['current', 'max'].forEach(m => {
+                stopTeamWorker(`${m}:sim`);
+                if (poolSims[m] && !poolSims[m].done) poolSims[m] = null;
+            });
+            const sim = poolSims[mode] = { pulls: advicePulls, results: null, startedAt: Date.now(), progress: 0, done: false };
+            const picksOf = (rates) => [...rates].map(([name, rate]) => [name, rate]);
+            const pools = actorPools.map(pool => ({ pickup: pool.pickup, picks: picksOf(pool.rates) }));
+            // 復刻池：拿現在的限時池，把 PU 換成該角色
+            const limited = actorPools.find(pool => pool.endsAt && pool.pickup);
+            const reruns = getRerunCandidates(data);
+            reruns.forEach(c => {
+                const rates = new Map(limited.rates);
+                rates.delete(limited.pickup);
+                rates.set(c.name, limited.rates.get(limited.pickup));
+                pools.push({ pickup: c.name, picks: picksOf(rates) });
+            });
+            const stages = {};
+            pools.forEach(pool => pool.picks.forEach(([name]) => {
+                if (!(name in stages)) stages[name] = buildDrawStage(data.parsed, data.roster, name);
+            }));
+            const setResults = (results) => {
+                sim.results = results.slice(0, actorPools.length);
+                sim.reruns = reruns.map((c, i) => ({ c, result: results[actorPools.length + i] }));
+                sim.rerunRate = limited ? limited.rates.get(limited.pickup) : 0;
+            };
+            renderGachaAdvice();
+            try {
+                const results = await runTeamWorker(`${mode}:sim`, data.roster, (value, partial) => {
+                    if (poolSims[mode] !== sim) return;
+                    sim.progress = value;
+                    if (partial) {
+                        setResults(partial);
+                        refreshAdviceAfterSimulation();
+                    }
+                    const label = document.getElementById('poolSimProgress');
+                    if (label && teamMode === mode) label.textContent = getSimulationProgress(sim);
+                }, { task: 'simulate', pools, stages, pulls: sim.pulls, pity: GACHA_PITY, samples: POOL_SIM_SAMPLES });
+                setResults(results);
+                sim.done = true;
+            } catch (error) {
+                if (poolSims[mode] !== sim) return;
+                sim.error = error.message;
+            }
+            if (poolSims[mode] !== sim) return;
+            stopTeamWorker(`${mode}:sim`);
+            refreshAdviceAfterSimulation();
+        }
+
+        // 正在輸入試算抽數時先不重畫，等離開輸入框再更新
+        function refreshAdviceAfterSimulation() {
+            const input = document.getElementById('advicePulls');
+            if (!input || document.activeElement !== input) return renderGachaAdvice();
+            input.onblur = () => setTimeout(renderGachaAdvice);
+        }
+
+        function getSimulationProgress(sim) {
+            const ran = Math.round(sim.progress * POOL_SIM_SAMPLES);
+            const left = (Date.now() - sim.startedAt) * (1 - sim.progress) / sim.progress / 1000;
+            const eta = ran < 2 ? '正在估計剩餘時間'
+                : left < 60 ? `大約還要 ${Math.max(1, Math.ceil(left))} 秒` : `大約還要 ${Math.ceil(left / 60)} 分鐘`;
+            return `${ran}/${POOL_SIM_SAMPLES} 次，${eta}`;
         }
 
         // 限定：所有陣營的常駐池與陣營池都抽不到（沒列出或機率 0%），只能等限時 PU。判斷方式同 characters.html
@@ -2116,11 +2223,11 @@
                     actorPools.forEach(pool => {
                         const rate = pool.rates.get(c.name);
                         if (!rate) return;
-                        const pity = pool.pickup === c.name ? GACHA_PITY : 0;
-                        const average = averagePulls(rate, pity);
+                        const pity = pool.pickup === c.name;
+                        const average = averagePulls(rate, c.copies, pity);
                         if (!source || average < source.average) source = { pool, rate, pity, average };
                     });
-                    return { ...c, perCopy, source, perHundred: source ? perCopy * 100 / source.average : 0 };
+                    return { ...c, perCopy, source, perHundred: source ? c.gain.full[metric] * 100 / source.average : 0 };
                 })
                 .sort((a, b) => hasPools
                     ? b.perHundred - a.perHundred || b.perCopy - a.perCopy
@@ -2140,86 +2247,74 @@
             }
 
             const gainText = (value) => value >= 0.05 ? `+${formatPower(value)}` : '—';
-            let rerun = null;
+            let bestStat = null;  // 現在最好的卡池
+            const sim = poolSims[teamMode]?.results && poolSims[teamMode].pulls === advicePulls ? poolSims[teamMode] : null;
             const cell = (gain) => `三隊 ${gainText(gain.multi)}<br>單隊 ${gainText(gain.single)}`;
             const percent = (rate) => `${Number((rate * 100).toFixed(2))}%`;
             const count = (value) => Math.ceil(value).toLocaleString('zh-TW');
 
             if (hasPools) {
-                // 每個池：各角色用得到的張數期望值 × 平均每張提升
-                const pools = actorPools.map(pool => {
-                    const parts = rows.filter(c => pool.rates.has(c.name)).map(c => ({
-                        c,
-                        value: c.perCopy * expectedUsefulCopies(pool.rates.get(c.name), advicePulls, c.copies,
-                            pool.pickup === c.name ? GACHA_PITY : 0)
-                    })).sort((a, b) => b.value - a.value);
-                    const value = parts.reduce((sum, x) => sum + x.value, 0);
-                    const pickupValue = parts.find(x => x.c.name === pool.pickup)?.value || 0;
-                    return { pool, parts, value, pickupValue, otherValue: value - pickupValue };
-                }).sort((a, b) => b.value - a.value);
+                const pulls = advicePulls.toLocaleString('zh-TW');
                 const pickupRow = (pool) => rows.find(c => c.name === pool.pickup);
-                const best = pools[0];
-                const bestPickup = pickupRow(best.pool);
-
-                // 沒在 PU 的限定角色：假設用現在限時池的 PU 機率復刻，非保底角色的部分取現有限時池平均
-                const limitedPools = pools.filter(({ pool }) => pool.endsAt && pool.pickup);
-                const pickups = new Set(actorPools.map(pool => pool.pickup));
-                if (regularPools.length && limitedPools.length) {
-                    const rate = limitedPools.reduce((sum, { pool }) => sum + pool.rates.get(pool.pickup), 0) / limitedPools.length;
-                    const useful = new Map();
-                    const usefulCopies = (need) => {
-                        if (!useful.has(need)) useful.set(need, expectedUsefulCopies(rate, advicePulls, need, GACHA_PITY));
-                        return useful.get(need);
-                    };
-                    const reruns = rows.filter(c => c.scarcity === 'SSR' && !pickups.has(c.name) && !getRegularSources(c.name).length)
-                        .map(c => {
-                            const own = c.perCopy * usefulCopies(c.copies);
-                            const others = limitedPools.reduce((sum, { parts, otherValue }) =>
-                                sum + otherValue - (parts.find(x => x.c.name === c.name)?.value || 0), 0) / limitedPools.length;
-                            return { c, own, value: own + others };
-                        })
-                        .sort((a, b) => b.value - a.value);
-                    rerun = { rate, list: reruns, better: reruns.filter(x => x.value > best.value * RERUN_MARGIN), best };
-                }
-
-                html += best.value >= 0.05 ? `
-                    <div class="alert alert-success">建議抽 <strong>${escapeHtml(best.pool.name)}</strong>：
-                        用 ${advicePulls.toLocaleString('zh-TW')} 抽的推估提升最高（${metricLabel}約 +${formatPower(best.value)}）。${bestPickup
-                            ? `保底角色 ${escapeHtml(bestPickup.name)} 再 ${bestPickup.copies} 張抽滿（最多 ${count(bestPickup.copies * GACHA_PITY)} 抽），共 +${formatPower(bestPickup.gain.full[metric])}。` : ''}</div>`
-                    : `<div class="alert alert-info">目前開放的卡池都沒有能提升${metricLabel}戰力的角色，可以先把抽數留著。</div>`;
-                if (rerun?.better.length) {
-                    html += `<div class="alert alert-warning">⏳ 不急的話可以先留抽數：同樣 ${advicePulls.toLocaleString('zh-TW')} 抽，等 ${rerun.better.slice(0, 3).map(x =>
-                        `<strong>${escapeHtml(x.c.name)}</strong>（約 +${formatPower(x.value)}）`).join('、')} 復刻再抽，推估比現在最好的卡池高一成以上。復刻時間沒有保證。</div>`;
-                }
                 html += `
                     <label style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px;">
                         試算抽數
                         <input type="number" class="form-control" id="advicePulls" min="1" max="2000" value="${advicePulls}" style="width: 110px;">
                         <small style="${muted}">你目前有 ${recruitCoupons.toLocaleString('zh-TW')} 抽</small>
-                    </label>
-                    <h3 style="margin: 8px 0 10px;">卡池排行</h3>
-                    <div class="table-container" style="margin-bottom: 24px;">
-                        <table class="table">
-                            <thead><tr><th>#</th><th>卡池</th><th>期間</th><th>保底角色</th><th>推估提升</th><th>其中保底角色</th><th>其他角色</th></tr></thead>
-                            <tbody>
-                                ${pools.map(({ pool, parts, value, pickupValue, otherValue }, i) => {
-                                    const pu = pickupRow(pool);
-                                    return `<tr>
-                                        <td>${i + 1}</td>
-                                        <td><strong>${escapeHtml(pool.name)}</strong>${pool.nationId ? `<br><small style="opacity: .7;">${escapeHtml(getNationName(pool.nationId))}陣營池</small>` : ''}</td>
-                                        <td>${formatPoolEnd(pool.endsAt)}</td>
-                                        <td>${!pool.pickup ? '—' : `${escapeHtml(pool.pickup)} <small style="opacity: .7;">${percent(pool.rates.get(pool.pickup))}</small><br><small style="opacity: .7;">${pu
-                                            ? `還差 ${pu.copies} 張，最多 ${count(pu.copies * GACHA_PITY)} 抽` : '對你沒有提升'}</small>`}</td>
-                                        <td><strong>${gainText(value)}</strong></td>
-                                        <td>${gainText(pickupValue)}</td>
-                                        <td style="white-space: normal;">${gainText(otherValue)}<br>${parts.filter(x => x.c.name !== pool.pickup && x.value >= 0.05).slice(0, 3).map(x =>
-                                            `<span style="white-space: nowrap;">${escapeHtml(x.c.name)} <small style="opacity: .7;">+${formatPower(x.value)}</small></span>`).join('、')}</td>
-                                    </tr>`;
-                                }).join('')}
-                            </tbody>
-                        </table>
-                    </div>
-                `;
+                    </label>`;
+                if (!sim) {
+                    html += poolSims[teamMode]?.error
+                        ? `<div class="alert alert-danger">模擬抽卡失敗：${escapeHtml(poolSims[teamMode].error)}</div>`
+                        : `<div class="alert alert-info">⏳ 正在模擬各卡池抽 ${pulls} 抽的結果（<span id="poolSimProgress">${poolSims[teamMode] ? getSimulationProgress(poolSims[teamMode]) : '準備中'}</span>）。跑完前幾次就會先顯示初步排行。</div>`;
+                } else {
+                    if (!sim.done && !sim.error) {
+                        html += `<div class="alert alert-info">⏳ 以下是初步結果，排名可能還會變動（已模擬 <span id="poolSimProgress">${getSimulationProgress(sim)}</span>）。</div>`;
+                    } else if (sim.error) {
+                        html += `<div class="alert alert-warning">模擬中途失敗，以下只是部分結果：${escapeHtml(sim.error)}</div>`;
+                    }
+                    const pools = actorPools.map((pool, i) => ({ pool, stat: sim.results[i][metric] })).sort((a, b) => b.stat.mean - a.stat.mean);
+                    bestStat = pools[0].stat;
+                    const best = pools[0].pool;
+                    const bestPickup = pickupRow(best);
+                    // 差距在模擬誤差內的卡池不硬分高下
+                    const close = pools.slice(1).filter(x => x.stat.mean >= 0.05 && bestStat.mean - x.stat.mean < 2 * bestStat.error);
+                    html += bestStat.mean >= 0.05 ? `
+                        <div class="alert alert-success">建議抽 <strong>${escapeHtml(best.name)}</strong>：
+                            抽 ${pulls} 抽後，${metricLabel}平均約 +${formatPower(bestStat.mean)}。${bestPickup
+                                ? `保底角色 ${escapeHtml(bestPickup.name)} 再 ${bestPickup.copies} 張抽滿，平均 ${count(averagePulls(best.rates.get(best.pickup), bestPickup.copies, true))} 抽、最多 ${count(bestPickup.copies * GACHA_PITY)} 抽，抽滿共 +${formatPower(bestPickup.gain.full[metric])}。` : ''}${close.length
+                                ? `<br>${close.map(x => `<strong>${escapeHtml(x.pool.name)}</strong>`).join('、')} 和它差不多，可以挑喜歡的角色抽。` : ''}</div>`
+                        : `<div class="alert alert-info">用 ${pulls} 抽，目前開放的卡池都幾乎不會提升${metricLabel}戰力，可以先把抽數留著。</div>`;
+                    const better = sim.reruns.filter(x => x.result[metric].mean > Math.max(bestStat.mean * RERUN_MARGIN, bestStat.mean + 2 * bestStat.error))
+                        .sort((a, b) => b.result[metric].mean - a.result[metric].mean);
+                    if (better.length) {
+                        html += `<div class="alert alert-warning">⏳ 不急的話可以先留抽數：同樣 ${pulls} 抽，等 ${better.slice(0, 3).map(x =>
+                            `<strong>${escapeHtml(x.c.name)}</strong>（平均約 +${formatPower(x.result[metric].mean)}）`).join('、')} 復刻再抽，平均比現在最好的卡池高一成以上。復刻時間沒有保證。</div>`;
+                    }
+                    html += `
+                        <h3 style="margin: 8px 0 10px;">卡池排行（抽 ${pulls} 抽）</h3>
+                        <div class="table-container" style="margin-bottom: 24px;">
+                            <table class="table">
+                                <thead><tr><th>#</th><th>卡池</th><th>期間</th><th>保底角色</th><th>平均拿到</th><th>平均提升</th><th>運氣差～好</th></tr></thead>
+                                <tbody>
+                                    ${pools.map(({ pool, stat }, i) => {
+                                        const pu = pickupRow(pool);
+                                        const rate = pool.pickup && pool.rates.get(pool.pickup);
+                                        return `<tr>
+                                            <td>${i + 1}</td>
+                                            <td><strong>${escapeHtml(pool.name)}</strong>${pool.nationId ? `<br><small style="opacity: .7;">${escapeHtml(getNationName(pool.nationId))}陣營池</small>` : ''}</td>
+                                            <td>${formatPoolEnd(pool.endsAt)}</td>
+                                            <td>${!pool.pickup ? '—' : `${escapeHtml(pool.pickup)} <small style="opacity: .7;">${percent(rate)}</small><br><small style="opacity: .7;">${pu
+                                                ? `還差 ${pu.copies} 張：平均 ${count(averagePulls(rate, pu.copies, true))} 抽，最多 ${count(pu.copies * GACHA_PITY)} 抽` : '對你沒有提升'}</small>`}</td>
+                                            <td>${pool.pickup ? `${expectedPickups(rate, advicePulls).toFixed(1)} 張` : '—'}</td>
+                                            <td><strong>${gainText(stat.mean)}</strong></td>
+                                            <td><small>${stat.high >= 0.05 ? `+${formatPower(stat.low)} ～ +${formatPower(stat.high)}` : '—'}</small></td>
+                                        </tr>`;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
             } else {
                 html += '<div class="alert alert-info">沒有取得卡池資料，以下只依「平均每張」的提升排序，抽之前請先確認角色在目前的卡池裡。</div>';
             }
@@ -2246,7 +2341,7 @@
                                         ? `上限 Lv.${c.cap}<br><small style="opacity: .7;">${c.nowCap} + 祕笈 ${c.piecesUsed} 本</small>` : `上限 Lv.${c.cap}`}</td>
                                     ${isCurrent ? `<td><small>→ Lv.${c.next}<br>${cell(c.gain.next)}</small></td>` : ''}
                                     <td><small>${cell(c.gain.full)}</small></td>
-                                    <td>${c.copies} 張${c.source ? `<br><small style="opacity: .7;">平均 ${count(c.copies * c.source.average)} 抽${c.source.pity
+                                    <td>${c.copies} 張${c.source ? `<br><small style="opacity: .7;">平均 ${count(c.source.average)} 抽${c.source.pity
                                         ? `<br>最多 ${count(c.copies * GACHA_PITY)} 抽` : ''}</small>` : ''}</td>
                                     ${hasPools ? `<td>${escapeHtml(c.source.pool.name)}${c.source.pity ? ' <span class="badge badge-warning">保底</span>' : ''}
                                         <br><small style="opacity: .7;">${percent(c.source.rate)}</small></td>
@@ -2258,27 +2353,29 @@
                 `;
             }
 
-            if (rerun?.list.length) {
-                const list = rerun.list.slice(0, 10);
+            if (sim?.reruns.length && bestStat) {
+                const list = sim.reruns.slice().sort((a, b) => b.result[metric].mean - a.result[metric].mean);
                 html += `
                     <h3 style="margin: 0 0 10px;">等復刻再抽（前 ${list.length} 名）</h3>
-                    <p style="margin-top: 0; ${muted}">這些限定角色現在沒有 PU，常駐池和陣營池也抽不到。以下假設復刻時的 PU 機率和現在的限時池一樣是 ${percent(rerun.rate)}，並用同樣的 ${advicePulls.toLocaleString('zh-TW')} 抽試算。</p>
+                    <p style="margin-top: 0; ${muted}">這些限定角色現在沒有 PU，常駐池和陣營池也抽不到。以下假設復刻時的 PU 機率和現在的限時池一樣是 ${percent(sim.rerunRate)}，並同樣模擬 ${advicePulls.toLocaleString('zh-TW')} 抽。</p>
                     <div class="table-container" style="margin-bottom: 24px;">
                         <table class="table">
-                            <thead><tr><th>#</th><th>角色</th><th>目前</th><th>抽滿</th><th>還需要</th><th>復刻時推估提升</th><th>和現在最好的卡池比</th></tr></thead>
+                            <thead><tr><th>#</th><th>角色</th><th>目前</th><th>抽滿</th><th>還需要</th><th>復刻時平均提升</th><th>和現在最好的卡池比</th></tr></thead>
                             <tbody>
-                                ${list.map(({ c, own, value }, i) => {
-                                    const diff = value - rerun.best.value;
+                                ${list.map(({ c, result }, i) => {
+                                    const value = result[metric].mean;
+                                    const diff = value - bestStat.mean;
+                                    const margin = Math.max(bestStat.mean * (RERUN_MARGIN - 1), 2 * bestStat.error);
                                     return `<tr>
                                         <td>${i + 1}</td>
                                         <td><strong>${escapeHtml(c.name)}</strong>
                                             <br><small style="opacity: .7;">${escapeHtml(c.nation)}／${escapeHtml(c.category)}</small></td>
                                         <td>${c.index < 0 ? '未持有' : `上限 Lv.${c.cap}`}</td>
                                         <td><small>${cell(c.gain.full)}</small></td>
-                                        <td>${c.copies} 張<br><small style="opacity: .7;">平均 ${count(c.copies * averagePulls(rerun.rate, GACHA_PITY))} 抽<br>最多 ${count(c.copies * GACHA_PITY)} 抽</small></td>
-                                        <td><strong>${gainText(value)}</strong><br><small style="opacity: .7;">其中本人 ${gainText(own)}</small></td>
-                                        <td>${value > rerun.best.value * RERUN_MARGIN ? '<span class="badge badge-success">值得等</span>'
-                                            : value * RERUN_MARGIN >= rerun.best.value ? '差不多' : '抽現在的比較好'}<br><small style="opacity: .7;">${diff >= 0 ? '+' : '−'}${formatPower(Math.abs(diff))}</small></td>
+                                        <td>${c.copies} 張<br><small style="opacity: .7;">平均 ${count(averagePulls(sim.rerunRate, c.copies, true))} 抽<br>最多 ${count(c.copies * GACHA_PITY)} 抽</small></td>
+                                        <td><strong>${gainText(value)}</strong></td>
+                                        <td>${diff > margin ? '<span class="badge badge-success">值得等</span>'
+                                            : diff >= -margin ? '差不多' : '抽現在的比較好'}<br><small style="opacity: .7;">${diff >= 0 ? '+' : '−'}${formatPower(Math.abs(diff))}</small></td>
                                     </tr>`;
                                 }).join('')}
                             </tbody>
@@ -2287,7 +2384,7 @@
                 `;
             }
 
-            const waiting = new Set((rerun?.list || []).map(x => x.c.name));
+            const waiting = new Set((sim?.reruns || []).map(x => x.c.name));
             const missing = hasPools ? rows.filter(c => !c.source && !waiting.has(c.name)) : [];
             if (missing.length) {
                 // API 只回傳自己陣營的陣營池；紅軍不能投誠
@@ -2308,9 +2405,9 @@
                 <ul style="margin: 0; padding-left: 20px; ${muted} font-size: .9rem;">
                     <li>抽滿共 ${GACHA_FULL_COPIES} 張：本體 1 張加突破 4 次。${document.getElementById('teamUsePieces').checked
                         ? '「還需要」已扣掉背包裡的祕笈。' : '目前沒有計入背包裡的祕笈。'}${hasWildCardPieces ? '萬用祕笈可以自由分配，沒有計入。' : ''}</li>
-                    ${hasPools ? `<li>每個池 ${GACHA_PITY} 抽必出一張保底角色，從 0 抽開始算；你在該池已經累積的抽數沒有計入，實際可能更快。</li>
-                    <li>推估提升是各角色分開試算後相加的平均值，適合用來比較卡池。同時變強的角色會互相搶位置，實際提升通常會低一些。</li>
-                    <li>每張的價值以「抽滿的提升 ÷ 還差張數」計算，抽滿之前的實際提升可能較少。</li>` : ''}
+                    ${hasPools ? `<li>同一個池每 ${GACHA_PITY} 抽必出一張保底角色，中途自然抽到不會重置。從 0 抽開始算；你在該池已經累積的抽數沒有計入，實際可能更快。</li>
+                    <li>平均提升是照各池機率模擬抽卡 ${POOL_SIM_SAMPLES} 次，每次抽完都重新配隊的平均。「運氣差～好」是第 10～90 百分位。</li>
+                    <li>每百抽提升 = 抽滿的提升 ÷ 抽滿平均需要的抽數；沒抽滿之前，提升通常不到這個比例。</li>` : ''}
                     <li>抽卡建議一律以全部保定、不套用國策試算：符文之後可以補，國策每週會換，抽到的角色則會一直留著。</li>
                     <li>每個角色都是單獨試算，同時抽到多名角色時，提升不能直接相加。</li>
                 </ul>
