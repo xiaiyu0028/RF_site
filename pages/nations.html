@@ -514,17 +514,17 @@
                                 ${nation.commander ? `
                                     <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color);">
                                         <p style="font-size: 0.9em; color: var(--muted-text);">
-                                            <strong>統帥：</strong>${nation.commander.name} (${nation.commander.title})
+                                            <strong>統帥：</strong>${escapeHtml(nation.commander.name)} (${escapeHtml(nation.commander.title)})
                                         </p>
                                         <p style="font-size: 0.85em; color: var(--muted-text);">
-                                            軍團：${nation.commander.union}
+                                            軍團：${escapeHtml(nation.commander.union)}
                                         </p>
                                     </div>
                                 ` : ''}
                                 
                                 ${nation.slogan && nation.slogan.length > 0 ? `
                                     <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color); font-style: italic; color: var(--muted-text); text-align: center;">
-                                        「${nation.slogan[0]}」
+                                        「${escapeHtml(nation.slogan[0])}」
                                     </div>
                                 ` : ''}
                             </div>

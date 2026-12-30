@@ -59,6 +59,11 @@
         #ownedCharacters { margin-top: 20px; }
         .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
         .stat-box small { opacity: .8; }
+        #savedAccounts { margin-bottom: 18px; }
+        #loginForm > .form-group { margin: 16px 0 20px; }
+        .saved-accounts { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+        .saved-account { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
+        .saved-account .filter-chip { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
         .unit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0; }
         .team-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 0; color: var(--ds-text-muted); font-size: .85rem; }
         .team-legend-missing { display: inline-block; width: 1em; height: 1em; margin-right: 6px; border: 2px dashed #f59e0b; border-radius: 50%; vertical-align: -.15em; }
@@ -73,6 +78,20 @@
         .pool-pick strong { display: block; }
         .pool-pick .pool-gain { font-size: 1.35rem; font-variant-numeric: tabular-nums; line-height: 1.3; }
         .pool-pick small { color: var(--ds-text-muted); }
+        .rune-moves { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+        .rune-move { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius); background: var(--ds-surface-subtle); }
+        .rune-move .team-unit { flex: 0 0 52px; width: 52px; }
+        .rune-move .team-unit.is-rune { flex-basis: 40px; width: 40px; }
+        .rune-move .is-rune .team-unit-rune { position: static; display: block; width: 100%; box-sizing: border-box; }
+        .rune-move .is-rune b.team-unit-rune { display: grid; }
+        .rune-move-idle { display: grid; flex: 0 0 52px; place-items: center; box-sizing: border-box; width: 52px; aspect-ratio: 4 / 5; border: 2px dashed var(--ds-border); border-radius: var(--ds-radius-sm); color: var(--ds-text-muted); font-size: .78rem; }
+        .rune-move-arrow { color: var(--ds-text-muted); font-size: 1.2rem; }
+        .rune-move-gain { min-width: 0; margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
+        .rune-move-gain strong { display: block; color: var(--ds-success); font-size: 1.15rem; line-height: 1.3; }
+        .rune-move-gain strong.is-loss { color: var(--ds-text-muted); }
+        .rune-move-gain small { display: block; color: var(--ds-text-muted); }
+        .rune-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 14px; color: var(--ds-text-muted); font-size: .9rem; }
+        .rune-total strong { color: var(--ds-text); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
         @media (max-width: 600px) {
             .team-line { grid-template-columns: minmax(0, 1fr); gap: 10px; }
             .team-line-label strong { display: inline; margin-left: 8px; }
@@ -80,6 +99,7 @@
             .unit-wall { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); }
             .unit-wall.is-items { grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); }
             .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .rune-moves { grid-template-columns: minmax(0, 1fr); }
         }
     </style>
 </head>
@@ -124,7 +144,7 @@
                             <li><strong>帳號安全風險：</strong>在第三方網站輸入密碼可能導致帳號被盜</li>
                             <li><strong>隱私風險：</strong>您的遊戲資料將在瀏覽器中處理</li>
                             <li><strong>ToS 風險：</strong>使用非官方工具可能違反遊戲服務條款</li>
-                            <li>本網站<strong>不會儲存</strong>您的密碼，但請自行評估風險</li>
+                            <li>密碼只會送到遊戲伺服器。勾選「記住帳密」時，會<strong>未加密</strong>存在這台裝置的瀏覽器裡，不會上傳；公用或共用的電腦請不要勾選</li>
                             <li>如有疑慮，請使用「示範模式」查看範例資料</li>
                         </ul>
                     </div>
@@ -140,10 +160,12 @@
                         </ul>
                     </div>
                     
+                    <form id="loginForm">
+                    <div id="savedAccounts" hidden></div>
                     <div class="grid grid-2">
                         <div class="form-group">
-                            <label class="form-label" for="accountEmail">帳號（Email）</label>
-                            <input type="email" class="form-control" id="accountEmail" autocomplete="username" placeholder="輸入遊戲帳號 Email">
+                            <label class="form-label" for="accountEmail">帳號</label>
+                            <input type="text" class="form-control" id="accountEmail" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="輸入遊戲帳號">
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="accountPassword">密碼</label>
@@ -159,16 +181,21 @@
                             <input type="checkbox" id="riskAcknowledge" style="margin-right: 8px;">
                             我已閱讀並了解上述風險，同意繼續
                         </label>
+                        <label class="form-label">
+                            <input type="checkbox" id="rememberAccount" style="margin-right: 8px;">
+                            記住帳密（只存在這台裝置）
+                        </label>
                     </div>
                     
                     <div class="grid grid-2" style="gap: 15px;">
-                        <button class="btn btn-primary" onclick="loginAndQuery()" id="loginBtn" disabled>
+                        <button type="submit" class="btn btn-primary" id="loginBtn" disabled>
                             🔓 登入並查詢
                         </button>
-                        <button class="btn btn-outline" onclick="useDemoMode()">
+                        <button type="button" class="btn btn-outline" onclick="useDemoMode()">
                             📋 使用示範模式
                         </button>
                     </div>
+                    </form>
                 </div>
             </div>
 
@@ -272,6 +299,20 @@
                             </label>
                             <div id="teamOptResult">
                                 <div class="alert alert-info">登入並抓取角色後會自動計算</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="card-header">
+                            <span class="card-title">🔧 符文怎麼換</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="filter-chip-list" style="margin-bottom: 12px;">
+                                <button type="button" class="filter-chip active" data-rune-plan="best">三隊總和最高</button>
+                                <button type="button" class="filter-chip" data-rune-plan="strongestFirst">第 1 隊最強</button>
+                            </div>
+                            <div id="runeDispatch">
+                                <div class="alert alert-info">配隊計算完成後會自動產生</div>
                             </div>
                         </div>
                     </div>
@@ -447,6 +488,11 @@
 
         // 初始化
         document.addEventListener('DOMContentLoaded', function() {
+            initSavedAccounts();
+            document.getElementById('loginForm').addEventListener('submit', (event) => {
+                event.preventDefault();
+                loginAndQuery();
+            });
             // 綁定風險確認勾選框
             document.getElementById('riskAcknowledge').addEventListener('change', function() {
                 document.getElementById('loginBtn').disabled = !this.checked;
@@ -464,6 +510,13 @@
             });
             document.querySelectorAll('[data-team-mode]').forEach(button => {
                 button.addEventListener('click', () => setTeamMode(button.getAttribute('data-team-mode')));
+            });
+            document.querySelectorAll('[data-rune-plan]').forEach(button => {
+                button.addEventListener('click', () => {
+                    runePlanGroup = button.getAttribute('data-rune-plan');
+                    document.querySelectorAll('[data-rune-plan]').forEach(btn => btn.classList.toggle('active', btn === button));
+                    renderRuneDispatch();
+                });
             });
             document.querySelectorAll('[data-advice-metric]').forEach(button => {
                 button.addEventListener('click', () => {
@@ -520,6 +573,72 @@
             initTabs();
         }
 
+        // 記住帳密：做法同遊戲的 rf_account_manager mod，帳密未加密存在 localStorage，只留在這台裝置。
+        // 和 mod 不同的是登入成功才存，打錯的密碼不會留下來。
+        const SAVED_ACCOUNTS_KEY = 'rfSavedAccounts';
+
+        function readSavedAccounts() {
+            const saved = storage.get(SAVED_ACCOUNTS_KEY, []);
+            return (Array.isArray(saved) ? saved : [])
+                .filter(account => typeof account?.email === 'string' && typeof account.password === 'string')
+                .sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0));
+        }
+
+        function writeSavedAccounts(accounts) {
+            if (accounts.length) storage.set(SAVED_ACCOUNTS_KEY, accounts);
+            else storage.remove(SAVED_ACCOUNTS_KEY);
+        }
+
+        // 沒勾「記住帳密」就登入，等於不要再記這個帳號
+        function saveAccount(email, password, remember) {
+            const others = readSavedAccounts().filter(account => account.email !== email);
+            writeSavedAccounts(remember ? [{ email, password, lastUsed: Date.now() }, ...others] : others);
+        }
+
+        function fillSavedAccount(account) {
+            document.getElementById('accountEmail').value = account.email;
+            document.getElementById('accountPassword').value = account.password;
+            document.getElementById('rememberAccount').checked = true;
+            // 存過就代表之前同意過風險說明
+            document.getElementById('riskAcknowledge').checked = true;
+            document.getElementById('loginBtn').disabled = false;
+        }
+
+        function renderSavedAccounts() {
+            const container = document.getElementById('savedAccounts');
+            const accounts = readSavedAccounts();
+            container.hidden = !accounts.length;
+            container.innerHTML = `<div class="form-label">選擇帳號</div>
+                <div class="saved-accounts">${accounts.map(({ email }, i) => `<span class="saved-account">
+                    <button type="button" class="filter-chip" data-account-use="${i}">${escapeHtml(email)}</button>
+                    <button type="button" class="filter-clear-btn" data-account-remove="${i}" aria-label="刪除 ${escapeHtml(email)}">刪除</button>
+                </span>`).join('')}</div>`;
+        }
+
+        function initSavedAccounts() {
+            renderSavedAccounts();
+            document.getElementById('savedAccounts').addEventListener('click', (event) => {
+                const button = event.target.closest('button');
+                if (!button) return;
+                const accounts = readSavedAccounts();
+                const account = accounts[button.dataset.accountUse ?? button.dataset.accountRemove];
+                if (!account) return;
+                if (button.dataset.accountUse !== undefined) {
+                    fillSavedAccount(account);
+                    document.getElementById('loginBtn').focus();
+                    return;
+                }
+                writeSavedAccounts(accounts.filter(item => item !== account));
+                if (document.getElementById('accountEmail').value === account.email) {
+                    document.getElementById('accountPassword').value = '';
+                    document.getElementById('rememberAccount').checked = false;
+                }
+                renderSavedAccounts();
+            });
+            const last = readSavedAccounts()[0];
+            if (last) fillSavedAccount(last);
+        }
+
         // 真實登入查詢
         async function loginAndQuery() {
             const email = document.getElementById('accountEmail').value.trim();
@@ -535,6 +654,8 @@
                 return;
             }
             
+            const remember = document.getElementById('rememberAccount').checked;  // 載入畫面會把表單換掉，先記下來
+
             // 顯示載入中
             showLoadingState('正在連接伺服器...');
             
@@ -543,6 +664,7 @@
                 const loginResult = await attemptLogin(email, password);
                 
                 if (loginResult.success) {
+                    saveAccount(email, password, remember);
                     currentPlayerId = loginResult.playerId;
                     showLoggedInState(`玩家 ID: ${currentPlayerId}`, false);
                     
@@ -564,7 +686,7 @@
                     </div>
                     <div class="card-body">
                         <div class="alert alert-danger">
-                            <strong>錯誤：</strong>${error.message}
+                            <strong>錯誤：</strong>${escapeHtml(error.message)}
                             <br><br>
                             可能原因：
                             <ul style="margin: 10px 0; padding-left: 20px;">
@@ -1536,6 +1658,8 @@
         const teamResults = { current: null, max: null };
         const plainResults = { current: {}, max: {} };  // 模式 → 符文假設 → 不套用國策的配隊，用來對照
         const runeAdvice = { current: null, max: null };  // 再買一把保定時，各屬性的提升
+        let runePlanGroup = 'best';  // 符文調度對照哪一組配隊：best 或 strongestFirst
+        const IDLE_RUNE_LIMIT = 6;   // 閒置符文再分配平常顯示幾筆，其餘放詳細資料
         let teamRune = 'owned';  // owned：玩家持有的符文；ideal：全部保定
 
         // 符文屬性：圖檔代號前兩碼；高等符文的掉落地點同 guides/01-basic-gameplay.md
@@ -1704,21 +1828,19 @@
             const fallback = {};
             Object.values(RUNE_TYPES).forEach(({ name, drop }) => { fallback[name] = drop ? RUNE_FARM_MULT : RUNE_NO_HIGH_MULT; });
             const held = [];
-            const farmed = {};   // 已經有的保底符文數，用來算還要刷幾把
             const unknown = [];
             inventoryItems.filter(item => item.category === 'rune' && item.rune).forEach(({ rune, runeType, image }) => {
                 if (!runeType) {
                     if (rune.mult > RUNE_FARM_MULT) unknown.push(rune.name);
                     return;
                 }
-                if (rune.mult === fallback[runeType]) farmed[runeType] = (farmed[runeType] || 0) + 1;
                 if (rune.mult <= fallback[runeType]) return;
                 const same = held.find(item => item.type === runeType && item.mult === rune.mult);
                 if (same) same.count++;
                 else held.push({ type: runeType, mult: rune.mult, count: 1, image });
             });
             held.sort((a, b) => b.mult - a.mult);
-            return { fallback, held, farmed, unknown };
+            return { fallback, held, unknown };
         }
 
         function setTeamRune(rune) {
@@ -2083,18 +2205,178 @@
             return file ? `/images/weapon/${file}.png` : '';
         }
 
-        // 上場角色中，哪些人的高等（暗器是強化）還沒有、要去刷。前面的隊伍先拿現有的
-        function findMissingRunes(teams, roster, stock) {
-            const missing = [];
-            if (!stock) return missing;
-            const left = { ...stock.farmed };
-            teams.forEach(team => team.members.forEach((m, i) => {
-                const type = roster[m].weaponName;
-                if (team.mults[i] !== stock.fallback[type]) return;
-                if (left[type] > 0) left[type]--;
-                else missing.push({ team, member: m, type });
+        // 把配隊結果對應到手上每一把符文：誰拆、誰裝、還缺什麼。
+        // 已經裝對的不動；其餘先拿閒置的，再拆沒上場的，最後才拆上場的（那個人也會換成別把）。
+        // 完全沒有的列入 missing，並先用手上同屬性最好的一把頂著（temp）。
+        function planRunes(teams, roster, stock) {
+            const chars = new Map();  // 同名角色以等級上限最高的那個為準，同 buildTeamRoster()
+            ownedCharacters.forEach(char => {
+                const prev = chars.get(char.name);
+                if (!prev || (parseInt(char.levelCap, 10) || 0) > (parseInt(prev.levelCap, 10) || 0)) chars.set(char.name, char);
+            });
+            const runes = inventoryItems.filter(item => item.category === 'rune' && item.rune && item.runeType)
+                .map(item => ({ type: item.runeType, mult: item.rune.mult, name: item.rune.name, image: item.image, level: item.level || 1, owner: item.ownerId ?? null }));
+            const wornBy = new Map(runes.filter(rune => rune.owner != null).map(rune => [rune.owner, rune]));
+            const slots = teams.flatMap((team, t) => team.members.map((m, i) => {
+                const flat = 4 * (roster[m].boost ?? 1);
+                const coef = (team.rawPowers[i] - flat) / team.mults[i];
+                const id = chars.get(roster[m].name)?.id;
+                return {
+                    team, member: m, number: t + 1, id, name: roster[m].name, type: roster[m].weaponName, target: team.mults[i], coef,
+                    before: wornBy.get(id) || null, rune: null, temp: false,
+                    power: (rune) => Math.round(coef * (typeof rune === 'number' ? rune : rune?.mult || 1) + flat + 1e-9)
+                };
             }));
-            return missing;
+            const slotOf = new Map(slots.map(slot => [slot.id, slot]));
+            const taken = new Set();
+            const give = (slot, rune) => { slot.rune = rune; taken.add(rune); };
+            const sourceRank = (rune) => (rune.owner == null ? 0 : slotOf.has(rune.owner) ? 2 : 1);
+
+            slots.forEach(slot => {
+                if (slot.before?.type === slot.type && slot.before.mult === slot.target) give(slot, slot.before);
+            });
+            const byCoef = [...slots].sort((a, b) => b.coef - a.coef);
+            byCoef.filter(slot => !slot.rune).forEach(slot => {
+                const rune = runes.filter(r => !taken.has(r) && r.type === slot.type && r.mult === slot.target)
+                    .sort((a, b) => sourceRank(a) - sourceRank(b) || b.level - a.level)[0];
+                if (rune) give(slot, rune);
+            });
+            const missing = byCoef.filter(slot => !slot.rune);
+            // 先留著自己原本那把，有沒人在用的更好的才換，不會為了暫用去搶隊友的
+            missing.forEach(slot => {
+                slot.temp = true;
+                if (slot.before?.type === slot.type && !taken.has(slot.before)) give(slot, slot.before);
+            });
+            missing.forEach(slot => {
+                const rune = runes.filter(r => !taken.has(r) && r.type === slot.type && r.mult > (slot.rune?.mult || 1))
+                    .sort((a, b) => b.mult - a.mult || sourceRank(a) - sourceRank(b))[0];
+                if (!rune) return;
+                taken.delete(slot.rune);
+                give(slot, rune);
+            });
+
+            const moves = slots.filter(slot => slot.rune && slot.rune !== slot.before)
+                .map(slot => ({ slot, from: slot.rune.owner, gain: slot.power(slot.rune) - slot.power(slot.before) }))
+                .sort((a, b) => b.gain - a.gain);
+
+            // 上場的都分配完之後，沒人裝的符文給沒上場的角色，練度高的先挑；換下來的再給下一個
+            const idle = runes.filter(rune => !taken.has(rune) && (rune.owner == null || slotOf.has(rune.owner)));
+            const spare = [];
+            const basePower = (char, mult) => Math.round(char.level * (BASE_POWER_RARITY[char.scarcity] || 1) * mult + 1e-9);
+            ownedCharacters.filter(char => !slotOf.has(char.id))
+                .sort((a, b) => basePower(b, 1) - basePower(a, 1))
+                .forEach(char => {
+                    const worn = wornBy.get(char.id);
+                    const before = worn && !taken.has(worn) ? worn : null;
+                    const rune = idle.filter(r => r.type === char.runeType && r.mult > (before?.mult || 1)).sort((a, b) => b.mult - a.mult)[0];
+                    if (!rune) return;
+                    idle.splice(idle.indexOf(rune), 1);
+                    if (before) idle.push(before);
+                    spare.push({ char, before, rune, gain: basePower(char, rune.mult) - basePower(char, before?.mult || 1) });
+                });
+
+            const sum = (pick) => slots.reduce((total, slot) => total + slot.power(pick(slot)), 0);
+            return {
+                slots, moves, spare,
+                missing: missing.map(slot => ({ team: slot.team, member: slot.member, type: slot.type, slot, gain: slot.power(slot.target) - slot.power(slot.rune) }))
+                    .sort((a, b) => b.gain - a.gain),
+                totals: { now: sum(slot => slot.before), moved: sum(slot => slot.rune), full: sum(slot => slot.target) }
+            };
+        }
+
+        function findMissingRunes(teams, roster, stock) {
+            return stock ? planRunes(teams, roster, stock).missing : [];
+        }
+
+        function renderRuneMoves(rows) {
+            return `<div class="rune-moves">${rows.join('')}</div>`;
+        }
+
+        function renderRuneMove({ source = '', rune, target, title, change, gain }) {
+            return `<div class="rune-move">${source}${rune}<span class="rune-move-arrow">→</span>${target}
+                <div class="rune-move-gain"><small>${title}</small><strong${gain < 0 ? ' class="is-loss"' : ''}>${gain < 0 ? '−' : '+'}${formatPower(Math.abs(gain))}</strong><small>${change}</small></div></div>`;
+        }
+
+        function renderHeldRune(rune, tip = []) {
+            return renderUnit({
+                className: 'is-rune',
+                content: renderUnitImage(rune.image, 'team-unit-rune', getRuneTier(rune.mult)),
+                tip: [`${rune.name} ×${rune.mult}`, `Lv.${rune.level}`, ...tip]
+            });
+        }
+
+        // 符文怎麼換：上場的誰拆誰裝 → 手上沒有、要另外取得的 → 剩下的給沒上場的角色
+        function renderRuneDispatch() {
+            const container = document.getElementById('runeDispatch');
+            const data = teamResults[teamMode];
+            const message = (text) => setTeamHtml(container, `<div class="alert alert-info" style="margin: 0;">${text}</div>`);
+            if (!data) return message(ownedCharacters.length ? '⏳ 等配隊計算完成…' : '登入並抓取角色後會自動產生');
+            if (data.error || !data.result.top.length) return message('沒有配隊結果，無法對照');
+            if (teamRune !== 'owned') return message('上面選「我的符文」才能對照手上的符文');
+            if (!backpackLoaded) return message('沒有取得背包資料，無法對照');
+
+            const { roster, result, stock } = data;
+            const teams = result.groups ? result.groups[runePlanGroup].teams : [result.top[0]];
+            const { slots, moves, missing, spare, totals } = planRunes(teams, roster, stock);
+            const times = (rune) => (rune ? `×${rune.mult}` : '無');
+            const nameOf = new Map(ownedCharacters.map(char => [char.id, char.name]));
+            const slotOf = new Map(slots.map(slot => [slot.id, slot]));
+            const face = (name, tip, number) => {
+                const actor = actorHeads.get(name) || ownedCharacters.find(char => char.name === name);
+                return renderUnit({
+                    className: `is-${actor?.scarcity || ''}`,
+                    content: renderUnitImage(getActorHead(name), 'team-unit-face', name)
+                        + (number ? `<span class="team-unit-marks"><span>隊${number}</span></span>` : ''),
+                    tip: [name, ...tip]
+                });
+            };
+
+            const moveRows = moves.map(({ slot, from, gain }) => {
+                const source = slotOf.get(from);
+                return renderRuneMove({
+                    source: from == null ? '<span class="rune-move-idle">閒置</span>'
+                        : face(nameOf.get(from) || '？', [`拆下${slot.rune.name}`, source ? `也在第 ${source.number} 隊，${source.rune ? `改裝${source.rune.name} ×${source.rune.mult}` : '拆下後暫時沒有符文'}` : '沒有上場'], source?.number),
+                    rune: renderHeldRune(slot.rune),
+                    target: face(slot.name, [`第 ${slot.number} 隊`, slot.before ? `原本：${slot.before.name} ×${slot.before.mult}` : '原本沒有符文', slot.temp ? `拿到${getRuneTier(slot.target)}${slot.type}之後再換掉` : '', gain < 0 ? '原本那把讓給提升更多的隊友' : '']),
+                    title: `第 ${slot.number} 隊${slot.temp ? '（補齊前暫用）' : ''}`,
+                    change: `${times(slot.before)} → ${times(slot.rune)}`,
+                    gain
+                });
+            });
+            const missingRows = missing.map(({ slot, type, gain }) => {
+                const drop = Object.values(RUNE_TYPES).find(item => item.name === type)?.drop;
+                const tier = getRuneTier(slot.target);
+                return renderRuneMove({
+                    rune: renderUnit({
+                        className: 'is-rune',
+                        content: renderUnitImage(getRuneImage(type, slot.target, stock), 'team-unit-rune is-missing', tier),
+                        tip: [`${tier}${type} ×${slot.target}`, drop ? `可刷：${drop}` : '暗器沒有高等，用強化']
+                    }),
+                    target: face(slot.name, [`第 ${slot.number} 隊`, slot.rune ? `拿到之前先用：${slot.rune.name} ×${slot.rune.mult}` : '拿到之前沒有符文可用']),
+                    title: `第 ${slot.number} 隊`,
+                    change: drop ? `刷 ${drop}` : `要${tier}`,
+                    gain
+                });
+            });
+            const spareRows = spare.map(({ char, before, rune, gain }) => renderRuneMove({
+                rune: renderHeldRune(rune),
+                target: face(char.name, [`Lv.${char.level}`, before ? `原本：${before.name} ×${before.mult}` : '原本沒有符文', '增加的是遊戲顯示的戰力']),
+                title: '沒上場', change: `${times(before)} → ${times(rune)}`, gain
+            }));
+
+            setTeamHtml(container, `
+                <h3 class="team-lines-title" style="margin-top: 0;">用手上的符文換裝</h3>
+                <p class="rune-total"><span>現在 <strong>${formatPower(totals.now)}</strong></span>
+                    ${moves.length ? `<span>→ 換完 <strong>${formatPower(totals.moved)}</strong></span>` : ''}
+                    ${missing.length ? `<span>→ 缺的補齊 <strong>${formatPower(totals.full)}</strong></span>` : ''}</p>
+                ${moveRows.length ? renderRuneMoves(moveRows) : '<p style="margin: 0; color: var(--ds-text-muted, #666);">現在的裝法已經最好，不用換</p>'}
+                <h3 class="team-lines-title">還缺這些符文</h3>
+                ${missingRows.length ? renderRuneMoves(missingRows) : '<p style="margin: 0; color: var(--ds-text-muted, #666);">沒有缺，手上的就夠用</p>'}
+                ${renderRuneBuy(stock)}
+                ${spareRows.length ? `<h3 class="team-lines-title">剩下的給沒上場的角色</h3>
+                    ${renderRuneMoves(spareRows.slice(0, IDLE_RUNE_LIMIT))}
+                    ${spareRows.length > IDLE_RUNE_LIMIT ? `<div class="team-detail-only" style="margin-top: 10px;">${renderRuneMoves(spareRows.slice(IDLE_RUNE_LIMIT))}</div>` : ''}` : ''}
+            `);
         }
 
         function renderTeamUnits(team, roster, stock, missing) {
@@ -2163,7 +2445,7 @@
         function renderRuneBuy(stock) {
             if (!stock || !backpackLoaded) return '';
             const advice = runeAdvice[teamMode];
-            const title = '<h3 class="team-lines-title">再買一把保定</h3>';
+            const title = '<h4 class="item-group-title">如果要買保定，先買這把</h4>';
             if (!advice) return `${title}<p style="margin: 0; color: var(--ds-text-muted, #666);">⏳ 試算中…</p>`;
             const picks = [['multi', '三隊'], ['single', '單隊']].map(([key, label]) => {
                 const best = advice.reduce((x, y) => (y[key] > (x?.[key] || 0) ? y : x), null);
@@ -2173,17 +2455,6 @@
             return `${title}<div class="pool-picks">${picks.map(({ type, label, gain }) => `<div class="pool-pick is-rune">
                 ${renderRuneIcon(type, RUNE_BUY_MULT, null, { tip: ['沒有套用國策'] })}
                 <div><small>${label}最佳</small><strong class="pool-gain">+${formatPower(gain)}</strong></div></div>`).join('')}</div>`;
-        }
-
-        // 還要刷哪些高等（暗器是強化）
-        function renderFarmList(missing, stock) {
-            const farm = Object.values(RUNE_TYPES).map(({ name, drop }) => {
-                const short = missing.filter(x => x.type === name).length;
-                return short ? renderRuneIcon(name, stock.fallback[name], stock, {
-                    tip: [`還要 ${short} 把`, drop ? `可刷：${drop}` : '暗器沒有高等'], note: `${short} 把`
-                }) : '';
-            }).join('');
-            return farm ? `<h3 class="team-lines-title">還要刷的符文</h3><div class="unit-list">${farm}</div>` : '';
         }
 
         // 和不套用國策的最佳配隊比較：換了誰、沿用舊配置會差多少
@@ -2214,6 +2485,7 @@
         function renderTeamResult() {
             const container = document.getElementById('teamOptResult');
             if (!container) return;
+            renderRuneDispatch();
             const data = teamResults[teamMode];
             if (!data) {
                 if (!ownedCharacters.length) {
@@ -2262,13 +2534,11 @@
                     : '<div class="alert alert-info" style="margin-top: 16px;">角色不夠組兩隊以上</div>'}
                 ${legend.length ? `<div class="team-legend">${legend.map(text => `<span>${text}</span>`).join('')}</div>` : ''}
                 ${renderUnusedRunes(teams, roster, stock)}
-                ${renderRuneBuy(stock)}
                 <div class="team-details team-detail-only">
                     <p style="margin-top: 0; color: var(--ds-text-muted, #666);">納入 ${roster.length} 名角色、${result.totalTeams.toLocaleString('zh-TW')} 種隊伍。每隊最多一名匕首／重擊／刀劍；擁有 ★ 造型的角色以穿上計算（被動 ×1.2）。</p>
                     ${unknown.length ? `<div class="alert alert-warning">以下角色沒有被動資料，未納入計算：${unknown.map(escapeHtml).join('、')}</div>` : ''}
                     ${groups && !groups.exact ? '<div class="alert alert-warning">候選隊伍過多，多隊結果為近似最佳。</div>' : ''}
                     ${renderPieceHint(playing)}
-                    ${renderFarmList(missing, stock)}
                     ${renderNationComparison(roster, result)}
                 </div>
             `);

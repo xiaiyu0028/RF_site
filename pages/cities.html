@@ -710,7 +710,7 @@
                             <tr><th>劇情標題</th><td>${city.storyTitle}</td></tr>
                             <tr><th>說明</th><td>${city.pointDescription || city.description}</td></tr>
                             <tr><th>主權</th><td>${city.sovereign || '-'}</td></tr>
-                            <tr><th>控制軍團</th><td>${city.controlUnion || '-'}</td></tr>
+                            <tr><th>控制軍團</th><td>${escapeHtml(city.controlUnion || '-')}</td></tr>
                             <tr><th>狀態</th><td>${city.movable ? '可進入' : '無法進入'}</td></tr>
                         </table>
                     </div>
