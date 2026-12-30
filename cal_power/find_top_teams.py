@@ -173,7 +173,8 @@ def team_total_power(team: List[Actor], weapon: str) -> Tuple[float, List[float]
             eff['atk'] += nat_eff['atk']
             eff['def'] += nat_eff['def']
             eff['hp'] += nat_eff['hp']
-        p = cal_power(eff, a.scarcity, a.level, weapon)
+        # 遊戲是每個角色先四捨五入再加總（1e-9 避免浮點誤差捨去 .5）
+        p = math.floor(cal_power(eff, a.scarcity, a.level, weapon) + 0.5 + 1e-9)
         member_powers.append(p)
         total += p
     return total, member_powers

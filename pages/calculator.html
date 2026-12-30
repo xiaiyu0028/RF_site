@@ -648,8 +648,8 @@
                             });
                         }
 
-                        // 計算戰力
-                        const power = calculatePower(selfEffects, actor.scarcity, actor.level, actor.weapon);
+                        // 計算戰力：遊戲是每個角色先四捨五入再加總（1e-9 避免浮點誤差捨去 .5）
+                        const power = Math.round(calculatePower(selfEffects, actor.scarcity, actor.level, actor.weapon) + 1e-9);
                         totalPowerSum += power;
 
                         html += `
@@ -680,7 +680,7 @@
                                 </div>
                                 
                                 <div class="power-result">
-                                    ⚔️ 戰力：${power.toFixed(2)}
+                                    ⚔️ 戰力：${power.toLocaleString('zh-TW')}
                                 </div>
                             </div>
                         `;
@@ -690,7 +690,7 @@
                     const summaryHtml = `
                         <div class="summary">
                             <h3>🏆 隊伍總戰力 🏆</h3>
-                            <div class="total-power">${totalPowerSum.toFixed(2)}</div>
+                            <div class="total-power">${totalPowerSum.toLocaleString('zh-TW')}</div>
                             <div style="margin-top: 10px;">已選擇 ${actors.length} 個角色</div>
                         </div>
                     `;

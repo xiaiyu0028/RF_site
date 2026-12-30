@@ -1057,7 +1057,9 @@
                         }
 
                         // Base power
-                        const basePower = calculatePower(selfEffects, actor.scarcity, actor.level, actor.weapon);
+                        // 遊戲是每個角色先四捨五入再加總（1e-9 避免浮點誤差捨去 .5）
+                        const rawPower = calculatePower(selfEffects, actor.scarcity, actor.level, actor.weapon);
+                        const basePower = Math.round(rawPower + 1e-9);
                         totalBasePower += basePower;
 
                         // Nation strategy multiplier:
@@ -1067,7 +1069,7 @@
                         const enemyReductionPct = enemyEffects.enemyReduction || 0;
 
                         const nationMultiplier = 1 + (classBoostPct + universalBoostPct - enemyReductionPct) / 100;
-                        const nationPower = basePower * nationMultiplier;
+                        const nationPower = Math.round(rawPower * nationMultiplier + 1e-9);
                         totalNationPower += nationPower;
 
                         const changePercent = ((nationMultiplier - 1) * 100);
@@ -1122,9 +1124,9 @@
                                 </div>
                                 
                                 <div class="power-result">
-                                    <div>🏴 國策戰力：${nationPower.toFixed(2)}</div>
+                                    <div>🏴 國策戰力：${nationPower.toLocaleString('zh-TW')}</div>
                                     <div class="power-comparison">
-                                        <span>基礎戰力: ${basePower.toFixed(2)}</span>
+                                        <span>基礎戰力: ${basePower.toLocaleString('zh-TW')}</span>
                                         <span style="color: ${changePercent >= 0 ? '#a8e6cf' : '#ffaaa5'};">
                                             ${changePercent >= 0 ? '▲' : '▼'} ${Math.abs(changePercent).toFixed(0)}%
                                         </span>
@@ -1142,11 +1144,11 @@
                     const summaryHtml = `
                         <div class="summary">
                             <h3>🏆 隊伍國策戰力 🏆</h3>
-                            <div class="total-power">${totalNationPower.toFixed(2)}</div>
+                            <div class="total-power">${totalNationPower.toLocaleString('zh-TW')}</div>
                             <div class="summary-details">
                                 <div class="summary-detail-item">
                                     <div class="detail-label">基礎總戰力</div>
-                                    <div class="detail-value">${totalBasePower.toFixed(2)}</div>
+                                    <div class="detail-value">${totalBasePower.toLocaleString('zh-TW')}</div>
                                 </div>
                                 <div class="summary-detail-item">
                                     <div class="detail-label">國策增減</div>

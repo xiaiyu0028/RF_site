@@ -9,8 +9,7 @@
 //              boost }],    // 國策倍率，乘在該角色的戰力上；沒給就是 1
 //   weapon,             // 符文名稱，預設「保定」
 //   restrictWeapons,    // 每隊最多一名匕首/重擊/刀劍
-//   teamCount,          // 想組幾隊（通常 3）
-//   topN                // 單隊排行要回傳幾名
+//   teamCount           // 想組幾隊（通常 3）
 // }
 // 回傳的隊伍以 actors 陣列索引表示成員。
 //
@@ -20,6 +19,8 @@
 // task: 'simulate' 時模擬抽卡，見 simulatePulls()。
 // 戰力公式與 pages/calculator.html、cal_power/find_top_teams.py 相同：
 //   等級 × 稀有度倍率 × 符文倍率 × (1 + ((1 + (攻擊%+血量%)/100) × (1 + 防禦%/100) − 1) × 0.2) / 10 + 4
+// 遊戲顯示的隊伍戰力是每個角色先四捨五入再加總，回傳的 powers / score 也是這樣算（rawPowers 是原始值）；
+// 搜尋過程用未四捨五入的值。
 
 const KEEP = 20000;          // 保留的候選隊伍數
 const BUFFER = 1 << 16;      // 暫存區大小，滿了就修剪
@@ -28,6 +29,7 @@ const SIM_KEEP = 3000;        // 模擬抽卡時保留的候選隊伍數
 const SIM_NODE_LIMIT = 1e5;
 const NODE_LIMIT = 2e7;       // 搜尋步數上限，超過就停下並標示為近似值
 const RUNE_NODE_LIMIT = 3e6;  // 符文有限時每一步較慢，上限也較低
+const ROUNDING_SLACK = 5;     // 四捨五入最多讓兩隊的差距改變 5（每人 0.5 × 5 人 × 2 隊）
 const RARITY_MULT = { R: 1.0, SR: 1.2, SSR: 1.4 };
 const WEAPON_MULT = {
     '無符文': 1.0, '原初': 1.7, '強化': 2.1, '限定': 2.5, '高等': 5.0,
@@ -554,62 +556,55 @@ function solveBase(actors, weapon, restrictWeapons, teamCount, onProgress) {
     return lastBase;
 }
 
-function optimize({ actors, weapon = '保定', restrictWeapons = true, teamCount = 3, topN = 5 }, onProgress = () => {}) {
+// 1e-9：避免剛好 .5 的值因為浮點誤差被捨去
+const roundPower = (x) => Math.round(x + 1e-9);
+function roundTeam(members, rawPowers) {
+    const powers = rawPowers.map(roundPower);
+    return { score: powers.reduce((x, y) => x + y, 0), members, powers, rawPowers };
+}
+
+// 四捨五入可能讓很接近的隊伍換順序，所以把差距內的都換算後再挑。teams 要由高到低排好
+function pickStrongest(teams, describe) {
+    return teams.filter(t => t.score >= teams[0].score - ROUNDING_SLACK).map(describe)
+        .reduce((x, y) => (y.score > x.score ? y : x));
+}
+
+function optimize({ actors, weapon = '保定', restrictWeapons = true, teamCount = 3 }, onProgress = () => {}) {
     if (actors.length < 5) return { totalTeams: 0, top: [], groups: null };
     const { model, base } = solveBase(actors, weapon, restrictWeapons, teamCount, onProgress);
     const { byScore, totalTeams, k, best, exact } = base;
-    const describe = (t, rank) => ({ rank, score: t.score, members: t.members, powers: model.memberPowers(t.members) });
-    const top = byScore.slice(0, topN).map((t, i) => describe(t, i + 1));
+    const describe = (t) => roundTeam(t.members, model.memberPowers(t.members));
+    const top = byScore.length ? [pickStrongest(byScore, describe)] : [];
     if (!best) return { totalTeams, top, groups: null };
-
-    // 對照組：先挑最強的一隊，再從剩下的角色挑最強的
-    const noPrice = new Float64Array(model.n);
-    const greedy = [byScore[0]];
-    const used = new Uint8Array(model.n);
-    markTeam(byScore[0].members, used, 1);
-    while (greedy.length < k) {
-        const pool = [];
-        for (let i = 0; i < model.n; i++) if (!used[i]) pool.push(i);
-        let next = null;
-        const gate = { min: -Infinity };
-        enumerateTeams(model, pool, -1, noPrice, gate, (team, s) => {
-            if (next && s <= next.score) return;
-            next = { score: s, members: Array.from(team) };
-            gate.min = s;
-        });
-        if (!next) break;
-        markTeam(next.members, used, 1);
-        greedy.push(next);
-    }
-
-    // 單隊排名 = 戰力更高的隊伍數 + 1；排在候選清單外的才需要重數
-    const teams = best.teams.slice().sort((x, y) => y.score - x.score);
-    const cutoff = base.scoresComplete ? -Infinity : byScore[byScore.length - 1].score;
-    const ranks = new Map();
-    const outside = [];
-    for (const t of [...teams, ...greedy]) {
-        if (t.score >= cutoff) ranks.set(t, 1 + byScore.filter(x => x.score > t.score + 1e-9).length);
-        else { ranks.set(t, 1); outside.push(t); }
-    }
-    if (outside.length) {
-        const all = Array.from({ length: model.n }, (_, i) => i);
-        const counts = new Array(outside.length).fill(1);
-        enumerateTeams(model, all, -1, noPrice, { min: Math.min(...outside.map(t => t.score)) }, (team, s) => {
-            for (let i = 0; i < outside.length; i++) if (s > outside[i].score + 1e-9) counts[i]++;
-        });
-        outside.forEach((t, i) => ranks.set(t, counts[i]));
-    }
 
     return {
         totalTeams,
         top,
-        groups: {
-            k,
-            exact,
-            best: { total: best.total, teams: teams.map(t => describe(t, ranks.get(t))) },
-            greedy: { total: sumScore(greedy), teams: greedy.map(t => describe(t, ranks.get(t))) }
-        }
+        groups: compareGroups(k, exact, best.teams.map(describe), [top[0], ...solveRest(actors, top[0].members, k,
+            (rest) => createModel(rest, weapon, restrictWeapons),
+            (rest, team) => roundTeam(team.members, rest.memberPowers(team.members)))])
     };
+}
+
+// 最強的一隊先固定，剩下的角色再組 k − 1 隊總和最高的組合
+function solveRest(actors, taken, k, makeModel, describe) {
+    const index = actors.map((_, i) => i).filter(i => !taken.includes(i));
+    const model = makeModel(index.map(i => actors[i]));
+    const { best, byScore } = solveRoster(model, k - 1);
+    return describeAll(best ? best.teams : byScore.slice(0, 1));
+
+    function describeAll(teams) {
+        const slots = model.assignRunes ? model.assignRunes(teams).slots : [];
+        return teams.map((t, i) => describe(model, t, slots[i]))
+            .map(t => ({ ...t, members: t.members.map(i => index[i]) }));
+    }
+}
+
+// best：k 隊總和最高；strongestFirst：最強的一隊固定，其餘再配。四捨五入後後者反而較高時，兩者相同
+function compareGroups(k, exact, bestTeams, strongestFirstTeams) {
+    const group = (teams) => ({ total: sumScore(teams), teams: teams.slice().sort((x, y) => y.score - x.score) });
+    const best = group(bestTeams), strongestFirst = group(strongestFirstTeams);
+    return { k, exact, best: strongestFirst.total > best.total ? strongestFirst : best, strongestFirst };
 }
 
 // 算出單隊排行與 k 隊最佳；pool / price 供 advise 沿用。
@@ -619,7 +614,7 @@ function solveRoster(model, teamCount, onProgress = () => {}, startPrice = null,
     const size = model.cap.length;
     const first = collectTop(model, startPrice || new Float64Array(size), v => onProgress(v * 0.5));
     const base = {
-        byScore: first.list, totalTeams: first.total, scoresComplete: first.complete,
+        byScore: first.list, totalTeams: first.total,
         k: 1, best: null, exact: true, pool: first.list
     };
     if (!first.total) return base;
@@ -751,8 +746,9 @@ function advise({ actors, candidates, weapon = '保定', restrictWeapons = true,
     }
 }
 
-// 符文有限時的單隊前 topN 名（精確）；counts 是還能用的符文數
-function topRuneTeams(model, pool, topN, counts) {
+// 符文有限時，和最強一隊差距在 slack 以內的隊伍，由高到低；counts 是還能用的符文數
+function topRuneTeams(model, counts, slack = 0) {
+    const pool = Array.from({ length: model.n }, (_, i) => i);
     const top = [];
     const gate = { min: -Infinity };
     enumerateTeams(model, pool, -1, new Float64Array(model.cap.length), gate, (team) => {
@@ -760,48 +756,35 @@ function topRuneTeams(model, pool, topN, counts) {
         const { total, slots } = model.assignRunes([t], counts);
         if (total <= gate.min) return;
         top.push({ ...t, score: total, slots: slots[0] });
-        top.sort((x, y) => y.score - x.score);
-        if (top.length > topN) top.pop();
-        if (top.length === topN) gate.min = top[topN - 1].score;
+        gate.min = Math.max(gate.min, total - slack);
     });
-    return top;
+    return top.filter(t => t.score >= gate.min).sort((x, y) => y.score - x.score);
 }
 
 // 用玩家持有的符文算單隊與多隊最佳。回傳格式同 optimize()，隊伍多了
-// mults（每人分到的符文倍率）；符文在多隊之間共用，所以不提供單隊排名。
-function optimizeRunes({ actors, runes, restrictWeapons = true, teamCount = 3, topN = 5 }, onProgress = () => {}) {
+// mults（每人分到的符文倍率）；符文在多隊之間共用。
+function optimizeRunes({ actors, runes, restrictWeapons = true, teamCount = 3 }, onProgress = () => {}) {
     if (actors.length < 5) return { totalTeams: 0, top: [], groups: null };
     const model = createRuneModel(actors, runes, restrictWeapons);
-    const describe = (t, slots) => {
-        const mults = t.members.map((j, x) => (slots[x] < 0 ? model.fallback[j] : model.held[slots[x]].mult));
-        const powers = t.coef.map((c, x) => c * mults[x] + model.constant[t.members[x]]);
-        return { rank: null, score: powers.reduce((x, y) => x + y, 0), members: t.members, powers, mults };
+    const describeIn = (from, t, slots) => {
+        const mults = t.members.map((j, x) => (slots[x] < 0 ? from.fallback[j] : from.held[slots[x]].mult));
+        const powers = t.coef.map((c, x) => c * mults[x] + from.constant[t.members[x]]);
+        return { ...roundTeam(t.members, powers), mults };
     };
-    const everyone = Array.from({ length: model.n }, (_, i) => i);
-    const all = model.held.map(r => r.count);
-    const top = topRuneTeams(model, everyone, topN, all);
+    const describe = (t, slots) => describeIn(model, t, slots);
+    const near = topRuneTeams(model, model.held.map(r => r.count), ROUNDING_SLACK);
+    const top = near.length ? [pickStrongest(near, t => ({ ...describe(t, t.slots), slots: t.slots }))] : [];
     onProgress(0.1);
     const { totalTeams, k, best, exact } = solveRoster(model, teamCount, v => onProgress(0.1 + v * 0.9));
-    const result = { totalTeams, top: top.map((t, i) => ({ ...describe(t, t.slots), rank: i + 1 })), groups: null };
+    const result = { totalTeams, top, groups: null };
     if (!best) return result;
 
-    // 對照組：依序挑最強，前面的隊伍先拿走符文
-    const greedy = [];
-    const used = new Uint8Array(model.n);
-    let left = all;
-    while (greedy.length < k) {
-        const t = greedy.length ? topRuneTeams(model, everyone.filter(i => !used[i]), 1, left)[0] : top[0];
-        if (!t) break;
-        markTeam(t.members, used, 1);
-        left = model.assignRunes([t], left).left;
-        greedy.push(describe(t, t.slots));
-    }
     const { slots } = model.assignRunes(best.teams);
-    result.groups = {
-        k, exact,
-        best: { total: best.total, teams: best.teams.map((t, i) => describe(t, slots[i])).sort((x, y) => y.score - x.score) },
-        greedy: { total: sumScore(greedy), teams: greedy }
-    };
+    // 最強的一隊先拿走符文，剩下的才給後面的隊伍
+    const taken = (s) => top[0].slots.filter(slot => slot === s).length;
+    const restRunes = { ...runes, held: runes.held.map((r, s) => ({ ...r, count: r.count - taken(s) })).filter(r => r.count > 0) };
+    result.groups = compareGroups(k, exact, best.teams.map((t, i) => describe(t, slots[i])),
+        [top[0], ...solveRest(actors, top[0].members, k, (rest) => createRuneModel(rest, restRunes, restrictWeapons), describeIn)]);
     return result;
 }
 
@@ -809,8 +792,7 @@ function optimizeRunes({ actors, runes, restrictWeapons = true, teamCount = 3, t
 function adviseRunes({ actors, runes, mult, restrictWeapons = true, teamCount = 3 }, onProgress = () => {}) {
     const solve = (list, startPrice) => {
         const model = createRuneModel(actors, list, restrictWeapons);
-        const everyone = Array.from({ length: model.n }, (_, i) => i);
-        const single = topRuneTeams(model, everyone, 1, model.held.map(r => r.count))[0]?.score || 0;
+        const single = topRuneTeams(model, model.held.map(r => r.count))[0]?.score || 0;
         const { best, exact, price } = solveRoster(model, teamCount, undefined, startPrice);
         return { single, multi: best ? best.total : single, exact, price };
     };
