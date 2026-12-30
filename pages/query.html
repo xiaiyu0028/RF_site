@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="../css/style.css?v=20261223">
     <link rel="stylesheet" href="../css/design-system.css?v=20261223">
     <style>
-        /* 國戰配隊：平常只看圖，文字移上去（手機點一下）才出現 */
+        /* 隊伍與圖示：平常只看圖，文字移上去（手機點一下）才出現。國戰配隊與玩家總覽共用 */
         #team-tab { padding-bottom: 72px; }
         #team-tab:not(.show-details) .team-detail-only { display: none; }
         .team-detail-toggle { position: fixed; bottom: 20px; left: 50%; z-index: 900; min-height: 44px; padding: 10px 20px; transform: translateX(-50%); border: 1px solid var(--ds-border); border-radius: 999px; background: var(--ds-surface); box-shadow: var(--ds-shadow-float); color: var(--ds-text); font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer; }
@@ -28,6 +28,7 @@
         .team-unit.is-SR { --unit-color: #a78bfa; }
         .team-unit.is-R { --unit-color: #38bdf8; }
         .team-unit-rune { position: absolute; right: -6px; bottom: -6px; width: 46%; aspect-ratio: 1; padding: 2px; object-fit: contain; border: 1px solid var(--ds-border); border-radius: 50%; background: #1f2937; color: #fff; }
+        .team-unit-rune.is-empty { border: 2px dashed #64748b; background: #cbd5e1; color: #0f172a; }
         .team-unit-rune.is-missing { border: 2px dashed #f59e0b; }
         .team-unit-marks { position: absolute; top: -6px; left: -6px; display: flex; gap: 2px; }
         .team-unit-marks span, .team-unit-count { padding: 1px 4px; border: 1px solid var(--ds-border); border-radius: 999px; background: var(--ds-surface); font-size: .72rem; line-height: 1.4; }
@@ -43,7 +44,21 @@
         .unit-list .team-unit { flex: 0 0 48px; width: 48px; }
         .unit-list .team-unit-note { margin-top: 4px; font-size: .74rem; }
         .unit-list .team-unit-rune { position: static; display: block; width: 100%; }
+        .unit-list b.team-unit-rune { display: grid; }
         .table .team-unit { width: 48px; }
+        .unit-wall { display: grid; grid-template-columns: repeat(auto-fill, 76px); gap: 16px 12px; }
+        .unit-wall.is-items { grid-template-columns: repeat(auto-fill, 64px); gap: 14px 12px; }
+        .item-face { box-sizing: border-box; display: block; width: 100%; aspect-ratio: 1; padding: 6px; object-fit: contain; border: 2px solid var(--unit-color, var(--ds-border)); border-radius: var(--ds-radius-sm); background: #1f2937; }
+        b.item-face { display: grid; place-items: center; overflow: hidden; color: #fff; font-size: .72rem; }
+        .item-owner { position: absolute; right: -6px; bottom: -6px; width: 48%; aspect-ratio: 1; object-fit: cover; object-position: top; border: 2px solid var(--ds-surface); border-radius: 50%; background: var(--ds-surface); }
+        b.item-owner { display: none; }
+        .team-unit.is-done { opacity: .45; }
+        .item-group-title { display: flex; align-items: baseline; gap: 10px; margin: 16px 0 8px; font-size: .92rem; font-weight: 700; }
+        .item-group-title small { color: var(--ds-text-muted); font-weight: 400; }
+        #characters-tab .search-box, #inventory-tab .search-box { margin-bottom: 14px; }
+        #ownedCharacters { margin-top: 20px; }
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+        .stat-box small { opacity: .8; }
         .unit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0; }
         .team-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 0; color: var(--ds-text-muted); font-size: .85rem; }
         .team-legend-missing { display: inline-block; width: 1em; height: 1em; margin-right: 6px; border: 2px dashed #f59e0b; border-radius: 50%; vertical-align: -.15em; }
@@ -62,6 +77,9 @@
             .team-line { grid-template-columns: minmax(0, 1fr); gap: 10px; }
             .team-line-label strong { display: inline; margin-left: 8px; }
             .pool-pick { flex-basis: 100%; }
+            .unit-wall { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); }
+            .unit-wall.is-items { grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); }
+            .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
     </style>
 </head>
@@ -206,8 +224,13 @@
                                     </div>
                                     <div class="filter-chip-list" id="ownedNationFilters"></div>
                                 </div>
+                                <div class="filter-group">
+                                    <div class="filter-group-header">
+                                        <span class="filter-group-title">排序</span>
+                                    </div>
+                                    <div class="filter-chip-list" id="ownedSortOptions"></div>
+                                </div>
                             </div>
-                            <div id="ownedSummary" class="filter-summary"></div>
                             <div id="ownedCharacters">
                                 <div class="alert alert-info">請先驗證以查看您的角色</div>
                             </div>
@@ -280,14 +303,14 @@
                             </div>
                             
                             <!-- 分類篩選 -->
-                            <div class="grid grid-5" style="margin-bottom: 20px;">
-                                <button class="btn btn-outline" onclick="filterInventory('all')">全部</button>
-                                <button class="btn btn-outline" onclick="filterInventory('piece')">角色碎片</button>
-                                <button class="btn btn-outline" onclick="filterInventory('rune')">符文</button>
-                                <button class="btn btn-outline" onclick="filterInventory('material')">道具</button>
-                                <button class="btn btn-outline" onclick="filterInventory('special')">特殊</button>
+                            <div class="filter-chip-list" id="inventoryCategories" style="margin-bottom: 8px;">
+                                <button type="button" class="filter-chip active" data-inventory-category="all">全部</button>
+                                <button type="button" class="filter-chip" data-inventory-category="rune">符文</button>
+                                <button type="button" class="filter-chip" data-inventory-category="piece">祕笈</button>
+                                <button type="button" class="filter-chip" data-inventory-category="material">素材</button>
+                                <button type="button" class="filter-chip" data-inventory-category="special">特殊</button>
                             </div>
-                            
+
                             <div id="inventoryList">
                                 <div class="alert alert-info">請先驗證以查看您的庫存</div>
                             </div>
@@ -303,24 +326,8 @@
                         </div>
                         <div class="card-body">
                             <!-- 統計資料 -->
-                            <div class="grid grid-4" style="margin-bottom: 25px;">
-                                <div class="stat-box" style="background: linear-gradient(135deg, #84fab0, #8fd3f4); color: #333;">
-                                    <div class="stat-value" id="totalGacha">0</div>
-                                    <div class="stat-label">總抽數</div>
-                                </div>
-                                <div class="stat-box" style="background: linear-gradient(135deg, #84fab0, #8fd3f4); color: #333;">
-                                    <div class="stat-value" id="rRate">0%</div>
-                                    <div class="stat-label">R 機率</div>
-                                </div>
-                                <div class="stat-box" style="background: linear-gradient(135deg, #a8edea, #fed6e3); color: #333;">
-                                    <div class="stat-value" id="srRate">0%</div>
-                                    <div class="stat-label">SR 機率</div>
-                                </div>
-                                <div class="stat-box" style="background: linear-gradient(135deg, #ffd89b, #19547b);">
-                                    <div class="stat-value" id="ssrRate">0%</div>
-                                    <div class="stat-label">SSR 機率</div>
-                                </div>
-                            </div>
+                            <div class="stat-grid" id="gachaStats" style="margin-bottom: 12px;"></div>
+                            <p id="gachaRateNote" class="filter-summary"></p>
                             <div id="gachaFilters" class="filter-panel" style="display: none;">
                                 <div class="filter-group">
                                     <div class="filter-group-header">
@@ -402,6 +409,8 @@
             roles: new Set(),
             nations: new Set()
         };
+        const OWNED_SORTS = { rarity: '稀有度', level: '等級', power: '戰力' };
+        let ownedSort = 'rarity';
         const gachaFilters = {
             rarities: new Set()
         };
@@ -409,33 +418,31 @@
 
         // 範例資料（示範模式使用）
         const sampleOwnedCharacters = [
-            { name: "卡姆蘭", level: 160, levelCap: 160, scarcity: "SSR", role: "間諜", equipped: "高等符文", nationId: 9 },
-            { name: "范朋克", level: 120, levelCap: 160, scarcity: "SR", role: "宣傳家", equipped: "強化符文", nationId: 2 },
-            { name: "陳炯明", level: 90, levelCap: 90, scarcity: "R", role: "資助者", equipped: "原初符文", nationId: 3 },
-            { name: "阿旺", level: 180, levelCap: 200, scarcity: "SSR", role: "游擊隊", equipped: "庚子符文", nationId: 5 },
-            { name: "德澤", level: 100, levelCap: 120, scarcity: "SR", role: "間諜", equipped: "限定符文", nationId: 1 },
+            { id: 1, name: "卡姆蘭", level: 160, levelCap: 190, scarcity: "SSR", role: "間諜", nationId: 9, nationName: "自由勢力", image: "/images/actor/head/avatarFRTK03.png", runeType: "匕首", runeImage: "/images/weapon/w05C.png", rune: {"name": "高等匕首符文", "mult": 5, "tier": "高等"}, team: {"number": 1, "position": 1, "power": 1120} },
+            { id: 2, name: "仙姑", level: 135, levelCap: 135, scarcity: "SSR", role: "間諜", nationId: 2, nationName: "臺灣", image: "/images/actor/head/avatarTW03.png", runeType: "法器", runeImage: "/images/weapon/02S02.png", rune: {"name": "保定式法器符文", "mult": 10, "tier": "保定"}, team: {"number": 1, "position": 2, "power": 1890} },
+            { id: 3, name: "粉圓", level: 110, levelCap: 110, scarcity: "SR", role: "宣傳家", nationId: 2, nationName: "臺灣", image: "/images/actor/head/avatarTW01.png", runeType: "言靈", runeImage: "/images/weapon/w01B.png", rune: {"name": "強化言靈符文", "mult": 2.1, "tier": "強化"}, team: {"number": 1, "position": 3, "power": 277} },
+            { id: 4, name: "都固爾蘇隆", level: 90, levelCap: 90, scarcity: "R", role: "宣傳家", nationId: 8, nationName: "蒙古", image: "/images/actor/head/avatarMG01.png", runeType: "言靈", runeImage: "/images/weapon/w01X.png", rune: null, team: null },
+            { id: 5, name: "米日古麗", level: 60, levelCap: 60, scarcity: "SR", role: "宣傳家", nationId: 5, nationName: "維吾爾", image: "/images/actor/head/avatarUG01.png", runeType: "言靈", runeImage: "/images/weapon/w01X.png", rune: null, team: null },
         ];
 
         const sampleInventory = [
-            { name: "粉圓 碎片", count: 9, category: "piece", scarcity: "SR" },
-            { name: "米日古麗 碎片", count: 8, category: "piece", scarcity: "SR" },
-            { name: "傳單", count: 74306, category: "material", description: "宣揚政治理念的印刷品，適合宣傳家使用" },
-            { name: "書刊", count: 80388, category: "material", description: "傳播思想的出版品，適合宣傳家使用" },
-            { name: "烏古斯之石", count: 34, category: "special", description: "蘊含烏古斯可汗力量的靈石，可恢復能量+60" },
-            { name: "徵才告示", count: 9, category: "special", description: "使用後將吸引1名新的幹部加入革命隊伍" },
-            { name: "庚子武器", count: 1, category: "rune", level: 10, owner: "阿旺", description: "ATK+50%, HP+30%" },
-            { name: "高等武器", count: 1, category: "rune", level: 8, owner: "卡姆蘭", description: "ATK+35%, DEF+20%" },
-            { name: "排名武器", count: 1, category: "rune", level: 5, owner: null, description: "ATK+45%, HP+25%" },
-            { name: "限定武器", count: 1, category: "rune", level: 6, owner: "德澤", description: "ATK+25%, DEF+15%" },
+            { name: "高等匕首符文", count: 1, category: "rune", level: 50, owner: "卡姆蘭", ownerId: 1, ownerImage: "/images/actor/head/avatarFRTK03.png", image: "/images/weapon/w05C.png", runeType: "匕首", rune: {"name": "高等匕首符文", "mult": 5, "tier": "高等"} },
+            { name: "保定式法器符文", count: 1, category: "rune", level: 50, owner: "仙姑", ownerId: 2, ownerImage: "/images/actor/head/avatarTW03.png", image: "/images/weapon/02S02.png", runeType: "法器", rune: {"name": "保定式法器符文", "mult": 10, "tier": "保定"} },
+            { name: "強化言靈符文", count: 1, category: "rune", level: 50, owner: "粉圓", ownerId: 3, ownerImage: "/images/actor/head/avatarTW01.png", image: "/images/weapon/w01B.png", runeType: "言靈", rune: {"name": "強化言靈符文", "mult": 2.1, "tier": "強化"} },
+            { name: "粉圓的祕笈", actorName: "粉圓", count: 9, category: "piece", scarcity: "SR", image: "/images/actor/piece/esotericaTW01.png" },
+            { name: "米日古麗的祕笈", actorName: "米日古麗", count: 8, category: "piece", scarcity: "SR", image: "/images/actor/piece/esotericaUG01.png" },
+            { name: "傳單", count: 74306, category: "material", role: "宣傳家", exp: 2000, image: "/images/prop/IT01.png", description: "宣揚政治理念的印刷品\n適合宣傳家使用\n+2,000 EXP" },
+            { name: "烏古斯之石", count: 34, category: "special", image: "/images/energy_boost/energy01.png", description: "蘊含烏古斯可汗力量的靈石\n可恢復您的能量\n能量+60" },
+            { name: "徵才告示", count: 9, category: "special", image: "/images/recruit/coupon.png", description: "使用後將吸引1名新的幹部\n加入您的革命隊伍" },
         ];
 
         const sampleGachaHistory = [
-            { date: "2026-02-13", result: "卡姆蘭", scarcity: "SSR", pool: "角色", sequence: 32 },
-            { date: "2026-02-12", result: "范朋克 碎片", scarcity: "SR", pool: "碎片", sequence: 32 },
-            { date: "2026-02-12", result: "陳炯明 碎片", scarcity: "R", pool: "碎片", sequence: 32 },
-            { date: "2026-02-11", result: "德澤 碎片", scarcity: "SR", pool: "碎片", sequence: 31 },
-            { date: "2026-02-11", result: "李烈鈞 碎片", scarcity: "R", pool: "碎片", sequence: 31 },
-            { date: "2026-02-10", result: "阿旺", scarcity: "SSR", pool: "角色", sequence: 30 },
+            { date: "2026-02-13", result: "維亞", scarcity: "SSR", pool: "角色", sequence: 32 },
+            { date: "2026-02-12", result: "粉圓", scarcity: "SR", pool: "祕笈", sequence: 32 },
+            { date: "2026-02-12", result: "都固爾蘇隆", scarcity: "R", pool: "祕笈", sequence: 32 },
+            { date: "2026-02-11", result: "米日古麗", scarcity: "SR", pool: "祕笈", sequence: 31 },
+            { date: "2026-02-11", result: "都固爾蘇隆", scarcity: "R", pool: "祕笈", sequence: 31 },
+            { date: "2026-02-10", result: "仙姑", scarcity: "SSR", pool: "角色", sequence: 30 },
         ];
 
         // 初始化
@@ -448,6 +455,13 @@
                 ownedFilters.search = event.target.value.trim().toLowerCase();
                 renderOwnedCharacters();
             }, 200));
+            document.getElementById('inventorySearch').addEventListener('input', debounce(function(event) {
+                inventorySearch = event.target.value.trim().toLowerCase();
+                filterInventory(inventoryCategory);
+            }, 200));
+            document.querySelectorAll('[data-inventory-category]').forEach(button => {
+                button.addEventListener('click', () => filterInventory(button.getAttribute('data-inventory-category')));
+            });
             document.querySelectorAll('[data-team-mode]').forEach(button => {
                 button.addEventListener('click', () => setTeamMode(button.getAttribute('data-team-mode')));
             });
@@ -494,8 +508,12 @@
             // 載入範例資料
             loadActorPieces(null);
             setTeamAllyNation(null);
+            inventoryItems = sampleInventory;
+            backpackLoaded = true;
+            actorPieces = new Map(sampleInventory.filter(item => item.category === 'piece').map(item => [item.actorName, item.count]));
             loadOwnedCharacters(sampleOwnedCharacters);
             loadInventory(sampleInventory);
+            renderProfileTeams();
             loadGachaHistory(sampleGachaHistory);
             
             // 初始化分頁
@@ -871,12 +889,16 @@
             const energyCap = profile.energy_cap ?? 0;
             const energyPct = energyCap > 0 ? Math.min(100, Math.round(energy / energyCap * 100)) : 0;
 
+            // skill 是目前經驗，skill_required 是升下一級的目標
+            const exp = Number(profile.skill) || 0;
+            const expGoal = Number(profile.skill_required) || 0;
+
             const resourceCards = [
                 { label: '體力', value: energyCap > 0 ? `${energy} / ${energyCap}` : energy, hint: energyCap > 0 ? `${energyPct}%` : '' },
-                { label: '資金', value: (profile.fund ?? 0).toLocaleString() },
-                { label: '技能點', value: (profile.skill ?? 0).toLocaleString() },
-                { label: '媒體', value: (profile.media ?? 0).toLocaleString() },
-                { label: '策反卡', value: (profile.defect_card ?? 0).toLocaleString() },
+                { label: '銅錢', value: (profile.fund ?? 0).toLocaleString() },
+                { label: '經驗', value: expGoal > 0 ? `${exp.toLocaleString()} / ${expGoal.toLocaleString()}` : exp.toLocaleString(), hint: expGoal > 0 && exp <= expGoal ? `${Math.floor(exp / expGoal * 100)}%` : '' },
+                { label: '動員力', value: (profile.media ?? 0).toLocaleString() },
+                { label: '投誠泡麵', value: (profile.defect_card ?? 0).toLocaleString() },
                 { label: 'UW 城王數', value: (profile.uw_king_count ?? 0).toLocaleString() }
             ];
 
@@ -937,18 +959,6 @@
             return { name, mult, tier: RUNE_TIERS[String(mult)] || name };
         }
 
-        // 依等級統計，倍率高的在前，例如「保定 ×3、高等 ×2」
-        function summarizeRunes(runes) {
-            const tiers = new Map();
-            runes.forEach(({ tier, mult }) => {
-                const entry = tiers.get(tier) || { mult, count: 0 };
-                entry.count++;
-                tiers.set(tier, entry);
-            });
-            return [...tiers].sort((a, b) => b[1].mult - a[1].mult)
-                .map(([tier, { count }]) => `${tier} ×${count}`).join('、');
-        }
-
         // 玩家目前編好的隊伍；戰力是遊戲算好的 team.power，隊伍戰力為隊員加總
         function renderProfileTeams() {
             const teams = new Map();
@@ -966,39 +976,21 @@
 
             const renderTeam = (number) => {
                 const members = teams.get(number) || [];
-                if (members.length === 0) {
-                    return `<p style="margin: 12px 0; opacity: .7;">第 ${number} 隊：未編隊</p>`;
-                }
-                const runes = members.filter(char => char.rune).map(char => char.rune);
-                return `
-                    <details ${mainTeams.includes(number) ? 'open' : ''} style="margin: 12px 0;">
-                        <summary style="cursor: pointer; padding: 8px 0;">
-                            <strong>第 ${number} 隊　戰力 ${powerOf(members).toLocaleString('zh-TW')}</strong>
-                            <small style="opacity: .7;">　${members.length} 人 · 符文 ${runes.length} 顆${runes.length ? `（${escapeHtml(summarizeRunes(runes))}）` : ''}</small>
-                        </summary>
-                        <div class="table-container">
-                            <table class="table">
-                                <thead>
-                                    <tr><th>幹部</th><th>等級</th><th>戰力</th><th>符文</th><th>關係等級</th><th>關係經驗</th></tr>
-                                </thead>
-                                <tbody>
-                                    ${members.map(char => `
-                                        <tr>
-                                            <td><strong>${escapeHtml(char.name)}</strong></td>
-                                            <td>Lv.${escapeHtml(char.level)} / ${escapeHtml(char.levelCap)}</td>
-                                            <td>${char.team.power.toLocaleString('zh-TW')}</td>
-                                            <td>${char.rune ? escapeHtml(char.rune.name) : '未裝備'}</td>
-                                            <td>${escapeHtml(char.relationLevel ?? '-')}</td>
-                                            <td>${escapeHtml((char.relationExps ?? 0).toLocaleString('zh-TW'))}</td>
-                                        </tr>
-                                    `).join('')}
-                                </tbody>
-                            </table>
-                        </div>
-                    </details>
-                `;
+                // A 位固定在最左邊，其餘照遊戲裡的位置
+                const ordered = [...members].sort((a, b) => A_SLOT_TYPES.has(b.runeType) - A_SLOT_TYPES.has(a.runeType));
+                return `<div class="team-line">
+                    <div class="team-line-label">第 ${number} 隊<strong>${members.length ? powerOf(members).toLocaleString('zh-TW') : '未編隊'}</strong></div>
+                    <div class="team-units">${ordered.map(char => renderUnit({
+                        className: `is-${char.scarcity}`,
+                        content: renderUnitImage(char.image, 'team-unit-face', char.name)
+                            + renderUnitImage(char.runeImage, `team-unit-rune${char.rune ? '' : ' is-empty'}`, char.rune?.tier || '無'),
+                        tip: getOwnedTip(char),
+                        note: `<span class="team-unit-note"><strong>${char.team.power.toLocaleString('zh-TW')}</strong><small>Lv.${escapeHtml(char.level)}</small></span>`
+                    })).join('')}</div>
+                </div>`;
             };
 
+            const others = numbers.filter(number => !mainTeams.includes(number));
             document.getElementById('profileTeams').innerHTML = `
                 <div class="card" style="margin-top: 20px;">
                     <div class="card-header">
@@ -1006,11 +998,44 @@
                         <span class="badge badge-primary">三隊合計 ${total.toLocaleString('zh-TW')}</span>
                     </div>
                     <div class="card-body">
-                        ${backpackLoaded ? `<p>持有符文 <strong>${heldRunes.length}</strong> 顆${heldRunes.length ? `：${escapeHtml(summarizeRunes(heldRunes))}` : ''}</p>` : ''}
-                        ${numbers.map(renderTeam).join('')}
+                        <div class="team-lines">${mainTeams.map(renderTeam).join('')}</div>
+                        ${others.length ? `<details style="margin-top: 16px;">
+                            <summary style="cursor: pointer; padding: 8px 0;">其他隊伍（${others.length}）</summary>
+                            <div class="team-lines">${others.map(renderTeam).join('')}</div>
+                        </details>` : ''}
+                        ${heldRunes.length ? `<h3 class="team-lines-title">持有符文 <strong>${heldRunes.length}</strong></h3>
+                            <div class="unit-list">${renderHeldRunes()}</div>` : ''}
                     </div>
                 </div>
             `;
+        }
+
+        // 玩家角色的提示文字，玩家總覽與角色查詢共用
+        function getOwnedTip(char, extra = []) {
+            return [
+                char.name,
+                `${char.scarcity}・${char.nationName}／${char.role}`,
+                `Lv.${char.level}（上限 ${char.levelCap}）`,
+                char.rune ? `${char.rune.name}${char.rune.mult ? ` ×${char.rune.mult}` : ''}` : `沒有裝符文${char.runeType ? `（${char.runeType}）` : ''}`,
+                char.relationLevel != null ? `關係 ${char.relationLevel} 級，經驗 ${(char.relationExps ?? 0).toLocaleString('zh-TW')}` : '',
+                ...extra
+            ];
+        }
+
+        // 持有的符文：同名的合併，倍率高的在前
+        function renderHeldRunes() {
+            const groups = new Map();
+            inventoryItems.filter(item => item.rune).forEach(item => {
+                const group = groups.get(item.rune.name) || { ...item, total: 0, owners: [] };
+                group.total++;
+                if (item.owner) group.owners.push(item.owner);
+                groups.set(item.rune.name, group);
+            });
+            return [...groups.values()].sort((a, b) => b.rune.mult - a.rune.mult).map(({ rune, image, total, owners }) => renderUnit({
+                content: renderUnitImage(image, 'team-unit-rune', rune.tier)
+                    + (total > 1 ? `<span class="team-unit-count">×${total}</span>` : ''),
+                tip: [`${rune.name}${rune.mult ? ` ×${rune.mult}` : ''}`, owners.length ? `裝備：${owners.join('、')}` : '沒有裝備']
+            })).join('');
         }
 
         // 解析背包資料
@@ -1021,8 +1046,9 @@
             if (data.pieces?.actor_pieces) {
                 data.pieces.actor_pieces.forEach(piece => {
                     items.push({
-                        name: `${piece.name} 碎片`,
-                        count: piece.quantity || 1,
+                        name: `${piece.name}的祕笈`,
+                        actorName: piece.name,
+                        count: piece.quantity ?? 1,
                         category: 'piece',
                         image: piece.image || '',
                         scarcity: piece.scarcity || 'N'
@@ -1035,10 +1061,12 @@
                 data.props.forEach(prop => {
                     items.push({
                         name: prop.prop_prototype?.name || '未知道具',
-                        count: prop.quantity || 1,
+                        count: prop.quantity ?? 1,
                         category: 'material',
+                        role: prop.prop_prototype?.actor_category?.name || '',
+                        exp: Number(prop.prop_prototype?.skill) || 0,
                         image: prop.prop_prototype?.image || '',
-                        description: prop.prop_prototype?.description?.replace(/<br\/?>|\n/g, ' ') || ''
+                        description: prop.prop_prototype?.description?.replace(/<br\s*\/?>/g, '\n').trim() || ''
                     });
                 });
             }
@@ -1048,10 +1076,10 @@
                 data.special.forEach(item => {
                     items.push({
                         name: item.name || '特殊道具',
-                        count: item.quantity || 1,
+                        count: item.quantity ?? 1,
                         category: 'special',
                         image: item.image || '',
-                        description: item.description?.replace(/<br\/?>|\n/g, ' ') || ''
+                        description: item.description?.replace(/<br\s*\/?>/g, '\n').trim() || ''
                     });
                 });
             }
@@ -1062,16 +1090,17 @@
                 weaponData.forEach(weapon => {
                     const ownerName = weapon.actor?.image ? getActorNameFromImage(weapon.actor.image) : null;
                     items.push({
-                        name: weapon.weapon_prototype?.name || '未知符文',
+                        name: (weapon.weapon_prototype?.name || '未知符文').trim(),
                         count: 1,
                         category: 'rune',
                         image: weapon.weapon_prototype?.image || '',
                         level: weapon.level || 1,
                         owner: ownerName,
                         ownerId: weapon.actor?.id ?? null,
+                        ownerImage: weapon.actor?.image || '',
                         rune: getRuneInfo(weapon.weapon_prototype) || { name: '未知符文', mult: 0, tier: '未知符文' },
                         runeType: getRuneType(weapon.weapon_prototype),
-                        description: weapon.weapon_prototype?.description?.replace(/<br\/?>|\n/g, ' ') || ''
+                        description: weapon.weapon_prototype?.description?.replace(/<br\s*\/?>/g, '\n').trim() || ''
                     });
                 });
             }
@@ -1136,6 +1165,8 @@
                 hasStarOutfit: starOutfits.length > 0,
                 wearsStarOutfit: starOutfits.some(outfit => outfit.image === actor.gif_image),
                 rune: getRuneInfo(actor.weapon?.weapon_prototype),
+                runeImage: actor.weapon?.weapon_prototype?.image || actor.no_weapon_image || '',
+                runeType: actor.no_weapon_name || '',
                 relationLevel: actor.relation_level,
                 relationExps: actor.relation_exps,
                 // 沒編隊的角色也有 team 物件，但 team_number 是 null
@@ -1152,7 +1183,7 @@
                 date: record.updated_at?.split('T')[0] || record.date || '-',
                 result: record.name || record.result || '-',
                 scarcity: normalizeScarcity(record.scarcity),
-                pool: record.actor_piece ? '碎片' : (record.pool || '角色'),
+                pool: record.actor_piece ? '祕笈' : (record.pool || '角色'),
                 image: record.image || '',
                 sequence: record.recruit_sequence || record.sequence || 0
             };
@@ -1160,13 +1191,6 @@
 
         function compareRarity(a, b) {
             return (RARITY_ORDER[a] ?? 99) - (RARITY_ORDER[b] ?? 99);
-        }
-
-        function getSelectedCountText(selectedSet, total) {
-            if (selectedSet.size === 0) {
-                return `全部 ${total} 項`;
-            }
-            return `已選 ${selectedSet.size} / ${total} 項`;
         }
 
         function clearFilterGroup(group) {
@@ -1207,6 +1231,15 @@
             document.getElementById('ownedNationFilters').innerHTML = ownedFilterOptions.nations.map(nation =>
                 createFilterChip(nation.label, nation.value, ownedFilters.nations.has(String(nation.value)), `toggleOwnedFilter('nations', '${nation.value}')`)
             ).join('');
+            document.getElementById('ownedSortOptions').innerHTML = Object.entries(OWNED_SORTS).map(([key, label]) =>
+                createFilterChip(label, key, ownedSort === key, `setOwnedSort('${key}')`)
+            ).join('');
+        }
+
+        function setOwnedSort(key) {
+            ownedSort = key;
+            renderOwnedFilterChips();
+            renderOwnedCharacters();
         }
 
         function renderGachaFilterChips() {
@@ -1239,9 +1272,16 @@
             return { rarities, roles, nations };
         }
 
+        // SSR 再分成常駐與限定；還沒有卡池資料時不分
+        const GACHA_TIERS = ['SSR 限定', 'SSR 常駐', 'SSR', 'SR', 'R', '其他'];
+        function getGachaTier(record) {
+            if (record.scarcity !== 'SSR' || !regularPools.length) return record.scarcity;
+            return getRegularSources(record.result).length ? 'SSR 常駐' : 'SSR 限定';
+        }
+
         function getGachaFilterOptions(records) {
             return {
-                rarities: Array.from(new Set(records.map(record => record.scarcity))).sort(compareRarity)
+                rarities: Array.from(new Set(records.map(getGachaTier))).sort((a, b) => GACHA_TIERS.indexOf(a) - GACHA_TIERS.indexOf(b))
             };
         }
 
@@ -1253,14 +1293,18 @@
                 const matchNation = ownedFilters.nations.size === 0 || ownedFilters.nations.has(String(char.nationId));
                 return matchSearch && matchRarity && matchRole && matchNation;
             }).sort((a, b) => {
-                const rarityDiff = compareRarity(a.scarcity, b.scarcity);
-                return rarityDiff !== 0 ? rarityDiff : a.name.localeCompare(b.name, 'zh-TW');
+                const primary = {
+                    rarity: 0,
+                    level: b.level - a.level,
+                    power: getBasePower(b) - getBasePower(a)
+                }[ownedSort];
+                return primary || compareRarity(a.scarcity, b.scarcity) || b.level - a.level || a.name.localeCompare(b.name, 'zh-TW');
             });
         }
 
         function getFilteredGachaRecords() {
             return gachaRecords.filter(record =>
-                gachaFilters.rarities.size === 0 || gachaFilters.rarities.has(record.scarcity)
+                gachaFilters.rarities.size === 0 || gachaFilters.rarities.has(getGachaTier(record))
             );
         }
 
@@ -1310,57 +1354,103 @@
         // 載入庫存
         let currentInventory = [];
         let inventoryCategory = 'all';
+        let inventorySearch = '';
         function loadInventory(items) {
             currentInventory = items;
-            renderInventory(items);
+            filterInventory(inventoryCategory);
         }
 
-        function renderInventory(items) {
-            const container = document.getElementById('inventoryList');
-            
-            const getCategoryBadge = (category) => {
-                switch(category) {
-                    case 'piece': return '<span class="badge badge-warning">碎片</span>';
-                    case 'special': return '<span class="badge badge-success">特殊</span>';
-                    case 'material': return '<span class="badge badge-info">道具</span>';
-                    case 'rune': return '<span class="badge" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">符文</span>';
-                    default: return '';
-                }
-            };
-            
-            container.innerHTML = `
-                <div class="grid grid-auto">
-                    ${items.map(item => `
-                        <div class="card" style="margin-bottom: 10px;">
-                            <div class="card-body" style="padding: 15px;">
-                                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px;">
-                                    <span>
-                                        <strong>${item.name}</strong>
-                                        ${item.scarcity ? `<span class="badge scarcity-${item.scarcity}">${item.scarcity}</span>` : ''}
-                                        ${item.level ? `<span class="badge badge-secondary">Lv.${item.level}</span>` : ''}
-                                    </span>
-                                    <span>
-                                        ${getCategoryBadge(item.category)}
-                                        ${item.category !== 'rune' ? `<span class="badge badge-primary">x${item.count.toLocaleString()}</span>` : ''}
-                                    </span>
-                                </div>
-                                ${item.owner ? `<div style="margin-top: 5px;"><small style="color: var(--text-color);">🎯 裝備於：<strong>${item.owner}</strong></small></div>` : ''}
-                                ${item.category === 'rune' && !item.owner ? `<div style="margin-top: 5px;"><small style="color: var(--text-color); opacity: 0.7;">📦 未裝備</small></div>` : ''}
-                                ${item.description ? `<small style="color: var(--text-color); opacity: 0.7;">${item.description}</small>` : ''}
-                            </div>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
+        // 格子裡只放得下短數字，完整數量寫在提示框
+        function formatCount(count) {
+            if (count < 10000) return count.toLocaleString('zh-TW');
+            const [value, unit] = count < 1e8 ? [count / 1e4, '萬'] : [count / 1e8, '億'];
+            return `${value < 100 ? Number(value.toFixed(1)) : Math.round(value).toLocaleString('zh-TW')}${unit}`;
         }
+
+        function renderItem(item, { tip = [], className = '', overlay = '', note = '' } = {}) {
+            return renderUnit({
+                className: `${item.scarcity ? `is-${item.scarcity}` : ''} ${className}`,
+                content: renderUnitImage(item.image, 'item-face', item.name) + overlay,
+                tip: [item.name, ...tip],
+                note: note && `<span class="team-unit-note">${note}</span>`
+            });
+        }
+
+        function renderItemCount(count) {
+            return `<span class="team-unit-count">${formatCount(count)}</span>`;
+        }
+
+        function renderInventoryRunes(items) {
+            // 沒裝備的同名同等級合併；裝備中的各自一格，疊上角色頭像
+            const groups = new Map();
+            items.forEach(item => {
+                const key = item.owner ? item : `${item.name}|${item.level}`;
+                const group = groups.get(key) || { item, total: 0 };
+                group.total++;
+                groups.set(key, group);
+            });
+            return `<div class="unit-wall is-items">${[...groups.values()]
+                .sort((a, b) => (b.item.rune?.mult || 0) - (a.item.rune?.mult || 0) || a.item.name.localeCompare(b.item.name, 'zh-TW')
+                    || Boolean(b.item.owner) - Boolean(a.item.owner))
+                .map(({ item, total }) => renderItem(item, {
+                    tip: [`Lv.${item.level}`, item.owner ? `裝備：${item.owner}` : `沒有裝備${total > 1 ? `，共 ${total} 把` : ''}`, item.description],
+                    overlay: item.owner
+                        ? renderUnitImage(ownedCharacters.find(char => char.id === item.ownerId)?.image || item.ownerImage, 'item-owner', item.owner)
+                        : (total > 1 ? renderItemCount(total) : ''),
+                    note: item.rune?.mult ? `<small>${item.rune.mult} 倍</small>` : ''
+                })).join('')}</div>`;
+        }
+
+        function renderInventoryPieces(items) {
+            const rows = items.map(item => ({ item, status: getPieceStatus(item.actorName, item.count) }))
+                .sort((a, b) => (b.status?.usable > 0) - (a.status?.usable > 0) || Boolean(a.status?.done) - Boolean(b.status?.done)
+                    || compareRarity(a.item.scarcity, b.item.scarcity) || b.item.count - a.item.count);
+            return `<div class="unit-wall is-items">${rows.map(({ item, status }) => renderItem(item, {
+                className: status?.done ? 'is-done' : '',
+                tip: [`${item.count.toLocaleString('zh-TW')} 本`, status?.text, item.description],
+                overlay: renderItemCount(item.count) + (status?.usable > 0 ? '<span class="team-unit-marks"><span>📖</span></span>' : '')
+            })).join('')}</div>
+                ${rows.some(row => row.status?.usable > 0) ? '<p class="team-legend"><span>📖 可以拿來突破</span></p>' : ''}`;
+        }
+
+        function renderInventoryMaterials(items) {
+            // 依職業分組；「沒用的垃圾」「紅包」只有 1 EXP，放到最後的其他
+            const groups = new Map();
+            items.forEach(item => {
+                const key = item.exp > 1 && item.role ? item.role : '其他';
+                groups.set(key, [...(groups.get(key) || []), item]);
+            });
+            return [...groups].sort((a, b) => (a[0] === '其他') - (b[0] === '其他')).map(([role, list]) => {
+                const total = list.reduce((sum, item) => sum + item.exp * item.count, 0);
+                return `<div class="item-group-title">${escapeHtml(role)}${role !== '其他' ? `<small>共 ${formatCount(total)} 經驗，給${escapeHtml(role)}用加倍</small>` : ''}</div>
+                    ${renderInventoryPlain([...list].sort((a, b) => a.exp - b.exp))}`;
+            }).join('');
+        }
+
+        function renderInventoryPlain(items) {
+            return `<div class="unit-wall is-items">${items.map(item => renderItem(item, {
+                tip: [`數量 ${item.count.toLocaleString('zh-TW')}`, item.description],
+                overlay: renderItemCount(item.count)
+            })).join('')}</div>`;
+        }
+
+        const INVENTORY_SECTIONS = [
+            { category: 'rune', title: '符文', render: renderInventoryRunes },
+            { category: 'piece', title: '祕笈', render: renderInventoryPieces },
+            { category: 'material', title: '素材', render: renderInventoryMaterials },
+            { category: 'special', title: '特殊', render: renderInventoryPlain }
+        ];
 
         function filterInventory(category) {
             inventoryCategory = category;
-            let filtered = currentInventory;
-            if (category !== 'all') {
-                filtered = currentInventory.filter(item => item.category === category);
-            }
-            renderInventory(filtered);
+            document.querySelectorAll('[data-inventory-category]').forEach(button =>
+                button.classList.toggle('active', button.getAttribute('data-inventory-category') === category));
+            const html = INVENTORY_SECTIONS.filter(section => category === 'all' || section.category === category).map(section => {
+                const items = currentInventory.filter(item => item.category === section.category && item.count > 0
+                    && [item.name, item.owner, item.role, item.description].some(text => (text || '').toLowerCase().includes(inventorySearch)));
+                return items.length ? `<h3 class="team-lines-title">${section.title}</h3>${section.render(items)}` : '';
+            }).join('');
+            setTeamHtml(document.getElementById('inventoryList'), html || '<div class="alert alert-info">沒有符合條件的道具</div>');
         }
 
         // 載入抽獎歷史
@@ -1376,44 +1466,57 @@
             const container = document.getElementById('ownedCharacters');
             const filteredCharacters = getFilteredOwnedCharacters();
             document.getElementById('ownedCount').textContent = `${filteredCharacters.length} / ${ownedCharacters.length} 個角色`;
-            document.getElementById('ownedSummary').textContent =
-                `搜尋結果 ${filteredCharacters.length} / ${ownedCharacters.length}，稀有度 ${getSelectedCountText(ownedFilters.rarities, ownedFilterOptions.rarities.length)}，職業 ${getSelectedCountText(ownedFilters.roles, ownedFilterOptions.roles.length)}，陣營 ${getSelectedCountText(ownedFilters.nations, ownedFilterOptions.nations.length)}`;
-
             if (filteredCharacters.length === 0) {
                 container.innerHTML = '<div class="alert alert-info">沒有符合條件的角色</div>';
                 return;
             }
 
-            container.innerHTML = `
-                <div class="table-container">
-                    <table class="table">
-                        <thead>
-                            <tr>
-                                <th>角色名稱</th>
-                                <th>稀有度</th>
-                                <th>等級</th>
-                                <th>等級上限</th>
-                                <th>職業</th>
-                                <th>陣營</th>
-                                <th>裝備符文</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${filteredCharacters.map(char => `
-                                <tr>
-                                    <td><strong>${char.name}</strong></td>
-                                    <td><span class="badge scarcity-${char.scarcity}">${char.scarcity}</span></td>
-                                    <td>Lv.${char.level}</td>
-                                    <td>Lv.${char.levelCap || '-'}</td>
-                                    <td>${char.role}</td>
-                                    <td>${char.nationId ? `<span class="badge ${getNationClass(char.nationId)}">${char.nationName}</span>` : char.nationName}</td>
-                                    <td>${char.equipped}</td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
+            let hasTeam = false;
+            let hasPiece = false;
+            const units = filteredCharacters.map(char => {
+                const piece = getPieceStatus(char.name, actorPieces.get(char.name) || 0);
+                const canBreak = piece?.usable > 0;
+                hasTeam = hasTeam || Boolean(char.team);
+                hasPiece = hasPiece || canBreak;
+                return renderUnit({
+                    className: `is-${char.scarcity}`,
+                    content: renderUnitImage(char.image, 'team-unit-face', char.name)
+                        + renderUnitImage(char.runeImage, `team-unit-rune${char.rune ? '' : ' is-empty'}`, char.rune?.tier || '無')
+                        + (char.team || canBreak ? `<span class="team-unit-marks">${char.team ? `<span>隊${char.team.number}</span>` : ''}${canBreak ? '<span>📖</span>' : ''}</span>` : ''),
+                    tip: getOwnedTip(char, [
+                        `戰力 ${getBasePower(char).toLocaleString('zh-TW')}`,
+                        char.team ? `編在第 ${char.team.number} 隊` : '',
+                        char.hasStarOutfit ? '擁有 ★ 造型' : '',
+                        canBreak ? `📖 ${piece.text}` : ''
+                    ]),
+                    note: `<span class="team-unit-note"><strong>${ownedSort === 'power' ? getBasePower(char).toLocaleString('zh-TW') : `Lv.${escapeHtml(char.level)}`}</strong><small>${ownedSort === 'power' ? `Lv.${escapeHtml(char.level)}` : `上限 ${escapeHtml(char.levelCap)}`}</small></span>`
+                });
+            }).join('');
+            const legend = [hasTeam ? '隊1：已編入第 1 隊' : '', hasPiece ? '📖 有祕笈可以突破' : ''].filter(Boolean);
+            setTeamHtml(container, `<div class="unit-wall">${units}</div>
+                ${legend.length ? `<p class="team-legend">${legend.map(text => `<span>${text}</span>`).join('')}</p>` : ''}`);
+        }
+
+        // 遊戲顯示的戰力（等級 × 稀有度 × 符文，不含天賦與被動）。沒編隊的角色遊戲不給，用同一條公式算
+        const BASE_POWER_RARITY = { SSR: 1.4, SR: 1.2, R: 1 };
+        function getBasePower(char) {
+            return char.team?.power
+                || Math.round(char.level * (BASE_POWER_RARITY[char.scarcity] || 1) * (char.rune?.mult || 1) + 1e-9);
+        }
+
+        // 手上的祕笈對這名角色還有沒有用；角色還沒載入就回傳 null
+        function getPieceStatus(name, count) {
+            if (!ownedCharacters.length) return null;
+            const owned = ownedCharacters.filter(char => char.name === name);
+            if (!owned.length) return { usable: 0, done: false, text: '還沒有這名角色' };
+            const scarcity = owned[0].scarcity;
+            const cap = Math.max(...owned.map(char => parseInt(char.levelCap, 10) || 0));
+            const max = TEAM_RARITY_CAP[scarcity];
+            const step = GACHA_LADDER[scarcity]?.step;
+            if (!cap || !max || !step) return null;
+            if (cap >= max) return { usable: 0, done: true, text: '角色已經突破到滿，用不到' };
+            const usable = Math.min(count, Math.ceil((max - cap) / step));
+            return { usable, done: false, text: `可以用 ${usable} 本：上限 ${cap} → ${Math.min(max, cap + usable * step)}` };
         }
 
         // ──────────────────────────────────
@@ -1457,6 +1560,7 @@
         const poolSims = { current: null, max: null };  // 模擬抽卡結果 { pulls, results, reruns }
         const RERUN_MARGIN = 1.1;  // 復刻比現在最好的卡池多出一成以上才建議等
         let actorPools = [];
+        let limitedPools = [];  // 限時池（網站資料），只用來顯示公告機率
         let regularPools = [];  // 所有陣營的常駐池與陣營池（網站資料），用來判斷限定角色
         let recruitCoupons = 0;
         let advicePulls = GACHA_PITY;  // 試算抽數，抓到卡池後預設為玩家手上的抽數
@@ -1512,6 +1616,8 @@
                 const [data, metadata, pools] = await Promise.all(
                     ['nation.json', 'update_metadata.json', 'gacha_pools.json'].map(file => fetchSiteData(`return_data_example/${file}`)));
                 regularPools = (pools?.pools || []).filter(pool => !pool.limited_time);
+                limitedPools = (pools?.pools || []).filter(pool => pool.limited_time);
+                if (gachaRecords.length) loadGachaHistory(gachaRecords);  // 卡池資料比較慢到的話，補上常駐／限定
                 teamNationsUpdatedAt = metadata?.updated_at || '';
                 const diplomatic = new Map((data?.diplomatic_strategies || []).map(item => [item.id, item]));
                 const general = new Map();
@@ -1885,7 +1991,6 @@
         // 提示框整頁共用一個、固定定位，才不會被表格的捲動範圍切掉
         let unitTipOwner = null;
         function initUnitTips() {
-            const tab = document.getElementById('team-tab');
             const tip = document.createElement('div');
             tip.className = 'unit-tip';
             tip.id = 'unitTip';
@@ -1893,7 +1998,7 @@
             tip.setAttribute('aria-hidden', 'true');
             document.body.appendChild(tip);
             const show = (event) => {
-                const unit = event.target.closest('.team-unit');
+                const unit = event.target.closest?.('.team-unit');
                 if (!unit) return;
                 const [title, ...rest] = unit.dataset.tip.split('\n');
                 const heading = document.createElement('strong');
@@ -1906,8 +2011,8 @@
                 tip.style.left = `${Math.max(8, Math.min(left, document.documentElement.clientWidth - tip.offsetWidth - 8))}px`;
                 tip.style.top = `${box.top - tip.offsetHeight - 10 >= 8 ? box.top - tip.offsetHeight - 10 : box.bottom + 10}px`;
             };
-            ['mouseover', 'focusin', 'click'].forEach(type => tab.addEventListener(type, show));
-            ['mouseout', 'focusout'].forEach(type => tab.addEventListener(type, hideUnitTip));
+            ['mouseover', 'focusin', 'click'].forEach(type => document.addEventListener(type, show));
+            ['mouseout', 'focusout'].forEach(type => document.addEventListener(type, hideUnitTip));
             window.addEventListener('scroll', hideUnitTip, { passive: true, capture: true });
         }
 
@@ -1922,10 +2027,21 @@
             if (unitTipOwner && !unitTipOwner.isConnected) hideUnitTip();
         }
 
-        // 沒有圖就改顯示文字
+        // 網站沒有的圖（多半是新道具）改從遊戲的 media server 顯示，那邊也沒有才顯示文字
+        const MEDIA_BASE = 'https://media.komisureiya.com';
+        function useFallbackImage(img) {
+            const { path, label } = img.dataset;
+            if (path.startsWith('/images/')) {
+                img.dataset.path = '';
+                img.src = MEDIA_BASE + path;
+                return;
+            }
+            img.replaceWith(Object.assign(document.createElement('b'), { className: img.className, textContent: label }));
+        }
+
         function renderUnitImage(path, className, label) {
-            return `<img class="${className}" src="${escapeHtml(getAssetPath(path))}" alt="" data-label="${escapeHtml(label)}"
-                onerror="this.replaceWith(Object.assign(document.createElement('b'), { className: this.className, textContent: this.dataset.label }))">`;
+            return `<img class="${className}" src="${escapeHtml(getAssetPath(path))}" alt="" data-label="${escapeHtml(label)}" data-path="${escapeHtml(path || '')}"
+                onerror="useFallbackImage(this)">`;
         }
 
         // 圖示＋提示框；tip 是一行一項的純文字，第一行當標題。note 是圖示下方的 HTML
@@ -2564,22 +2680,45 @@
             setTeamHtml(container, `${brief}<div class="team-details team-detail-only">${html}</div>`);
         }
 
+        // 統計固定用全部紀錄，不受篩選影響
+        function renderGachaStats() {
+            const total = gachaRecords.length;
+            const counts = new Map();
+            gachaRecords.forEach(record => counts.set(getGachaTier(record), (counts.get(getGachaTier(record)) || 0) + 1));
+            const count = (...tiers) => tiers.reduce((sum, tier) => sum + (counts.get(tier) || 0), 0);
+            const rate = (n) => `${total ? (n / total * 100).toFixed(n / total < 0.1 ? 2 : 1) : 0}%`;
+            const box = (label, n, note = '') => `<div class="stat-box">
+                    <div class="stat-value">${rate(n)}</div>
+                    <div class="stat-label">${label} <small>${n.toLocaleString('zh-TW')} 張</small></div>${note}
+                </div>`;
+            const limited = count('SSR 限定');
+            document.getElementById('gachaStats').innerHTML = `
+                <div class="stat-box"><div class="stat-value">${total.toLocaleString('zh-TW')}</div><div class="stat-label">總抽數</div></div>
+                ${box('SSR', count(...GACHA_TIERS.slice(0, 3)), regularPools.length ? `<small>其中限定 ${rate(limited)}（${limited.toLocaleString('zh-TW')} 張）</small>` : '')}
+                ${box('SR', count('SR'))}${box('R', count('R'))}`;
+
+            const official = getOfficialLimitedRate();
+            document.getElementById('gachaRateNote').textContent = official
+                ? `限時池公告的限定機率是 ${official}%。遊戲的紀錄沒有寫是哪個池，所以分母是全部抽數；抽過常駐池或陣營池的話，限定的比例會偏低。`
+                : '';
+        }
+
+        // 目前限時池公告的限定 SSR 機率；各池不同時取平均
+        function getOfficialLimitedRate() {
+            if (!limitedPools.length || !regularPools.length) return 0;
+            const total = limitedPools.reduce((all, pool) => all + pool.picks
+                .filter(pick => pick.scarcity === 'SSR' && !getRegularSources(pick.name).length)
+                .reduce((part, pick) => part + pick.probability, 0), 0);
+            return Number((total / limitedPools.length).toFixed(2));
+        }
+
         function renderGachaHistory() {
             const container = document.getElementById('gachaHistory');
             const records = getFilteredGachaRecords();
             
-            // 計算統計
-            const total = records.length;
-            const rCount = records.filter(g => g.scarcity === 'R').length;
-            const srCount = records.filter(g => g.scarcity === 'SR').length;
-            const ssrCount = records.filter(g => g.scarcity === 'SSR').length;
-            
-            document.getElementById('totalGacha').textContent = `${total}`;
-            document.getElementById('rRate').textContent = total > 0 ? ((rCount / total) * 100).toFixed(1) + '%' : '0%';
-            document.getElementById('srRate').textContent = total > 0 ? ((srCount / total) * 100).toFixed(1) + '%' : '0%';
-            document.getElementById('ssrRate').textContent = total > 0 ? ((ssrCount / total) * 100).toFixed(1) + '%' : '0%';
+            renderGachaStats();
             document.getElementById('gachaSummary').textContent =
-                `顯示 ${total} / ${gachaRecords.length} 筆紀錄，稀有度 ${getSelectedCountText(gachaFilters.rarities, gachaFilterOptions.rarities.length)}`;
+                `顯示 ${records.length} / ${gachaRecords.length} 筆紀錄`;
 
             if (records.length === 0) {
                 container.innerHTML = '<div class="alert alert-info">沒有符合條件的抽獎紀錄</div>';
@@ -2605,7 +2744,7 @@
                                     <td>第 ${record.sequence} 抽</td>
                                     <td><strong>${record.result}</strong></td>
                                     <td>${record.pool}</td>
-                                    <td><span class="badge scarcity-${record.scarcity}">${record.scarcity}</span></td>
+                                    <td><span class="badge scarcity-${record.scarcity}">${getGachaTier(record)}</span></td>
                                 </tr>
                             `).join('')}
                         </tbody>

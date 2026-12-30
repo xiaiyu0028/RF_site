@@ -44,6 +44,7 @@ SOURCES = [
     "return_data_example/cities.json",
     "return_data_example/city_sites.json",
     "return_data_example/gacha_pools.json",
+    "return_data_example/backpack.json",  # 自己帳號的背包（不進版控，沒有就略過），用來補道具與符文圖
 ]
 # 路徑會直接變成本機檔名，所以只接受單純的字元，也不允許 ..
 IMAGE_PATH = re.compile(r"/images/(?:[\w-][\w .-]*/)*[\w-][\w .-]*\.(?:png|gif|jpe?g)", re.IGNORECASE)
