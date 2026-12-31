@@ -91,10 +91,13 @@
         .rune-move-gain strong.is-loss { color: var(--ds-text-muted); }
         .rune-move-gain small { display: block; color: var(--ds-text-muted); }
         .rune-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 14px; color: var(--ds-text-muted); font-size: .9rem; }
+        .team-delta { font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ds-text-muted); }
+        .team-delta.is-up { color: var(--ds-success); }
+        .team-delta.is-down { color: var(--ds-danger); }
         .rune-total strong { color: var(--ds-text); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
         @media (max-width: 600px) {
             .team-line { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-            .team-line-label strong { display: inline; margin-left: 8px; }
+            .team-line-label strong { display: inline; margin: 0 8px; }
             .pool-pick { flex-basis: 100%; }
             .unit-wall { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); }
             .unit-wall.is-items { grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); }
@@ -285,17 +288,22 @@
                             <div id="teamNationSummary" class="team-detail-only"></div>
                             <div style="display: flex; flex-wrap: wrap; gap: 12px 28px; margin-bottom: 16px;">
                                 <div class="filter-chip-list">
-                                    <button type="button" class="filter-chip active" data-team-mode="current">當下等級</button>
+                                    <button type="button" class="filter-chip active" data-team-mode="now">目前等級</button>
+                                    <button type="button" class="filter-chip" data-team-mode="current">練到上限</button>
                                     <button type="button" class="filter-chip" data-team-mode="max">滿級</button>
                                 </div>
                                 <div class="filter-chip-list">
                                     <button type="button" class="filter-chip active" data-team-rune="owned">我的符文</button>
                                     <button type="button" class="filter-chip" data-team-rune="ideal">全部保定</button>
                                 </div>
+                                <div class="filter-chip-list">
+                                    <button type="button" class="filter-chip active" data-team-plan="best">三隊總和最高</button>
+                                    <button type="button" class="filter-chip" data-team-plan="strongestFirst">第 1 隊最強</button>
+                                </div>
                             </div>
                             <label class="team-detail-only" style="margin-bottom: 16px; cursor: pointer;">
                                 <input type="checkbox" id="teamUsePieces" checked>
-                                先用掉背包裡的祕笈突破（當下等級）
+                                先用掉背包裡的祕笈突破（練到上限）
                             </label>
                             <div id="teamOptResult">
                                 <div class="alert alert-info">登入並抓取角色後會自動計算</div>
@@ -307,9 +315,16 @@
                             <span class="card-title">🔧 符文怎麼換</span>
                         </div>
                         <div class="card-body">
-                            <div class="filter-chip-list" style="margin-bottom: 12px;">
-                                <button type="button" class="filter-chip active" data-rune-plan="best">三隊總和最高</button>
-                                <button type="button" class="filter-chip" data-rune-plan="strongestFirst">第 1 隊最強</button>
+                            <div style="display: flex; flex-wrap: wrap; gap: 12px 28px; margin-bottom: 16px;">
+                                <div class="filter-chip-list">
+                                    <button type="button" class="filter-chip active" data-team-mode="now">目前等級</button>
+                                    <button type="button" class="filter-chip" data-team-mode="current">練到上限</button>
+                                    <button type="button" class="filter-chip" data-team-mode="max">滿級</button>
+                                </div>
+                                <div class="filter-chip-list">
+                                    <button type="button" class="filter-chip active" data-team-plan="best">三隊總和最高</button>
+                                    <button type="button" class="filter-chip" data-team-plan="strongestFirst">第 1 隊最強</button>
+                                </div>
                             </div>
                             <div id="runeDispatch">
                                 <div class="alert alert-info">配隊計算完成後會自動產生</div>
@@ -509,14 +524,10 @@
                 button.addEventListener('click', () => filterInventory(button.getAttribute('data-inventory-category')));
             });
             document.querySelectorAll('[data-team-mode]').forEach(button => {
-                button.addEventListener('click', () => setTeamMode(button.getAttribute('data-team-mode')));
+                button.addEventListener('click', () => keepInPlace(button, () => setTeamMode(button.getAttribute('data-team-mode'))));
             });
-            document.querySelectorAll('[data-rune-plan]').forEach(button => {
-                button.addEventListener('click', () => {
-                    runePlanGroup = button.getAttribute('data-rune-plan');
-                    document.querySelectorAll('[data-rune-plan]').forEach(btn => btn.classList.toggle('active', btn === button));
-                    renderRuneDispatch();
-                });
+            document.querySelectorAll('[data-team-plan]').forEach(button => {
+                button.addEventListener('click', () => keepInPlace(button, () => setTeamPlan(button.getAttribute('data-team-plan'))));
             });
             document.querySelectorAll('[data-advice-metric]').forEach(button => {
                 button.addEventListener('click', () => {
@@ -1649,16 +1660,19 @@
         const A_SLOT_TYPES = new Set(['重擊', '匕首', '刀劍']);  // A 位，每隊最多一名
         const TEAM_RARITY_CAP = { SSR: 300, SR: 160, R: 90 };
         const STAR_OUTFIT_MULT = 1.2;
-        const TEAM_MODE_LABEL = { current: '當下等級上限', max: '滿級上限' };
+        // now：抓資料當下的等級；current：目前突破的等級上限；max：稀有度滿級
+        const TEAM_MODE_LABEL = { now: '目前等級', current: '練到上限', max: '滿級' };
+        const TEAM_MODES = Object.keys(TEAM_MODE_LABEL);
+        const NOW_TOLERANCE = 1;
         let parsedActorsPromise = null;
-        let teamMode = 'current';
+        let teamMode = 'now';
         let teamJobId = 0;
         let teamRequestId = 0;
-        const teamWorkers = new Map();  // 模式 → { worker, reject }；兩種模式各用一個、同時跑
-        const teamResults = { current: null, max: null };
-        const plainResults = { current: {}, max: {} };  // 模式 → 符文假設 → 不套用國策的配隊，用來對照
-        const runeAdvice = { current: null, max: null };  // 再買一把保定時，各屬性的提升
-        let runePlanGroup = 'best';  // 符文調度對照哪一組配隊：best 或 strongestFirst
+        const teamWorkers = new Map();  // 模式 → { worker, reject }；每種模式各用一個、同時跑
+        const teamResults = { now: null, current: null, max: null };
+        const plainResults = { now: {}, current: {}, max: {} };  // 模式 → 符文假設 → 不套用國策的配隊，用來對照
+        const runeAdvice = { now: null, current: null, max: null };  // 再買一把保定時，各屬性的提升
+        let teamPlan = 'best';  // 看哪一種三隊配法：best（總和最高）或 strongestFirst（第 1 隊最強）；配隊與符文怎麼換共用
         const IDLE_RUNE_LIMIT = 6;   // 閒置符文再分配平常顯示幾筆，其餘放詳細資料
         let teamRune = 'owned';  // owned：玩家持有的符文；ideal：全部保定
 
@@ -1673,7 +1687,7 @@
         const RUNE_BUY_MULT = 10;     // 貨廊目前只賣保定
         const teamNations = new Map();  // 陣營 id → { name, diplomatic, strategies, effects }
         let teamNationsUpdatedAt = '';
-        const teamProgress = { current: 0, max: 0 };
+        const teamProgress = { now: 0, current: 0, max: 0 };
 
         // 抽卡建議：每重複一張突破一階，共 4 次，所以本體 + 突破 = 5 張抽滿
         const GACHA_LADDER = { SSR: { start: 80, step: 55 }, SR: { start: 60, step: 25 }, R: { start: 30, step: 15 } };
@@ -1690,7 +1704,7 @@
         let advicePulls = GACHA_PITY;  // 試算抽數，抓到卡池後預設為玩家手上的抽數
         let actorPieces = new Map();  // 背包裡的祕笈：角色 → 本數，1 本突破 1 階
         let hasWildCardPieces = false;
-        const adviceResults = { current: null, max: null };
+        const adviceResults = { current: null, max: null };  // 抽卡建議沒有「目前等級」，見 getAdviceMode()
         const adviceProgress = { current: 0, max: 0 };
         let adviceMetric = 'multi';
 
@@ -1863,17 +1877,22 @@
             return document.getElementById('teamUsePieces').checked ? actorPieces.get(name) || 0 : 0;
         }
 
-        // 玩家角色 → worker 輸入；current 用角色當下的等級上限，max 用稀有度滿級
+        // 抽卡建議比較的是抽到的角色練起來之後，用實際等級會失準，所以「目前等級」沿用「練到上限」的結果
+        function getAdviceMode() {
+            return teamMode === 'now' ? 'current' : teamMode;
+        }
+
+        // 玩家角色 → worker 輸入；等級依模式決定，見 TEAM_MODE_LABEL
         function buildTeamRoster(parsed, mode) {
             const byName = new Map();
             ownedCharacters.forEach(char => {
                 const cap = parseInt(char.levelCap, 10) || parseInt(char.level, 10) || 1;
                 const prev = byName.get(char.name);
-                if (!prev || cap > prev.cap) byName.set(char.name, { name: char.name, cap, star: char.hasStarOutfit, wearing: char.wearsStarOutfit });
+                if (!prev || cap > prev.cap) byName.set(char.name, { name: char.name, cap, now: parseInt(char.level, 10) || 1, star: char.hasStarOutfit, wearing: char.wearsStarOutfit });
             });
             const roster = [];
             const unknown = [];
-            byName.forEach(({ name, cap, star, wearing }) => {
+            byName.forEach(({ name, cap, now, star, wearing }) => {
                 const data = parsed[name];
                 if (!data) {
                     unknown.push(name);
@@ -1883,9 +1902,11 @@
                 const nowCap = Math.min(cap, rarityCap);
                 const step = GACHA_LADDER[data.scarcity]?.step || 0;
                 // 祕笈只用到滿級為止，多的不算
-                const piecesUsed = mode === 'max' || !step ? 0
+                const piecesUsed = mode !== 'current' || !step ? 0
                     : Math.min(getUsablePieces(name), Math.ceil((rarityCap - nowCap) / step));
-                const level = mode === 'max' ? rarityCap : Math.min(nowCap + piecesUsed * step, rarityCap);
+                const level = mode === 'max' ? rarityCap
+                    : mode === 'now' ? Math.min(now, rarityCap)
+                    : Math.min(nowCap + piecesUsed * step, rarityCap);
                 roster.push({ ...toTeamActor(name, data, level, star), nowCap, piecesUsed, star, needsOutfit: star && !wearing });
             });
             return { roster, unknown };
@@ -1912,7 +1933,7 @@
             };
         }
 
-        // 值得抽的候選：未持有的 SSR / SR；當下模式再加上已持有但還沒突破滿的
+        // 值得抽的候選：未持有的 SSR / SR；「練到上限」再加上已持有但還沒突破滿的
         function buildAdviceCandidates(parsed, roster, mode) {
             const ownedIndex = new Map(roster.map((a, i) => [a.name, i]));
             const candidates = [];
@@ -1954,7 +1975,7 @@
         function runTeamWorker(mode, roster, onProgress, extra = {}) {
             return new Promise((resolve, reject) => {
                 if (!teamWorkers.has(mode)) {
-                    teamWorkers.set(mode, { worker: new Worker('../js/team-optimizer-worker.js?v=20261230c') });
+                    teamWorkers.set(mode, { worker: new Worker('../js/team-optimizer-worker.js?v=20261231') });
                 }
                 const entry = teamWorkers.get(mode);
                 const id = ++teamRequestId;
@@ -1980,7 +2001,7 @@
         // keepPlain：只換了國策陣營或符文假設，已經算好的無國策配隊與抽卡建議可以沿用
         async function scheduleTeamOptimization({ keepPlain = false } = {}) {
             const jobId = ++teamJobId;
-            ['current', 'max'].forEach(mode => {
+            TEAM_MODES.forEach(mode => {
                 stopTeamWorker(mode);
                 if (!keepPlain) {
                     stopTeamWorker(`${mode}:sim`);
@@ -2019,7 +2040,7 @@
             // 等資料時使用者可能又切換了條件，過期的工作不能再碰 worker
             if (jobId !== teamJobId) return;
 
-            await Promise.all(['current', 'max'].map(mode => computeTeamMode(mode, parsed, jobId)));
+            await Promise.all(TEAM_MODES.map(mode => computeTeamMode(mode, parsed, jobId)));
             if (jobId === teamJobId) status.textContent = '計算完成';
         }
 
@@ -2032,7 +2053,9 @@
                 const lineup = boosted ? roster.map(a => ({ ...a, boost: getNationBoost(a.category) })) : roster;
                 const stock = teamRune === 'owned' ? buildRuneStock() : null;
                 const runes = stock && { fallback: stock.fallback, held: stock.held.map(({ type, mult, count }) => ({ type, mult, count })) };
-                const extra = runes ? { task: 'runes', runes } : {};
+                // 實際等級常有很多 1 級角色，隊伍差距小到看不出來，差 1 戰力以內就停，否則要多算好幾倍的時間
+                const tolerance = mode === 'now' ? NOW_TOLERANCE : 0;
+                const extra = runes ? { task: 'runes', runes, tolerance } : { tolerance };
                 const plainOf = plainResults[mode];
                 const result = !boosted && plainOf[teamRune] || await runTeamWorker(mode, lineup, (value) => {
                     teamProgress[mode] = value;
@@ -2049,11 +2072,11 @@
                     plainOf[teamRune] = plain;
                     renderTeamResult();
                 }
-                if (!adviceResults[mode]) {
+                if (mode !== 'now' && !adviceResults[mode]) {
                     const candidates = buildAdviceCandidates(parsed, roster, mode);
                     const advice = await runTeamWorker(mode, roster, (value) => {
                         adviceProgress[mode] = value;
-                        if (mode === teamMode && !stale()) renderGachaAdvice();
+                        if (mode === getAdviceMode() && !stale()) renderGachaAdvice();
                     }, {
                         task: 'advise',
                         candidates: candidates.map(({ index, variants }) => ({ index, variants }))
@@ -2061,10 +2084,10 @@
                     if (stale()) return;
                     adviceResults[mode] = { candidates, result: advice, roster, parsed };
                     renderGachaAdvice();
-                    if (mode === teamMode) ensurePoolSimulation();
+                    if (mode === getAdviceMode()) ensurePoolSimulation();
                 }
                 if (runes && !runeAdvice[mode]) {
-                    const advice = await runTeamWorker(mode, roster, () => {}, { task: 'buyRune', runes, mult: RUNE_BUY_MULT });
+                    const advice = await runTeamWorker(mode, roster, () => {}, { task: 'buyRune', runes, mult: RUNE_BUY_MULT, tolerance });
                     if (stale()) return;
                     runeAdvice[mode] = advice;
                     renderTeamResult();
@@ -2072,12 +2095,12 @@
             } catch (error) {
                 if (stale()) return;
                 if (!teamResults[mode]) teamResults[mode] = { roster, unknown, error: error.message };
-                if (!adviceResults[mode]) adviceResults[mode] = { error: error.message };
+                if (mode !== 'now' && !adviceResults[mode]) adviceResults[mode] = { error: error.message };
                 renderTeamResult();
             }
             stopTeamWorker(mode);
             renderGachaAdvice();
-            if (mode === teamMode) ensurePoolSimulation();
+            if (mode === getAdviceMode()) ensurePoolSimulation();
         }
 
         function setTeamMode(mode) {
@@ -2090,6 +2113,27 @@
             ensurePoolSimulation();
         }
 
+        function setTeamPlan(plan) {
+            teamPlan = plan;
+            document.querySelectorAll('[data-team-plan]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-team-plan') === plan);
+            });
+            renderTeamResult();
+        }
+
+        // 上方的內容高度改變時，讓 anchor 留在畫面上原本的位置
+        function keepInPlace(anchor, change) {
+            const before = anchor?.getBoundingClientRect().top;
+            change();
+            if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: 'instant' });
+        }
+
+        // 和另一種配法的差距；0 也標出來，才看得出有比較過
+        function renderDelta(value) {
+            const state = value > 0 ? ' is-up' : value < 0 ? ' is-down' : '';
+            return `<span class="team-delta${state}">${value > 0 ? '+' : value < 0 ? '−' : '±'}${formatPower(Math.abs(value))}</span>`;
+        }
+
         function formatPower(value) {
             return Math.round(value).toLocaleString('zh-TW');
         }
@@ -2100,9 +2144,7 @@
             // 展開或收起時，讓正在看的那一塊留在原位
             const anchor = [...tab.querySelectorAll('.team-line, .pool-pick, .card-header')]
                 .find(el => el.getBoundingClientRect().top >= 0);
-            const before = anchor?.getBoundingClientRect().top;
-            tab.classList.toggle('show-details', show);
-            if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: 'instant' });
+            keepInPlace(anchor, () => tab.classList.toggle('show-details', show));
             const button = document.getElementById('teamDetailToggle');
             button.classList.toggle('active', show);
             button.setAttribute('aria-pressed', String(show));
@@ -2292,8 +2334,9 @@
             return `<div class="rune-moves">${rows.join('')}</div>`;
         }
 
+        // 四捨五入後沒有差別的步驟（多半是 1 級角色）放詳細資料
         function renderRuneMove({ source = '', rune, target, title, change, gain }) {
-            return `<div class="rune-move">${source}${rune}<span class="rune-move-arrow">→</span>${target}
+            return `<div class="rune-move${gain ? '' : ' team-detail-only'}">${source}${rune}<span class="rune-move-arrow">→</span>${target}
                 <div class="rune-move-gain"><small>${title}</small><strong${gain < 0 ? ' class="is-loss"' : ''}>${gain < 0 ? '−' : '+'}${formatPower(Math.abs(gain))}</strong><small>${change}</small></div></div>`;
         }
 
@@ -2316,8 +2359,11 @@
             if (!backpackLoaded) return message('沒有取得背包資料，無法對照');
 
             const { roster, result, stock } = data;
-            const teams = result.groups ? result.groups[runePlanGroup].teams : [result.top[0]];
+            const teams = result.groups ? result.groups[teamPlan].teams : [result.top[0]];
             const { slots, moves, missing, spare, totals } = planRunes(teams, roster, stock);
+            const reference = getReferencePlan(result);
+            const base = reference && planRunes(reference.teams, roster, stock).totals;
+            const delta = (key) => (base ? renderDelta(totals[key] - base[key]) : '');
             const times = (rune) => (rune ? `×${rune.mult}` : '無');
             const nameOf = new Map(ownedCharacters.map(char => [char.id, char.name]));
             const slotOf = new Map(slots.map(slot => [slot.id, slot]));
@@ -2367,11 +2413,11 @@
             setTeamHtml(container, `
                 <h3 class="team-lines-title" style="margin-top: 0;">用手上的符文換裝</h3>
                 <p class="rune-total"><span>現在 <strong>${formatPower(totals.now)}</strong></span>
-                    ${moves.length ? `<span>→ 換完 <strong>${formatPower(totals.moved)}</strong></span>` : ''}
-                    ${missing.length ? `<span>→ 缺的補齊 <strong>${formatPower(totals.full)}</strong></span>` : ''}</p>
-                ${moveRows.length ? renderRuneMoves(moveRows) : '<p style="margin: 0; color: var(--ds-text-muted, #666);">現在的裝法已經最好，不用換</p>'}
+                    ${moves.length ? `<span>→ 換完 <strong>${formatPower(totals.moved)}</strong> ${delta('moved')}</span>` : ''}
+                    ${missing.length ? `<span>→ 缺的補齊 <strong>${formatPower(totals.full)}</strong> ${delta('full')}</span>` : ''}</p>
+                ${moves.some(move => move.gain) ? renderRuneMoves(moveRows) : '<p style="margin: 0; color: var(--ds-text-muted, #666);">現在的裝法已經最好，不用換</p>'}
                 <h3 class="team-lines-title">還缺這些符文</h3>
-                ${missingRows.length ? renderRuneMoves(missingRows) : '<p style="margin: 0; color: var(--ds-text-muted, #666);">沒有缺，手上的就夠用</p>'}
+                ${missing.some(item => item.gain) ? renderRuneMoves(missingRows) : '<p style="margin: 0; color: var(--ds-text-muted, #666);">沒有缺，手上的就夠用</p>'}
                 ${renderRuneBuy(stock)}
                 ${spareRows.length ? `<h3 class="team-lines-title">剩下的給沒上場的角色</h3>
                     ${renderRuneMoves(spareRows.slice(0, IDLE_RUNE_LIMIT))}
@@ -2410,8 +2456,15 @@
             }).join('')}</div>`;
         }
 
-        function renderTeamLine(label, team, roster, stock, missing) {
-            return `<div class="team-line"><div class="team-line-label">${label}<strong>${formatPower(team.score)}</strong></div>
+        // 看「第 1 隊最強」時拿來對照的配法（三隊總和最高）；兩種配法一樣強就不用比
+        function getReferencePlan({ groups }) {
+            if (!groups || teamPlan === 'best') return null;
+            const { best } = groups, plan = groups[teamPlan];
+            return plan.teams.some((team, i) => team.score !== best.teams[i]?.score) ? best : null;
+        }
+
+        function renderTeamLine(label, team, roster, stock, missing, delta = '') {
+            return `<div class="team-line"><div class="team-line-label">${label}<strong>${formatPower(team.score)}</strong>${delta}</div>
                 ${renderTeamUnits(team, roster, stock, missing)}</div>`;
         }
 
@@ -2461,7 +2514,6 @@
         function renderNationComparison(roster, result) {
             const plain = plainResults[teamMode][teamRune];
             if (!hasNationBoost() || !plain?.top.length) return '';
-            const teamsOf = (r) => r.groups ? r.groups.best.teams : [r.top[0]];
             // 國策是直接乘在角色戰力上，舊配置套用國策後的戰力可以直接換算
             const boostedScore = (team) => team.members.reduce((sum, m, i) => sum + Math.round(team.rawPowers[i] * roster[m].boost), 0);
             const total = (teams, score) => teams.reduce((sum, t) => sum + score(t), 0);
@@ -2478,8 +2530,9 @@
                 return `<div class="unit-row"><strong>${label}</strong>${change}${gain >= MIN_GAIN ? `<span>+${formatPower(gain)}</span>` : ''}</div>`;
             };
             return `<h3 class="team-lines-title">套用國策後的變化</h3>
-                ${line('單隊', [plain.top[0]], [result.top[0]])}
-                ${result.groups && plain.groups ? line(`${result.groups.k} 隊`, teamsOf(plain), teamsOf(result)) : ''}`;
+                ${teamPlan === 'best' && result.groups && plain.groups
+                    ? line(`${result.groups.k} 隊總和`, plain.groups.best.teams, result.groups.best.teams)
+                    : line('最強的一隊', [plain.top[0]], [result.top[0]])}`;
         }
 
         function renderTeamResult() {
@@ -2507,31 +2560,25 @@
                 return;
             }
 
-            const single = result.top[0];
             const groups = result.groups;
-            const teams = groups ? groups.best.teams : [single];
+            const plan = groups?.[teamPlan];
+            const teams = plan ? plan.teams : [result.top[0]];
+            const reference = getReferencePlan(result);
             const missing = findMissingRunes(teams, roster, stock);
-            const singleMissing = groups ? findMissingRunes([single], roster, stock) : missing;
-            // 先湊最強的一隊、剩下的再配；和整體最佳相同就不重複列
-            const alternative = groups && groups.best.total - groups.strongestFirst.total >= MIN_GAIN ? groups.strongestFirst : null;
-            const alternativeMissing = alternative ? findMissingRunes(alternative.teams, roster, stock) : [];
-            const playing = [...new Set([single, ...teams, ...(alternative?.teams || [])].flatMap(t => t.members))].map(m => roster[m]);
+            const playing = teams.flatMap(t => t.members).map(m => roster[m]);
             const legend = [
                 playing.some(a => a.piecesUsed) ? '📖 先用祕笈突破' : '',
-                missing.length || singleMissing.length || alternativeMissing.length ? '<i class="team-legend-missing"></i>符文還要刷' : '',
-                playing.some(a => a.needsOutfit) ? '👗 換上 ★ 造型' : ''
+                missing.length ? '<i class="team-legend-missing"></i>符文還要刷' : '',
+                playing.some(a => a.needsOutfit) ? '👗 換上 ★ 造型' : '',
+                reference ? '＋／－ 是和「三隊總和最高」的差距' : ''
             ].filter(Boolean);
-            const lines = (list, lacks) => `<div class="team-lines">${list.map((team, i) =>
-                renderTeamLine(`第 ${i + 1} 隊`, team, roster, stock, lacks)).join('')}</div>`;
+            const muted = 'style="margin: 0 0 10px; color: var(--ds-text-muted, #666);"';
             setTeamHtml(container, `
-                <h3 class="team-lines-title" style="margin-top: 0;">單隊最強</h3>
-                <div class="team-lines">${renderTeamLine('總戰力', single, roster, stock, singleMissing)}</div>
-                ${groups ? `<h3 class="team-lines-title">${groups.k} 隊合計最強 <strong>${formatPower(groups.best.total)}</strong></h3>
-                    ${lines(teams, missing)}
-                    <h3 class="team-lines-title">第 1 隊最強，再配其他隊 <strong>${formatPower(groups.strongestFirst.total)}</strong></h3>
-                    ${alternative ? lines(alternative.teams, alternativeMissing)
-                        : '<p style="margin: 0; color: var(--ds-text-muted, #666);">和上面的配置一樣強</p>'}`
-                    : '<div class="alert alert-info" style="margin-top: 16px;">角色不夠組兩隊以上</div>'}
+                ${plan ? `<h3 class="team-lines-title" style="margin-top: 0;">${groups.k} 隊合計 <strong>${formatPower(plan.total)}</strong>${reference ? renderDelta(plan.total - reference.total) : ''}</h3>
+                    ${teamPlan !== 'best' && !reference ? `<p ${muted}>和「三隊總和最高」一樣強</p>` : ''}`
+                    : `<p ${muted}>角色不夠組兩隊以上，先列出最強的一隊</p>`}
+                <div class="team-lines">${teams.map((team, i) => renderTeamLine(plan ? `第 ${i + 1} 隊` : '總戰力', team, roster, stock, missing,
+                    reference ? renderDelta(team.score - (reference.teams[i]?.score || 0)) : '')).join('')}</div>
                 ${legend.length ? `<div class="team-legend">${legend.map(text => `<span>${text}</span>`).join('')}</div>` : ''}
                 ${renderUnusedRunes(teams, roster, stock)}
                 <div class="team-details team-detail-only">
@@ -2629,7 +2676,7 @@
 
         // 用試算抽數模擬各卡池與復刻，只算目前看的等級模式；條件沒變就沿用
         async function ensurePoolSimulation() {
-            const mode = teamMode;
+            const mode = getAdviceMode();
             const data = adviceResults[mode];
             if (!data || data.error || !data.result.baseSingle || !actorPools.length) return;
             if (poolSims[mode]?.pulls === advicePulls && !poolSims[mode].error) return;
@@ -2668,7 +2715,7 @@
                         refreshAdviceAfterSimulation();
                     }
                     const label = document.getElementById('poolSimProgress');
-                    if (label && teamMode === mode) label.textContent = getSimulationProgress(sim);
+                    if (label && getAdviceMode() === mode) label.textContent = getSimulationProgress(sim);
                 }, { task: 'simulate', pools, stages, pulls: sim.pulls, pity: GACHA_PITY, samples: POOL_SIM_SAMPLES });
                 setResults(results);
                 sim.done = true;
@@ -2713,10 +2760,11 @@
 
         function renderGachaAdvice() {
             const container = document.getElementById('gachaAdvice');
-            const data = adviceResults[teamMode];
+            const mode = getAdviceMode();
+            const data = adviceResults[mode];
             if (!data) {
-                const waiting = teamResults[teamMode]
-                    ? `⏳ 正在試算抽到各角色的提升… ${Math.round(adviceProgress[teamMode] * 100)}%`
+                const waiting = teamResults[mode]
+                    ? `⏳ 正在試算抽到各角色的提升… ${Math.round(adviceProgress[mode] * 100)}%`
                     : '⏳ 配隊計算完成後會自動產生…';
                 container.innerHTML = `<div class="alert alert-info">${ownedCharacters.length ? waiting : '登入並抓取角色後會自動計算'}</div>`;
                 return;
@@ -2728,7 +2776,7 @@
 
             const metric = adviceMetric;
             const metricLabel = metric === 'multi' ? '三隊合計' : '單隊';
-            const isCurrent = teamMode === 'current';
+            const isCurrent = mode === 'current';
             const hasPools = actorPools.length > 0;
             const muted = 'color: var(--ds-text-muted, #666);';
 
@@ -2769,7 +2817,7 @@
             const gainText = (value) => value >= MIN_GAIN ? `+${formatPower(value)}` : '—';
             let bestStat = null;  // 現在最好的卡池
             let rerunMargin = 0;  // 復刻要比它多這麼多才算值得等
-            const sim = poolSims[teamMode]?.results && poolSims[teamMode].pulls === advicePulls ? poolSims[teamMode] : null;
+            const sim = poolSims[mode]?.results && poolSims[mode].pulls === advicePulls ? poolSims[mode] : null;
             const cell = (gain) => `三隊 ${gainText(gain.multi)}<br>單隊 ${gainText(gain.single)}`;
             const percent = (rate) => `${Number((rate * 100).toFixed(2))}%`;
             const count = (value) => Math.ceil(value).toLocaleString('zh-TW');
@@ -2781,9 +2829,9 @@
                     <label style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px;">
                         試算抽數
                         <input type="number" class="form-control" id="advicePulls" min="1" max="2000" value="${advicePulls}" style="width: 110px;">
-                        <small style="${muted}">你目前有 ${recruitCoupons.toLocaleString('zh-TW')} 抽</small>
+                        <small style="${muted}">你目前有 ${recruitCoupons.toLocaleString('zh-TW')} 抽${teamMode === 'now' ? '・以「練到上限」試算' : ''}</small>
                     </label>`;
-                const running = poolSims[teamMode];
+                const running = poolSims[mode];
                 if (running?.error) {
                     brief += `<div class="alert alert-danger">模擬抽卡失敗${sim ? '，以下只是部分結果' : ''}：${escapeHtml(running.error)}</div>`;
                 } else if (!sim?.done) {
